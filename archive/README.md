@@ -13,3 +13,7 @@ Older material, moved here on December 2, 2026. Nothing was deleted. Files keep 
 | `other/quant-options-and-day-trading-course.zip` | Not CCAR-P material. Kept here unchanged |
 
 The newer material is in `ccar-p-final/`, `skilljar-study-notes/`, and `skilljar-notes/` at the repository root.
+
+## top-level-duplicates-2026-12-02
+
+Byte-identical copies of files in `final/`, moved from the top level of main on 2026-12-02. See the README in that folder.
