@@ -81,3 +81,16 @@ State key: built = standalone deep notes page. combined = deep notes inside a co
 | Claude FDE path | 10 courses on profile reports | 11 courses on path page reports |
 
 Both counts stand in each row. No count was merged or hid.
+
+## Added scope, 2026-12-02 late run
+
+| Folder | Added files |
+|---|---|
+| ccar-p/ | ccar-p-decision-rules.html, ccar-p-decision-rules.pdf (8 pages), ccar-p-memory-aids.html, ccar-p-memory-aids.pdf (4 pages) |
+| cc-developer-pro/ | ccdv-p-decision-rules.html, ccdv-p-decision-rules.pdf (6 pages), ccdv-p-memory-aids.html, ccdv-p-memory-aids.pdf (4 pages). Rule rows hold UNVERIFIED tags |
+| claude-fde/ | fde-decision-rules.html, fde-decision-rules.pdf (4 pages), fde-memory-aids.html, fde-memory-aids.pdf (3 pages). Rule rows hold UNVERIFIED tags |
+| claude-fde/ | fde-full-course.html and fde-full-course.pdf rebuilt after the deep review fix: Layer 2 visual added to all 11 course sections. PDF 14 pages |
+
+Decision rules form: if-then tables, one rule per row, condition first, then action, then the trap the rule avoids. Source: local CCAR-P course decision patterns, verified lesson lists, and the track cheat sheets in this set.
+Memory aids form: mnemonic cards, number anchors, one line hooks per domain.
+Repo state at close of this run: jrajath94/ccar-p-study-guide is PUBLIC. Read back proof: private = false, visibility = public. No revert is on a schedule. Raj will say when.
