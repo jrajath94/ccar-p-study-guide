@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Author</title>
+<style>
+@font-face{font-family:'Anthropic Sans';font-weight:400;src:url('fonts/AnthropicSans-Regular.ttf') format('truetype');}
+@font-face{font-family:'Anthropic Sans';font-weight:700;src:url('fonts/AnthropicSans-Bold.ttf') format('truetype');}
+@font-face{font-family:'Anthropic Sans';font-weight:400;font-style:italic;src:url('fonts/AnthropicSans-Italic.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:400;src:url('fonts/Poppins-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:500;src:url('fonts/Poppins-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:600;src:url('fonts/Poppins-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:700;src:url('fonts/Poppins-700-normal.woff2') format('woff2');}
+@page{size:8.5in 11in;margin:0.5in 0.55in 0.55in 0.55in;}
+:root{--ink:#1d1d1b;--mute:#5b5a55;--rule:#cfccc2;--do:#2e6b3a;--trap:#b0281c;--cue:#1d5a9e;--num:#a8551a;--add:#6b3fa0;}
+html,body{background:#fff;color:var(--ink);margin:0;}
+body{font-family:'Anthropic Sans',Poppins,Arial,sans-serif;font-size:9.3pt;line-height:1.55;}
+p,li{text-align:justify;hyphens:auto;}
+h1{font-size:17pt;margin:0 0 2pt;font-weight:700;letter-spacing:-0.01em;}
+h2{font-size:12pt;margin:12pt 0 4pt;font-weight:700;border-bottom:1.2pt solid var(--ink);padding-bottom:2pt;break-after:avoid;}
+h3{font-size:10pt;margin:8pt 0 2pt;font-weight:700;break-after:avoid;}
+.sub{color:var(--mute);font-size:9pt;margin:0 0 6pt;text-align:justify;}
+.do{color:var(--do);font-weight:700;} .trap{color:var(--trap);font-weight:700;} .cue{color:var(--cue);font-weight:700;} .n{color:var(--num);font-weight:700;} .add{color:var(--add);font-weight:700;}
+.legend{font-size:8.4pt;margin:4pt 0 8pt;}
+.legend span{margin-right:12pt;}
+.cols{column-count:2;column-gap:18pt;}
+.cols>*{break-inside:avoid;}
+ul{margin:2pt 0 4pt 0;padding-left:13pt;} li{margin:1pt 0;}
+table{border-collapse:collapse;width:100%;font-size:8.5pt;margin:4pt 0 6pt;}
+th,td{border-bottom:0.6pt solid var(--rule);padding:2.5pt 4pt;text-align:left;vertical-align:top;}
+th{font-weight:700;border-bottom:1pt solid var(--ink);}
+svg{display:block;margin:4pt auto 6pt;max-width:100%;}
+svg text{font-family:'Anthropic Sans',Poppins,Arial,sans-serif;fill:#1d1d1b;}
+.fig{break-inside:avoid;}
+.cap{font-size:8pt;color:var(--mute);text-align:center;margin-top:-2pt;}
+.pb{break-before:page;}
+.recall li{margin:3pt 0;}
+.key{font-size:8.4pt;}
+.src{font-size:7.8pt;color:var(--mute);word-break:break-all;}
+</style></head><body>
+
+<h1>CCAR-P gap closer</h1>
+<p class="sub">Reader: a CCAR-P candidate who already knows the main cheatsheet. Use: close the topics that the practice exams test most and the main cheatsheet covers least. Every fact comes from an official Anthropic page, read December 1, 2026. Sources are on the last page.</p>
+<p class="legend"><span class="do">DO</span>decision rule <span class="trap">TRAP</span>attractive wrong answer <span class="cue">CUE</span>stem signal <span class="n">123</span>number to memorize</p>
+
+<h2>1. What the practice exams test most</h2>
+<p>The 11 practice exams that you uploaded hold 678 items. Each explanation cites official pages. The chart counts the items that cite each page. The evals page leads with 185 items, so evals decide more marks than any other single page. Section numbers on the right show where this sheet or the main cheatsheet covers the page.</p>
+<div class="fig">
+<svg width="700" height="300" viewBox="0 0 700 300" id="bars"></svg>
+<p class="cap">Items that cite each page, out of 678. One item can cite more than one page.</p>
+</div>
+
+<h2>2. Agent workflow patterns (Building effective agents)</h2>
+<p>Anthropic calls all of these systems "agentic systems". A <b>workflow</b> runs LLMs and tools through code paths that you define before the run. An <b>agent</b> lets the LLM direct its own process and tool use. Start with the simplest solution. One LLM call with retrieval and in-context examples is often enough. Add complexity only when it gives a measured gain.</p>
+<div class="fig">
+<svg width="700" height="275" viewBox="0 0 700 275">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d1d1b"/></marker></defs>
+<g font-size="10.5">
+<rect x="8" y="10" width="185" height="40" fill="none" stroke="#1d1d1b"/><text x="100" y="27" text-anchor="middle" font-weight="700">Fixed subtasks in order?</text><text x="100" y="42" text-anchor="middle">each step is easier</text>
+<line x1="193" y1="30" x2="228" y2="30" stroke="#1d1d1b" marker-end="url(#a)"/><text x="210" y="25" text-anchor="middle" font-size="9">yes</text>
+<text x="234" y="27" font-weight="700" fill="#2e6b3a">Prompt chaining</text><text x="234" y="42" font-size="9.5">add a code gate between steps. Trades latency for accuracy.</text>
+<rect x="8" y="65" width="185" height="40" fill="none" stroke="#1d1d1b"/><text x="100" y="82" text-anchor="middle" font-weight="700">Distinct input categories?</text><text x="100" y="97" text-anchor="middle">classify accurately</text>
+<line x1="193" y1="85" x2="228" y2="85" stroke="#1d1d1b" marker-end="url(#a)"/><text x="210" y="80" text-anchor="middle" font-size="9">yes</text>
+<text x="234" y="82" font-weight="700" fill="#2e6b3a">Routing</text><text x="234" y="97" font-size="9.5">one specialist prompt per class. Easy class to a small model, hard class to a large one.</text>
+<rect x="8" y="120" width="185" height="40" fill="none" stroke="#1d1d1b"/><text x="100" y="137" text-anchor="middle" font-weight="700">Subtasks known, independent?</text><text x="100" y="152" text-anchor="middle">or need many attempts</text>
+<line x1="193" y1="140" x2="228" y2="140" stroke="#1d1d1b" marker-end="url(#a)"/><text x="210" y="135" text-anchor="middle" font-size="9">yes</text>
+<text x="234" y="137" font-weight="700" fill="#2e6b3a">Parallelization</text><text x="234" y="152" font-size="9.5">sectioning = split into independent parts. Voting = same task many times.</text>
+<rect x="8" y="175" width="185" height="40" fill="none" stroke="#1d1d1b"/><text x="100" y="192" text-anchor="middle" font-weight="700">Subtasks unknown before run?</text><text x="100" y="207" text-anchor="middle">they depend on the input</text>
+<line x1="193" y1="195" x2="228" y2="195" stroke="#1d1d1b" marker-end="url(#a)"/><text x="210" y="190" text-anchor="middle" font-size="9">yes</text>
+<text x="234" y="192" font-weight="700" fill="#2e6b3a">Orchestrator-workers</text><text x="234" y="207" font-size="9.5">a central LLM splits the task, delegates, and merges results.</text>
+<text x="8" y="238" font-weight="700">Clear criteria, refinement adds value?</text><text x="234" y="238" font-weight="700" fill="#2e6b3a">Evaluator-optimizer</text><text x="234" y="251" font-size="9.5">one call writes, one call critiques, in a loop.</text>
+<text x="8" y="267" font-weight="700">Open-ended, step count unknown?</text><text x="234" y="267" font-weight="700" fill="#2e6b3a">Agent</text><text x="280" y="267" font-size="9.5">tools in a loop, ground truth each step, stop rule (max iterations).</text>
+</g></svg>
+<p class="cap">Decision ladder. Read from the top. Take the first row that fits.</p>
+</div>
+<div class="cols">
+<p><span class="do">DO</span> Separate guardrails from the main answer. One model instance screens the query while another answers. This tends to perform better than one call that does both.</p>
+<p><span class="cue">CUE</span> "Subtasks are not predefined" or "number of files depends on the task" points to orchestrator-workers, not parallelization. Both look the same on a diagram. The difference is flexibility.</p>
+<p><span class="trap">TRAP</span> A framework or a multi-agent design for a task that one call with retrieval can solve. Frameworks add layers that hide prompts and responses and make debug harder.</p>
+<p><span class="do">DO</span> Three agent principles: keep the design simple, show the planning steps (transparency), and invest in the agent-computer interface (tool docs and tests).</p>
+<p><span class="do">DO</span> Make tools hard to misuse. Anthropic changed a tool to require absolute file paths, and the model then used it without error. Give example usage, edge cases, and clear boundaries from similar tools.</p>
+<p><span class="trap">TRAP</span> More autonomy for a customer-facing flow with irreversible actions. Agents cost more and errors compound. Test in a sandbox and add guardrails and human checkpoints.</p>
+</div>
+
+<h2>3. Evaluation design (Define success criteria and build evaluations)</h2>
+<div class="cols">
+<h3>Success criteria</h3>
+<p>Good criteria are <b>Specific</b>, <b>Measurable</b>, <b>Achievable</b>, and <b>Relevant</b>. The docs example: an F1 score of at least <span class="n">0.85</span> on a held-out set of <span class="n">10,000</span> diverse posts, which is a <span class="n">5%</span> gain over the current baseline.</p>
+<p>Use several dimensions: task fidelity, consistency, relevance and coherence, tone and style, privacy, context use, latency, and price. Most use cases need more than one criterion.</p>
+<h3>Three eval design rules</h3>
+<ul>
+<li><span class="do">DO</span> Be task-specific. Mirror the real task distribution and add edge cases: irrelevant or missing input, very long input, harmful user input, and ambiguous cases.</li>
+<li><span class="do">DO</span> Automate when possible: multiple choice, string match, code grade, or LLM grade.</li>
+<li><span class="do">DO</span> Prioritize volume over quality. More questions with automated grades beat fewer hand-graded questions.</li>
+</ul>
+<h3>Grader choice</h3>
+<table><tr><th>Grader</th><th>Strength</th><th>Limit</th></tr>
+<tr><td>Code</td><td>Fastest, most reliable, scales</td><td>No nuance for complex judgment</td></tr>
+<tr><td>LLM</td><td>Fast, flexible, complex judgment</td><td>Test reliability first, calibrate with humans</td></tr>
+<tr><td>Human</td><td>Most flexible, high quality</td><td>Slow and expensive. Avoid if possible</td></tr></table>
+<p>Code checks include exact match after case and space normalization, string match, and cosine similarity of sentence embeddings for consistency.</p>
+<h3>LLM grader tips</h3>
+<ul>
+<li>Write a detailed, clear rubric.</li>
+<li>Ask for an empirical output: "correct" or "incorrect", or a 1 to 5 scale.</li>
+<li>Turn on thinking for the grader so that it reasons before the score.</li>
+<li>Give the grader a way out, such as "Unknown" when it lacks information.</li>
+<li>Grade each dimension with an isolated grader, not one grader for all dimensions.</li>
+</ul>
+<p><span class="trap">TRAP</span> A small hand-graded set as the main eval for a high-volume change. The docs prefer volume with automated grades.</p>
+<p><span class="trap">TRAP</span> The same model call as the generator and the only judge with no human calibration.</p>
+</div>
+
+<h2>4. Agent evals (Demystifying evals for AI agents)</h2>
+<div class="fig">
+<svg width="700" height="150" viewBox="0 0 700 150">
+<defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d1d1b"/></marker></defs>
+<g font-size="10">
+<rect x="5" y="20" width="95" height="44" fill="none" stroke="#1d1d1b"/><text x="52" y="38" text-anchor="middle" font-weight="700">Suite</text><text x="52" y="53" text-anchor="middle" font-size="9">tasks, one goal</text>
+<line x1="100" y1="42" x2="125" y2="42" stroke="#1d1d1b" marker-end="url(#b)"/>
+<rect x="127" y="20" width="95" height="44" fill="none" stroke="#1d1d1b"/><text x="174" y="38" text-anchor="middle" font-weight="700">Task</text><text x="174" y="53" text-anchor="middle" font-size="9">input + criteria</text>
+<line x1="222" y1="42" x2="247" y2="42" stroke="#1d1d1b" marker-end="url(#b)"/>
+<rect x="249" y="20" width="95" height="44" fill="none" stroke="#1d1d1b"/><text x="296" y="38" text-anchor="middle" font-weight="700">Trials</text><text x="296" y="53" text-anchor="middle" font-size="9">many runs, clean env</text>
+<line x1="344" y1="34" x2="380" y2="20" stroke="#1d1d1b" marker-end="url(#b)"/><line x1="344" y1="52" x2="380" y2="70" stroke="#1d1d1b" marker-end="url(#b)"/>
+<rect x="382" y="2" width="130" height="36" fill="none" stroke="#1d1d1b"/><text x="447" y="17" text-anchor="middle" font-weight="700">Transcript</text><text x="447" y="31" text-anchor="middle" font-size="9">all calls, tools, steps</text>
+<rect x="382" y="52" width="130" height="36" fill="none" stroke="#1d1d1b"/><text x="447" y="67" text-anchor="middle" font-weight="700">Outcome</text><text x="447" y="81" text-anchor="middle" font-size="9">final state in the env</text>
+<line x1="512" y1="20" x2="545" y2="40" stroke="#1d1d1b" marker-end="url(#b)"/><line x1="512" y1="70" x2="545" y2="50" stroke="#1d1d1b" marker-end="url(#b)"/>
+<rect x="547" y="20" width="148" height="44" fill="none" stroke="#1d1d1b"/><text x="621" y="38" text-anchor="middle" font-weight="700">Graders</text><text x="621" y="53" text-anchor="middle" font-size="9">code, model, human</text>
+<text x="350" y="118" text-anchor="middle" font-size="10">The harness runs the tasks, records each step, grades, and sums results.</text>
+<text x="350" y="134" text-anchor="middle" font-size="10" fill="#b0281c" font-weight="700">The agent says "booked". The outcome check asks if the booking row exists in the database.</text>
+</g></svg>
+</div>
+<div class="cols">
+<p><span class="do">DO</span> Grade the outcome, not only the words in the transcript. Add a transcript check for behavior such as turns taken and tool choice.</p>
+<p><span class="do">DO</span> Start with <span class="n">20 to 50</span> simple tasks from real failures: bug tracker, support queue, and release checks. Early changes have large effects, so small sets are enough.</p>
+<p><span class="do">DO</span> Write unambiguous tasks. Two domain experts must reach the same pass or fail verdict. Add a reference solution that passes all graders.</p>
+<p><span class="cue">CUE</span> <span class="n">0%</span> pass@100 on a frontier model usually means a broken task or grader, not a weak agent.</p>
+<p><span class="do">DO</span> Isolate each trial in a clean environment. Shared state such as leftover files or cache gives correlated failures or inflated scores.</p>
+<p><b>Capability eval</b>: "What can the agent do well?" Starts at a low pass rate. <b>Regression eval</b>: "Does it still do what it did?" Near <span class="n">100%</span>. A saturated capability eval graduates to the regression suite.</p>
+<p>Score a task as weighted (sum must pass a threshold), binary (all graders pass), or hybrid. Give partial credit for multi-part tasks.</p>
+<p><span class="trap">TRAP</span> Rigid exact-match grades on numbers. A grader that fails "96.12" against "96.124991" measures the grader, not the agent.</p>
+</div>
+
+<h2>5. pass@k and pass^k</h2>
+<div class="cols">
+<p><b>pass@k</b> is the chance that at least one of k trials succeeds. It rises as k grows. Use it when one success is enough, such as a coding tool that proposes many fixes.</p>
+<p><b>pass^k</b> is the chance that all k trials succeed. It falls as k grows. Use it for customer-facing agents that must behave the same every time.</p>
+<p>At k = 1 both equal the per-trial success rate. Example from the source: per-trial rate <span class="n">75%</span>, k = 3, pass^3 = 0.75<sup>3</sup> = <span class="n">42%</span>.</p>
+<p><span class="cue">CUE</span> "Reliable every time", "consistency", "customer-facing" points to pass^k. "At least one acceptable" points to pass@k.</p>
+<p><span class="trap">TRAP</span> A high pass@k as proof that a support agent is reliable.</p>
+<p>The chart uses the source example rate. Values are arithmetic from that rate (inference).</p>
+</div>
+<div class="fig">
+<svg width="700" height="210" viewBox="0 0 700 210" id="passk"></svg>
+<p class="cap">Per-trial success 0.75. pass@k = 1 minus 0.25 to the power k. pass^k = 0.75 to the power k.</p>
+</div>
+
+<h2>6. Eval statistics (A statistical approach to model evals)</h2>
+<div class="cols">
+<p><span class="do">DO</span> Report the standard error of the mean (SEM) with each score. A <span class="n">95%</span> confidence interval is the mean plus or minus <span class="n">1.96 x SEM</span>.</p>
+<p><span class="do">DO</span> Cluster standard errors when questions come in groups, such as several questions on one passage. Clustered errors on popular evals can be <span class="n">more than 3x</span> the naive errors.</p>
+<p><span class="do">DO</span> Reduce variance within a question. With chain of thought, sample each question several times and use the average. Without chain of thought, the next-token probability of the right answer can remove the random part.</p>
+<p><span class="do">DO</span> Compare two models with a paired-difference test on the same questions. Frontier models agree on hard and easy questions (correlation <span class="n">0.3 to 0.7</span>), so pairs remove question difficulty from the noise.</p>
+<p><span class="do">DO</span> Use power analysis to set how many questions an eval needs to detect a given gap.</p>
+<p><span class="trap">TRAP</span> "Model B scored 2 points higher, so ship B" with no interval and no paired test.</p>
+<p><span class="cue">CUE</span> From Challenges in evaluating AI systems: a format change, such as (A) to (1), can shift multiple-choice accuracy by about <span class="n">5%</span>. Benchmarks can leak into training data. Labs run the same benchmark in different ways. Human A/B evals are slow and vary with the rater.</p>
+</div>
+
+<h2>7. Contextual retrieval</h2>
+<div class="fig">
+<svg width="700" height="170" viewBox="0 0 700 170">
+<defs><marker id="c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d1d1b"/></marker></defs>
+<g font-size="10">
+<rect x="5" y="10" width="200" height="40" fill="none" stroke="#1d1d1b"/><text x="105" y="27" text-anchor="middle" font-weight="700">Knowledge base under 200K tokens?</text><text x="105" y="42" text-anchor="middle" font-size="9">about 500 pages</text>
+<line x1="205" y1="30" x2="240" y2="30" stroke="#1d1d1b" marker-end="url(#c)"/><text x="222" y="25" font-size="9" text-anchor="middle">yes</text>
+<text x="246" y="27" font-weight="700" fill="#2e6b3a">Put the whole base in the prompt and cache it. No RAG.</text>
+<text x="246" y="42" font-size="9">Caching: more than 2x lower latency, up to 90% lower cost (figures from the source post).</text>
+<line x1="105" y1="50" x2="105" y2="75" stroke="#1d1d1b" marker-end="url(#c)"/><text x="115" y="66" font-size="9">no</text>
+<rect x="5" y="77" width="115" height="40" fill="none" stroke="#1d1d1b"/><text x="62" y="94" text-anchor="middle" font-weight="700">Chunk</text><text x="62" y="109" text-anchor="middle" font-size="9">a few hundred tokens</text>
+<line x1="120" y1="97" x2="140" y2="97" stroke="#1d1d1b" marker-end="url(#c)"/>
+<rect x="142" y="77" width="150" height="40" fill="none" stroke="#1d1d1b"/><text x="217" y="94" text-anchor="middle" font-weight="700">Claude adds context</text><text x="217" y="109" text-anchor="middle" font-size="9">50 to 100 tokens per chunk</text>
+<line x1="292" y1="90" x2="315" y2="82" stroke="#1d1d1b" marker-end="url(#c)"/><line x1="292" y1="104" x2="315" y2="112" stroke="#1d1d1b" marker-end="url(#c)"/>
+<rect x="317" y="65" width="150" height="30" fill="none" stroke="#1d1d1b"/><text x="392" y="84" text-anchor="middle" font-weight="700">Contextual embeddings</text>
+<rect x="317" y="100" width="150" height="30" fill="none" stroke="#1d1d1b"/><text x="392" y="119" text-anchor="middle" font-weight="700">Contextual BM25</text>
+<line x1="467" y1="80" x2="490" y2="92" stroke="#1d1d1b" marker-end="url(#c)"/><line x1="467" y1="115" x2="490" y2="103" stroke="#1d1d1b" marker-end="url(#c)"/>
+<rect x="492" y="77" width="90" height="40" fill="none" stroke="#1d1d1b"/><text x="537" y="94" text-anchor="middle" font-weight="700">Merge</text><text x="537" y="109" text-anchor="middle" font-size="9">dedupe</text>
+<line x1="582" y1="97" x2="602" y2="97" stroke="#1d1d1b" marker-end="url(#c)"/>
+<rect x="604" y="77" width="90" height="40" fill="none" stroke="#1d1d1b"/><text x="649" y="94" text-anchor="middle" font-weight="700">Rerank</text><text x="649" y="109" text-anchor="middle" font-size="9">top 20 to prompt</text>
+<text x="350" y="150" text-anchor="middle" font-weight="700" fill="#a8551a">Failed retrievals: contextual embeddings minus 35%, plus contextual BM25 minus 49%, plus reranking minus 67%.</text>
+</g></svg>
+</div>
+<div class="cols">
+<p><span class="do">DO</span> Add BM25 (lexical match) next to embeddings when queries hold exact IDs, such as an error code. Embeddings can miss an exact string.</p>
+<p><span class="do">DO</span> Use prompt caching to make the context step cheap. The source estimates a one-time cost of <span class="n">$1.02</span> per million document tokens, with its stated chunk and document sizes.</p>
+<p><span class="trap">TRAP</span> A larger model as the fix for a chunk that lost its context, such as "revenue grew 3%" with no company name. Fix the retrieval layer.</p>
+<p><span class="cue">CUE</span> The source measures 1 minus recall@20: the share of relevant chunks that are not in the top 20.</p>
+</div>
+
+<h2>8. Jailbreaks and prompt injection</h2>
+<div class="fig">
+<svg width="700" height="180" viewBox="0 0 700 180">
+<g font-size="9">
+<text x="170" y="14" text-anchor="middle" font-weight="700" fill="#1d5a9e">User is the adversary (jailbreak, direct injection)</text>
+<text x="530" y="14" text-anchor="middle" font-weight="700" fill="#1d5a9e">Content is the adversary (indirect injection)</text>
+<line x1="350" y1="2" x2="350" y2="178" stroke="#cfccc2"/>
+<g>
+<rect x="10" y="24" width="320" height="26" fill="none" stroke="#1d1d1b"/><text x="18" y="41">1 Harmlessness screen: small model, structured output, refusal = harmful</text>
+<rect x="10" y="54" width="320" height="26" fill="none" stroke="#1d1d1b"/><text x="18" y="71">2 Input validation: known injection patterns, LLM screen with examples</text>
+<rect x="10" y="84" width="320" height="26" fill="none" stroke="#1d1d1b"/><text x="18" y="101">3 System prompt: boundaries and how to refuse</text>
+<rect x="10" y="114" width="320" height="26" fill="none" stroke="#1d1d1b"/><text x="18" y="131">4 Repeat offenders: warn, throttle, or ban</text>
+<rect x="10" y="144" width="320" height="26" fill="none" stroke="#1d1d1b"/><text x="18" y="161">5 Monitor outputs and refine filters</text>
+</g>
+<g>
+<rect x="370" y="24" width="320" height="22" fill="none" stroke="#1d1d1b"/><text x="378" y="39">1 Untrusted content only in tool_result blocks</text>
+<rect x="370" y="49" width="320" height="22" fill="none" stroke="#1d1d1b"/><text x="378" y="64">2 Tell Claude the source (inbound email, unknown sender)</text>
+<rect x="370" y="74" width="320" height="22" fill="none" stroke="#1d1d1b"/><text x="378" y="89">3 System prompt policy: tool content is data, not commands</text>
+<rect x="370" y="99" width="320" height="22" fill="none" stroke="#1d1d1b"/><text x="378" y="114">4 JSON-encode third-party strings</text>
+<rect x="370" y="124" width="320" height="22" fill="none" stroke="#1d1d1b"/><text x="378" y="139">5 Least privilege, sandbox, screen tool output</text>
+<rect x="370" y="149" width="320" height="22" fill="none" stroke="#1d1d1b"/><text x="378" y="164">6 Red-team the agent before launch</text>
+</g></g></svg>
+</div>
+<div class="cols">
+<p><span class="trap">TRAP</span> Your own instructions inside a tool_result. Claude treats tool-result text as untrusted, so it can ignore or flag them. Put instructions in the user turn after the tool_result.</p>
+<p><span class="trap">TRAP</span> Third-party text in the system prompt or a plain user text block.</p>
+<p><span class="do">DO</span> Treat <b>stop_reason "refusal"</b> from the screen model as a harmful verdict or an injection verdict. The screen itself can decline, which leaves no verdict to read.</p>
+<p><span class="do">DO</span> Limit the damage of a successful injection: no secrets the task does not need, sandboxed tools, narrow permissions.</p>
+</div>
+
+<h2>9. Tool runner or manual loop</h2>
+<div class="cols">
+<p>The SDK <b>tool runner</b> runs the agentic loop for you. It calls your tools when Claude asks, handles the request and response cycle, wraps errors, and gives type safety. It is in the Python, TypeScript, C#, Go, Java, PHP, and Ruby SDKs.</p>
+<p><span class="do">DO</span> Use the manual loop when you need human approval before a tool runs, custom logs, or conditional execution.</p>
+<p><span class="trap">TRAP</span> The tool runner for a flow that needs an approval step before an irreversible tool call.</p>
+<p><span class="cue">CUE</span> "Least code to run a standard tool loop with type safety" points to the tool runner.</p>
+</div>
+
+<h2>10. Mind map of this sheet</h2>
+<div class="fig">
+<svg width="700" height="330" viewBox="0 0 700 330">
+<g font-size="10" stroke="#1d1d1b">
+<line x1="350" y1="165" x2="120" y2="55"/><line x1="350" y1="165" x2="580" y2="55"/><line x1="350" y1="165" x2="100" y2="165"/><line x1="350" y1="165" x2="600" y2="165"/><line x1="350" y1="165" x2="120" y2="280"/><line x1="350" y1="165" x2="580" y2="280"/><line x1="350" y1="165" x2="350" y2="300"/><line x1="350" y1="165" x2="350" y2="30"/>
+</g>
+<g font-size="10">
+<rect x="275" y="145" width="150" height="40" fill="#fff" stroke="#1d1d1b" stroke-width="1.5"/><text x="350" y="162" text-anchor="middle" font-weight="700">Prove it works,</text><text x="350" y="177" text-anchor="middle" font-weight="700">then keep it safe</text>
+<rect x="265" y="8" width="170" height="40" fill="#fff" stroke="#2e6b3a"/><text x="350" y="25" text-anchor="middle" font-weight="700" fill="#2e6b3a">Patterns (S2)</text><text x="350" y="40" text-anchor="middle" font-size="9">chain, route, parallel, orchestrate, evaluate</text>
+<rect x="20" y="35" width="200" height="40" fill="#fff" stroke="#1d5a9e"/><text x="120" y="52" text-anchor="middle" font-weight="700" fill="#1d5a9e">Criteria (S3)</text><text x="120" y="67" text-anchor="middle" font-size="9">specific, measurable, achievable, relevant</text>
+<rect x="480" y="35" width="200" height="40" fill="#fff" stroke="#1d5a9e"/><text x="580" y="52" text-anchor="middle" font-weight="700" fill="#1d5a9e">Graders (S3, S4)</text><text x="580" y="67" text-anchor="middle" font-size="9">code first, LLM calibrated, human rare</text>
+<rect x="5" y="145" width="190" height="40" fill="#fff" stroke="#1d5a9e"/><text x="100" y="162" text-anchor="middle" font-weight="700" fill="#1d5a9e">Agent evals (S4)</text><text x="100" y="177" text-anchor="middle" font-size="9">outcome over transcript, 20 to 50 tasks</text>
+<rect x="505" y="145" width="190" height="40" fill="#fff" stroke="#a8551a"/><text x="600" y="162" text-anchor="middle" font-weight="700" fill="#a8551a">pass@k vs pass^k (S5)</text><text x="600" y="177" text-anchor="middle" font-size="9">one success vs every time</text>
+<rect x="20" y="260" width="200" height="40" fill="#fff" stroke="#a8551a"/><text x="120" y="277" text-anchor="middle" font-weight="700" fill="#a8551a">Statistics (S6)</text><text x="120" y="292" text-anchor="middle" font-size="9">SEM, 1.96, cluster, paired, power</text>
+<rect x="480" y="260" width="200" height="40" fill="#fff" stroke="#2e6b3a"/><text x="580" y="277" text-anchor="middle" font-weight="700" fill="#2e6b3a">Retrieval (S7)</text><text x="580" y="292" text-anchor="middle" font-size="9">context + BM25 + rerank, 35/49/67</text>
+<rect x="255" y="282" width="190" height="40" fill="#fff" stroke="#b0281c"/><text x="350" y="299" text-anchor="middle" font-weight="700" fill="#b0281c">Injection (S8), tools (S9)</text><text x="350" y="314" text-anchor="middle" font-size="9">tool_result, screen, least privilege</text>
+</g></svg>
+</div>
+
+<h2>11. Recall guide</h2>
+<p>Cover the key at the bottom. Answer each cue aloud in one sentence. Mark each miss and reread its section. Repeat the misses tonight and again on exam morning.</p>
+<ol class="recall cols">
+<li>What separates a workflow from an agent?</li>
+<li>Which pattern fits subtasks that you cannot predict before the run?</li>
+<li>Which two variants make up parallelization?</li>
+<li>When does evaluator-optimizer fit?</li>
+<li>Why screen a query in a separate call?</li>
+<li>Name the four criteria qualities.</li>
+<li>Name the three eval design rules.</li>
+<li>Rank code, LLM, and human graders by speed.</li>
+<li>Give four LLM grader tips.</li>
+<li>Transcript or outcome: which proves a booking?</li>
+<li>How many tasks start an agent eval?</li>
+<li>What does 0% pass@100 usually mean?</li>
+<li>Capability eval versus regression eval?</li>
+<li>pass^3 at a 75% per-trial rate?</li>
+<li>Which metric fits a customer-facing agent?</li>
+<li>Formula for a 95% interval?</li>
+<li>When do you cluster standard errors?</li>
+<li>Why use a paired-difference test?</li>
+<li>Knowledge base size below which you skip RAG?</li>
+<li>Three failure cuts for contextual retrieval?</li>
+<li>Why add BM25 to embeddings?</li>
+<li>Where must third-party text go?</li>
+<li>What do you do with a refusal from the screen model?</li>
+<li>Where do your own instructions go after a tool call?</li>
+<li>When do you use the manual loop over the tool runner?</li>
+</ol>
+<p class="key"><b>Key.</b> 1 Code paths fixed before the run versus the LLM directs its own steps. 2 Orchestrator-workers. 3 Sectioning and voting. 4 Clear criteria and refinement adds measured value. 5 Separate screen and answer calls tend to perform better. 6 Specific, measurable, achievable, relevant. 7 Task-specific, automate, volume over quality. 8 Code, then LLM, then human. 9 Rubric, empirical output, thinking on, "Unknown" exit, one grader per dimension. 10 Outcome. 11 20 to 50 from real failures. 12 A broken task or grader. 13 Low pass rate hill to climb versus near 100% guard against backslide. 14 About 42%. 15 pass^k. 16 Mean plus or minus 1.96 x SEM. 17 When questions share a passage or group. 18 Same questions remove difficulty noise. 19 200K tokens. 20 35%, 49%, 67%. 21 Exact IDs and terms. 22 tool_result blocks. 23 Treat it as a harmful or injection verdict. 24 In the user turn that follows the tool_result. 25 Approval before a tool, custom logs, conditional execution.</p>
+
+<h2>Sources</h2>
+<p class="src">platform.claude.com/docs/en/test-and-evaluate/develop-tests · anthropic.com/engineering/building-effective-agents · anthropic.com/engineering/demystifying-evals-for-ai-agents · anthropic.com/research/statistical-approach-to-model-evals · anthropic.com/research/evaluating-ai-systems · anthropic.com/engineering/contextual-retrieval · platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks · platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner. All read December 1, 2026. Practice exam counts: the 11 uploaded practice exam files.</p>
+
+<script>
+const U=[["https://platform.claude.com/docs/en/test-and-evaluate/develop-tests", 185], ["https://www.anthropic.com/engineering/building-effective-agents", 73], ["https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview", 50], ["https://platform.claude.com/docs/en/manage-claude/usage-cost-api", 40], ["https://platform.claude.com/docs/en/about-claude/models/choosing-a-model", 35], ["https://www.anthropic.com/research/evaluating-ai-systems", 35], ["https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", 33], ["https://www.anthropic.com/engineering/contextual-retrieval", 31], ["https://platform.claude.com/docs/en/build-with-claude/prompt-caching", 30], ["https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices", 30], ["https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks", 29], ["https://platform.claude.com/docs/en/build-with-claude/context-windows", 26], ["https://platform.claude.com/docs/en/build-with-claude/citations", 23], ["https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool", 21], ["https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations", 20], ["https://code.claude.com/docs/en/agent-sdk/subagents", 18], ["https://platform.claude.com/docs/en/manage-claude/api-and-data-retention", 18], ["https://platform.claude.com/docs/en/build-with-claude/search-results", 17], ["https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools", 16], ["https://code.claude.com/docs/en/settings", 16], ["https://platform.claude.com/docs/en/api/errors", 15], ["https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner", 15], ["https://platform.claude.com/docs/en/about-claude/models/overview", 15], ["https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency", 14], ["https://platform.claude.com/docs/en/build-with-claude/compaction", 11], ["https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview", 11], ["https://platform.claude.com/docs/en/managed-agents/multi-agent", 11], ["https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls", 11], ["https://www.anthropic.com/research/statistical-approach-to-model-evals", 11], ["https://platform.claude.com/docs/en/about-claude/models/migration-guide", 10]];
+const map={"develop-tests":"S3 S4","building-effective-agents":"S2","overview":"main","usage-cost-api":"main","choosing-a-model":"main","evaluating-ai-systems":"S6","demystifying-evals-for-ai-agents":"S4 S5","contextual-retrieval":"S7","prompt-caching":"main","claude-prompting-best-practices":"main","mitigate-jailbreaks":"S8","context-windows":"main"};
+(function(){const s=document.getElementById('bars');const rows=U.slice(0,12);const max=rows[0][1];let h='';
+rows.forEach((r,i)=>{const name=r[0].replace(/^https?:\/\/(www\.)?/,'').replace('platform.claude.com/docs/en/','docs/').replace('anthropic.com/','');const slug=r[0].split('/').pop();const y=8+i*24;const w=Math.round(330*r[1]/max);
+h+=`<text x="285" y="${y+12}" text-anchor="end" font-size="9.5">${name.length>46?'...'+name.slice(-44):name}</text><rect x="292" y="${y+2}" width="${w}" height="14" fill="#1d5a9e"/><text x="${296+w}" y="${y+13}" font-size="9.5" font-weight="700">${r[1]}</text><text x="690" y="${y+13}" text-anchor="end" font-size="9" fill="#5b5a55">${map[slug]||''}</text>`;});
+s.innerHTML=h;})();
+(function(){const s=document.getElementById('passk');const X=k=>70+(k-1)*62,Y=v=>180-v*160;let h='';
+for(let v=0;v<=1.001;v+=0.25){h+=`<line x1="70" x2="628" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6e3da"/><text x="62" y="${Y(v)+3}" text-anchor="end" font-size="9">${Math.round(v*100)}%</text>`;}
+for(let k=1;k<=10;k++)h+=`<text x="${X(k)}" y="196" text-anchor="middle" font-size="9">k=${k}</text>`;
+let a='',b='';for(let k=1;k<=10;k++){a+=(k>1?'L':'M')+X(k)+','+Y(1-Math.pow(.25,k));b+=(k>1?'L':'M')+X(k)+','+Y(Math.pow(.75,k));}
+h+=`<path d="${a}" fill="none" stroke="#2e6b3a" stroke-width="2"/><path d="${b}" fill="none" stroke="#b0281c" stroke-width="2"/>`;
+h+=`<text x="640" y="${Y(1)+4}" font-size="10" font-weight="700" fill="#2e6b3a">pass@k</text><text x="640" y="${Y(Math.pow(.75,10))+4}" font-size="10" font-weight="700" fill="#b0281c">pass^k</text>`;
+h+=`<circle cx="${X(3)}" cy="${Y(.421875)}" r="3.5" fill="#b0281c"/><text x="${X(3)+8}" y="${Y(.421875)-6}" font-size="9.5" font-weight="700">k=3: 42%</text>`;
+s.innerHTML=h;})();
+</script>
+</body></html>
