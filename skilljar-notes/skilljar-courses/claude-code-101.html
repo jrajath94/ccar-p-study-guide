@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Code 101. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Claude Code 101. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Claude Code 101, Claude Academy, https://academy.claude.com/courses/claude-code-101 . Academy count: 12 lessons, 1.5 hr. Section list: What is Claude Code 2, Your first prompt 2, Daily workflows 3, Customizing Claude Code 5.</p>
+<p class="small">Coverage statement: section list verified from the Academy course page on 2026-12-02. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>Claude Code 101 takes a new user from zero to daily use. Four groups: what the tool is, the first prompt, daily workflows, and custom setup. This page is the base under the Claude Code in Action page.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>What is Claude Code</td><td>2 lessons</td></tr><tr><td>Your first prompt</td><td>2 lessons</td></tr><tr><td>Daily workflows</td><td>3 lessons</td></tr><tr><td>Customizing Claude Code</td><td>5 lessons</td></tr><tr><td>Time</td><td>1.5 hr</td></tr></table>
+<section class="d7"><h2>Group 1. What is Claude Code</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Claude Code is an agent in your terminal. It reads your code base, edits files, and runs commands with your OK.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ T[Terminal in your project] --&gt; A[Agent reads the code base]
+ A --&gt; E[Agent edits files]
+ E --&gt; R[Agent runs tests]
+ R --&gt; Y[You review the diff]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>It lives where the code lives: the terminal, in the project folder.</li><li>It works on the real files, not on pasted text in a chat.</li><li>Each act with side effects asks for your OK first, per your mode.</li><li>It reports what it did. You read the diff and the test result.</li><li>It is a tool with reach. Reach needs rules, same as API tools.</li></ul>
+<p>Chat Claude talks about code. Claude Code works in code. That gap is the whole point of the tool.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Claude Code is not an auto pilot with no review. The diff review is a core step, not an extra.</p></div>
+</section><section class="d7"><h2>Group 2. Your first prompt</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A first prompt names the goal, the files in scope, and the check that proves done.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ G[Goal in one line] --&gt; S[Scope: files and ban list]
+ S --&gt; W[Agent works in small steps]
+ W --&gt; C[Check: test or diff read]
+ C --&gt; A[Accept or steer]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Start small: one bug, one small feature, one test fix.</li><li>Name the files in scope. Name files that stay off limits.</li><li>Ask for a plan first on any task with more than two steps.</li><li>Watch the first acts. Steer early, when the cost is low.</li><li>End with a check: a test run or a diff read, named in the prompt.</li></ul>
+<p>First prompt skill is brief skill. The subagents page takes this same skill and scales it to helper agents.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A vague first prompt on a big task is the top new user fault. Small task, clear scope, named check.</p></div>
+</section><section class="d7"><h2>Group 3. Daily workflows</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Daily work has four repeat shapes: fix, build, explain, and test.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ F[Fix: error text in, cause and patch out] --&gt; B[Build: spec in, code and tests out]
+ B --&gt; E[Explain: code in, plain map out]
+ E --&gt; T[Test: change in, test cases out]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Fix: paste the error and the log tail. Ask for cause first, patch next.</li><li>Build: give the spec and the form rules of the code base. Ask for tests with the code.</li><li>Explain: ask for a map of a file or flow before you edit an area you do not know.</li><li>Test: ask for test cases from the spec, then run them and read the result.</li><li>Close each task with a short sum of what changed, for your notes.</li></ul>
+<p>Repeat shapes earn repeat prompts. Save the prompts that work as team assets.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Tests from the same mind that wrote the code share blind spots. Key paths need a human test case too.</p></div>
+</section><section class="d7"><h2>Group 4. Customizing Claude Code. CLAUDE.md and settings</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A CLAUDE.md file is project orders in text: build steps, style rules, and ban lists that load each run.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ M[CLAUDE.md at project root] --&gt; L[Loads at run start]
+ S[Settings: user and project layers] --&gt; L
+ L --&gt; A[Agent works under your rules]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Write build and test commands in CLAUDE.md. The agent stops guess work on steps.</li><li>Add style rules: names, forms, and patterns your team holds.</li><li>Add ban lists: files, commands, and acts that need a human.</li><li>Settings sit in layers: user layer for you, project layer for the repo, local layer for your box.</li><li>Keep CLAUDE.md short and true. A stale rule harms each run.</li></ul>
+<p>Custom setup is the D7 core: team configuration layers. User, project, and local layers stack, and the near layer wins on a clash.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> CLAUDE.md is orders, not a wish list. Each line must be a rule a run can obey and a review can check.</p></div>
+</section><section class="d3"><h2>Deep dive. Permissions and safe reach</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Permission modes set how much the agent can do before it asks you.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ A[Act with no side effect: read] --&gt;|runs free| W[Work goes on]
+ B[Act with side effect: write, run] --&gt; Q{Ask mode on?}
+ Q --&gt;|yes| H[You OK the act]
+ Q --&gt;|no| W</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Read acts are free: search, read, and list cost no risk.</li><li>Write acts change state: file edits and shell runs need a mode rule.</li><li>Set modes by task risk: strict for new code bases, loose for known small tasks.</li><li>Allow lists name safe commands once, such as the test run, to cut prompt noise.</li><li>A deny list beats an allow list. Ban the risky command in plain text.</li></ul>
+<p>This is least reach in a new form: same rule as MCP roots and subagent tool lists.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Loose mode on an unknown repo is the trap. Start strict, earn loose mode with proof.</p></div>
+</section>
+<section class="d7"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: goal, scope, check. Three parts in each Claude Code prompt.</li><li>CCAR-P links: D7 developer productivity at strong weight.</li><li>FDE links: build block base skill.</li><li>CCDV-P links: P7 agent fleet and workflow part.</li><li>Trap pair: CLAUDE.md loads each run. Settings stack in layers, near layer wins.</li></ul></div></section>
+</main></body></html>
