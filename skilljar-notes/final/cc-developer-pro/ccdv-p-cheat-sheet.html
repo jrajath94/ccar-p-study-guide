@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCDV-P Cheat Sheet</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<!-- PENDING-EXTRACTION: Cheat sheet facts rest on the same source base as the revision page for this track. -->
+<h1>CCDV-P Cheat Sheet</h1><p class="small">Status: UNVERIFIED. All numbers here rest on third party reports of guide v1.0, November 2026. Exam claim: 70 items, 60 scored, 120 minutes, pass 720, fee 175 US dollars.</p><table><tr><th>Item</th><th>Fact to hold</th><th>Trap</th></tr><tr><td>P1 Production integration, 20% UNVERIFIED</td><td>Tool loop with a step cap. Ground facts by fetch.</td><td>Loop with no cap.</td></tr><tr><td>P2 Agent architecture, 17% UNVERIFIED</td><td>Lead agent controls. Small context per helper.</td><td>Full context to all helpers.</td></tr><tr><td>P3 Observability, 12% UNVERIFIED</td><td>Logs, traces, metrics. Mask secrets in logs.</td><td>Full prompts in logs.</td></tr><tr><td>P4 Evaluation, 12% UNVERIFIED</td><td>Eval gate in CI with a floor value.</td><td>Gate with no number.</td></tr><tr><td>P5 Guardrails, 11% UNVERIFIED</td><td>Run time guards on input, output, tools.</td><td>Design time rules only.</td></tr><tr><td>P6 Debug and incidents, 10% UNVERIFIED</td><td>Find the fault layer first. Replay the run.</td><td>Model swap as first fix.</td></tr><tr><td>P7 Fleet operations, 10% UNVERIFIED</td><td>One config base. Small group update first.</td><td>Fleet wide update at once.</td></tr><tr><td>P8 Cost and latency, 8% UNVERIFIED</td><td>Tier, cache, batch. Fix big cost lines first.</td><td>Batch for live chat.</td></tr></table>
+</main></body></html>
