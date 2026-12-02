@@ -32,46 +32,79 @@ svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
  D --> P[Proof at each step]</pre>
 <section class="d5"><h2>Course 1. AI Capabilities and Limitations</h2><p class="small">Block: Core</p>
 <div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Know what the model can and can not do before you sell a plan.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ T[Customer task] --> L[Limit check] --> P[Proof step in plan] --> H[Honest plan]</pre>
 <p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Learn the four machine properties: next token prediction, knowledge, working memory, steerability.</li><li>Map each customer task to a property. Name the weak property in the plan.</li><li>Set proof steps for weak spots: source in prompt, search tools, human check.</li><li>Full notes sit in the AI Fluency family page in skilljar-courses.</li></ul>
 <p>FDE field use: this course is the honesty base. A forward deployed engineer who names limits early keeps the room. One who learns limits from a failed demo loses the room.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> A pilot on a weak property task with no proof step fails in week one and kills trust.</p></div></section><section class="d6"><h2>Course 2. AI Fluency for Builders</h2><p class="small">Block: Core</p>
 <div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Teach the customer team the 4D frame on their own build work.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ T[Task] --> D[4D frame] --> B[Build step] --> C[Check the result]</pre>
 <p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Run Delegation, Description, Discernment, and Diligence on real builder tasks.</li><li>Set acceptance tests before AI build work starts.</li><li>Coach the ship, fix, or stop call with tests as the safety net.</li><li>Full notes sit in the AI Fluency family page in skilljar-courses.</li></ul>
 <p>Adoption grows when the frame lands on live work in week one. Keep the frame short and the tasks real.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Train on toy tasks and the team learns zero. Train on their next real task.</p></div></section><section class="d1"><h2>Course 3. Claude Platform and Model Foundations</h2><p class="small">Block: Core</p><p class="small">PARTNER-TEXT-PENDING: lesson text for this course has no read in this run. Notes rest on the path description and public Anthropic material.</p>
 <div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Know the platform parts and the model family before design work starts.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ P[Platform parts] --> M[Model facts] --> F[First build]</pre>
 <p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Name the platform parts: API, console, models, tools, and cloud hosts.</li><li>State what each part owns and what your code owns.</li><li>Map model tiers to task types at a first pass level.</li><li>Feed the map into the model choice course next in the path.</li></ul>
 <p>This is a partner path course. Its facts here rest on the path description. Verify names and ids in partner material at delivery time.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Design on a vague platform picture leads to host and feature errors late in the pilot.</p></div></section><section class="d2"><h2>Course 4. Choosing the Right Claude Model</h2><p class="small">Block: Core</p><p class="small">PARTNER-TEXT-PENDING: lesson text for this course has no read in this run. Notes rest on the path description and public Anthropic material.</p>
 <div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Pick the model by task proof: score, cost, and speed on real cases.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ T[Test set] --> S[Score, cost, speed] --> P[Pick the model]</pre>
 <p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Sort tasks by type: reason deep, daily work, high volume short work.</li><li>Run the eval set per tier. Record score, cost, and time.</li><li>Set a route rule per task type. Send hard cases up, keep easy cases low.</li><li>Re-run the pick on price or model change.</li></ul>
 <p>Short course, high field value. Model choice is the first cost talk in each pilot review. Bring the eval table, not a view.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Top model for all tasks is the cost trap. Small model for a hard task is the quality trap.</p></div></section><section class="d3"><h2>Course 5. Claude Platform 101</h2><p class="small">Block: Building</p>
 <div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Build the loop by hand, then add reach, context care, and hand off choice.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ F[First API call] --> T[Tool use] --> B[Build a small app]</pre>
 <p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>First call, model choice, agent loop, Tool Runner, in that order.</li><li>Add server tools, Skills, and MCP reach with host support checks.</li><li>Plan context care past turn ten: compact, clear, store out of band.</li><li>Full notes sit in the Claude Platform 101 page in skilljar-courses.</li></ul>
 <p>In FDE work, this course is the build spine for the pilot app. Teach it to the customer dev team in week one of the build block.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Tool Runner with no hand loop base leaves the team blind at the first fault.</p></div></section><section class="d7"><h2>Course 6. Claude Code 101</h2><p class="small">Block: Building</p>
 <div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Set up Claude Code for the team: loop, modes, CLAUDE.md, and review habits.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ P[Prompt with scope] --> A[Agent works] --> D[Diff review]</pre>
 <p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Install across the team tools: terminal, editor, desktop, web.</li><li>Teach the rhythm: Explore, Plan, Code, Commit.</li><li>Write the project CLAUDE.md with the team in the room.</li><li>Full notes base sits in the Claude Code in action page plus the subagent and skills pages.</li></ul>
 <p>DEPTH-PENDING: a stand alone Claude Code 101 notes page has no build in this run. Its section list sits in the manifest: What is Claude Code 2, Your first prompt 2, Daily workflows 3, Customizing 5.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> A solo setup per dev gives five odd setups. One team base gives one fix point.</p></div></section><section class="d7"><h2>Course 7. Claude Code in Action</h2><p class="small">Block: Building</p>
 <div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Run long, low watch Claude Code work with steer, hooks, and proof at the end.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ S[Steer the work] --> C[Configure] --> A[Automate] --> V[Verify and share]</pre>
 <p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Steer with plan mode, steer compaction, and rewind.</li><li>Configure with a lean CLAUDE.md, skills, permission modes, and hooks.</li><li>Automate with cloud tasks, headless runs, and pull request flows.</li><li>Full notes sit in the Claude Code in action page in skilljar-courses.</li></ul>
 <p>FDE use: set this stack at the customer site in the build block. The plugin pack from block 4 of the course is a clean hand off asset.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Hands off run plus claim based trust is the field fail. Proof scale must grow as watch drops.</p></div></section><section class="d3"><h2>Course 8. Introduction to MCP</h2><p class="small">Block: Building</p>
 <div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Connect Claude to customer systems with one protocol for tools, resources, and prompts.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ H[Host] --> C[MCP client] --> S[MCP server] --> D[Data and tools]</pre>
 <p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Server offers tools the model can ask for, resources the app reads in, prompts the user picks.</li><li>Build a server with the Python SDK and test with the Inspector tool.</li><li>Build a client that reads resources and runs the full flow.</li><li>Full depth sits in the MCP pages in skilljar-courses, intro facts plus advanced topics.</li></ul>
 <p>Customer systems are the FDE home ground. MCP turns a per app build into a per system build that many apps can share.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Tool, resource, and prompt mix ups are the top MCP exam fault. Tools are model led, resources are app led, prompts are user led.</p></div></section><section class="d2"><h2>Course 9. Introduction to Agent Skills</h2><p class="small">Block: Building</p>
 <div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Pack customer procedures as skills so the pilot runs the same way each time.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ S[Skill file] --> L[Loads on task match] --> R[Repeat work in one form]</pre>
 <p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Write SKILL.md with a sharp description as the match key.</li><li>Pre-approve the tool set per skill with care.</li><li>Share by repo or plugin so the whole pilot team runs one base.</li><li>Full notes sit in the agent skills page in skilljar-courses.</li></ul>
 <p>Pilot gold: turn each workshop fix into a skill on the spot. The customer sees value stack up in files they own.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> A procedure in a chat thread dies with the thread. A skill lives in the repo and fires on fit.</p></div></section><section class="d6"><h2>Course 10. Delivery Methodology</h2><p class="small">Block: Delivering</p><p class="small">PARTNER-TEXT-PENDING: lesson text for this course has no read in this run. Notes rest on the path description and public Anthropic material.</p>
 <div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Run the pilot as a set path: find the task, build thin, prove, then scale.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ B[Baseline] --> P[Pilot] --> M[Measure] --> C[Grow, fix, or stop call]</pre>
 <p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Start with task find: pick a high pain, high proof task with a named owner.</li><li>Build a thin first version in days, not months. One task, one team, one metric.</li><li>Prove with an eval set and user facts. Show score and time saved with real data.</li><li>Scale in waves after proof: new team, new task, same base.</li></ul>
 <p>This is a partner path course. Steps here rest on the path description and standard Anthropic delivery reports. Verify step names in partner material at delivery time.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> A big bang launch with no thin proof is the classic delivery fail.</p></div></section><section class="d6"><h2>Course 11. Driving Enterprise Adoption of Claude</h2><p class="small">Block: Delivering</p><p class="small">PARTNER-TEXT-PENDING: lesson text for this course has no read in this run. Notes rest on the path description and public Anthropic material.</p>
 <div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Adoption is a wave plan: champions first, proof stories next, wide rollout last.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ W[Small user wave] --> T[Train and support] --> V[Value proof] --> S[Scale a step]</pre>
 <p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Pick champions in each team. Train them first, on their real tasks.</li><li>Collect proof stories with numbers: time saved, error drop, user quotes with consent.</li><li>Run office hours and a help channel. Fast help in week one sets the trend.</li><li>Track use and score facts per wave. Fix weak spots before the next wave.</li></ul>
 <p>This is a partner path course. Steps here rest on the path description and the enterprise rollout themes in Deploying Claude Enterprise with confidence. Verify in partner material at delivery time.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> A tool drop with no champions and no help path stalls at ten percent use.</p></div></section>
