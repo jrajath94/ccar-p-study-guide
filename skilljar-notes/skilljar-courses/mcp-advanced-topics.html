@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MCP: Advanced Topics. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>MCP: Advanced Topics. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Model Context Protocol: Advanced topics, Claude Academy, https://academy.claude.com/courses/model-context-protocol-advanced-topics . Academy count: 11 lessons plus 1 quiz, 1.5 hr. Sections on the course page: Core MCP features, 6 lessons. Transports and communication, 5 lessons.</p>
+<p class="small">Coverage statement: lesson list verified from the Academy course page on 2026-12-02. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>The intro MCP course builds a server and a client. This course runs them in production: server asks, long runs, file fences, wire rules, and scale choices. Read the intro course facts first if the three primitives feel new.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Core MCP features</td><td>6 lessons</td></tr><tr><td>Transports and communication</td><td>5 lessons</td></tr><tr><td>Quiz</td><td>1 graded quiz, not part of these notes</td></tr></table>
+
+<section class="d3"><h2>Core feature 1. Sampling. The server asks the client for a model call</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> In sampling, an MCP server asks the client to run a model call for it.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ S[MCP server needs text work] --&gt; Q[Sampling request to client]
+ Q --&gt; H[Host app asks the user]
+ H --&gt; M[Client model runs the call]
+ M --&gt; S</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Base MCP flow: the client asks the server for tools and data.</li><li>Sampling flips one step: the server asks the client for a model completion.</li><li>Cost and model choice move to the client side. The server stays light.</li><li>The host must show and approve sampling asks. A silent model call on the user bill is a trust fault.</li><li>Use sampling when a server needs a summary or a sort step but owns no model key.</li></ul>
+<p>Security rule: the client sets caps on sampling: model, size, and rate. A server with free sampling rights can drain a user budget.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Sampling is server to client, not client to server. Items that flip the path are wrong.</p></div>
+</section><section class="d3"><h2>Core feature 2. Progress, logging, and context notes</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Long tool runs must talk back: progress notes, log lines, and status.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ T[Long tool run starts] --&gt; P1[Progress note 25 percent]
+ P1 --&gt; P2[Progress note 60 percent]
+ P2 --&gt; D[Done plus result]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>A progress note carries a done share and a total, so the app can draw a bar or a line of text.</li><li>Log messages from a server carry a level: debug, info, warn, error, and more.</li><li>The client picks which log levels to show or store.</li><li>Context objects in calls carry extra facts the server needs for the run.</li><li>Pair progress with a cancel path. A long run with no cancel is a stuck user.</li></ul>
+<p>Exam split: a request waits for a reply. A notification is one way, no reply. Progress and log flows use notifications.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A silent 10 minute run reads as a crash. Progress notes are a trust feature, not polish.</p></div>
+</section><section class="d5"><h2>Core feature 3. Roots. File reach with a fence</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A root is a folder the client lets a server see. No root, no file reach.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ C[Client sets roots] --&gt; R1[Root: project folder]
+ C --&gt; R2[Root: docs folder]
+ R1 --&gt; S[Server reads in fence]
+ R2 --&gt; S
+ X[All other folders: out of reach] -.-&gt; S</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>The client, not the server, sets the root list. User consent sits with the client.</li><li>A root has a URI and a name, so the server can show clear paths to the user.</li><li>Servers must stay in the fence. A path that climbs out of a root is a reject.</li><li>Roots can change mid session. The client sends a list change note, and the server re-reads the list.</li><li>Use roots for file tools in place of wide disk access grants.</li></ul>
+<p>Least reach is a CCAR-P D5 rule as well. Roots are that rule in protocol form: name the folders, fence the rest.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Full disk access for a doc tool is the trap answer. Roots give the least reach that fits the task.</p></div>
+</section><section class="d3"><h2>Transport 1. Message shapes and the first handshake</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> MCP talks in JSON messages. Each talk starts with a handshake that sets versions and caps.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ I[Initialize request] --&gt; R[Initialize result: version and caps]
+ R --&gt; N[Initialized note]
+ N --&gt; W[Normal work messages]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>MCP uses JSON-RPC style messages: a request has an id and waits for a result with that id.</li><li>A notification has no id and no reply. It is a one way note.</li><li>The handshake trades protocol version and capability sets for both sides.</li><li>A side must not use a feature the peer did not declare in caps.</li><li>Errors come back as error objects with a code and a text line.</li></ul>
+<p>Capability flags rule the session. A server that did not declare sampling in caps can not ask for it. Read caps before you design a flow.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Work messages before the handshake ends are a protocol fault. Order is a test point.</p></div>
+</section><section class="d3"><h2>Transport 2. Stdio for local work</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Stdio runs the server as a child process. Talk flows on standard in and out.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ C[Client] --&gt;|stdin lines| S[Server process]
+ S --&gt;|stdout lines| C
+ S --&gt;|stderr| L[Log sink]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>The client starts the server process and holds its input and output pipes.</li><li>Each message is one line of JSON on the pipe.</li><li>Standard error is for logs. Print a stray line to standard out and the message stream breaks.</li><li>Stdio fits local tools: one user, one machine, no network port.</li><li>Process end ends the session. State in the server dies with the process.</li></ul>
+<p>Pick stdio for desktop and dev tools. Pick HTTP for shared remote servers. The next section gives the HTTP trade.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A debug print to stdout in a stdio server is a classic break. Logs go to stderr or to a file.</p></div>
+</section><section class="d3"><h2>Transport 3. Streamable HTTP, sessions, and stateless scale</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Remote MCP runs over HTTP. You choose: stateful sessions or stateless scale.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ C[Client] --&gt; LB[Load balancer]
+ LB --&gt; S1[Server node A]
+ LB --&gt; S2[Server node B]
+ S1 -.-&gt;|session state| DB[(Shared state store)]
+ S2 -.-&gt; DB</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Streamable HTTP sends requests by POST and can stream notes back on a server sent events flow.</li><li>Server sent events, SSE, is a one way stream from server to client over HTTP.</li><li>A stateful server holds session state per client. It can push server side asks, such as sampling.</li><li>A stateless server holds no session. Any node can take any call. Scale is easy behind a load balancer.</li><li>Stateless mode drops some server first features. Name the loss in the design doc before you pick it.</li></ul>
+<p>Decision rule: local tool, stdio. Remote team tool with rich flows, stateful HTTP. High volume simple tools, stateless HTTP.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Stateless for scale, with a sampling need in the same design, is a clash. The exam wants the clash named and a pick made with open eyes.</p></div>
+</section>
+<section class="d5"><h2>Deep dive. Auth and safety for remote servers</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A remote server must know who calls, and must grant the least rights that fit.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ C[Client with user token] --&gt; G[Server checks the token]
+ G --&gt; S[Scoped rights per tool]
+ S --&gt; L[Log each call]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Use the OAuth style flow for user grants on remote MCP servers where the host offers it.</li><li>Scope rights per tool and per user. A read tool grant is not a write grant.</li><li>Show the user what a server asks for before the grant. Consent with facts, not a blind yes.</li><li>Log calls with user id, tool name, and time. Logs are the audit base.</li><li>Revoke fast: a grant list the user can cut in one step.</li></ul>
+<p>DEPTH-PENDING: auth depth here rests on public MCP spec material. The course learn list names config flags and transports. A lesson level auth read has no entry in this run.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> One wide grant for all tools is the remote form of the full disk trap.</p></div>
+</section><section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: sample, report, fence, shake hands, pick a wire.</li><li>CCAR-P links: D3 MCP depth, D5 least reach via roots.</li><li>CCDV-P links: P1 and P2 protocol depth.</li><li>Trap pair: request waits for a result. Notification waits for none.</li><li>Trap pair: stdout is the message wire in stdio. Logs live on stderr.</li></ul></div></section>
+</main></body></html>
