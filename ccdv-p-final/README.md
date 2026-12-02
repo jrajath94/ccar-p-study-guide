@@ -6,11 +6,12 @@ Study material for the Claude Certified Developer, Professional exam. Sources: e
 
 | Need | Open |
 |---|---|
+| One 2-hour revision: time plan, 16 diagrams, every unit, Skilljar decision rules, checkpoints, all traps, recall, 33 practice items | `ccdvp-2hour-revision.pdf` (41 Letter pages) |
 | Learn every topic from first principles, 10 parts per topic | `ccdvp-curriculum-2up.pdf` (A4, 57 sheets) or `ccdvp-curriculum.pdf` (114 A5 pages) |
 | Full revision cheatsheet, mind maps, recall grid, practice | `ccdvp-full-cheatsheet-2up-letter.pdf` (13 sheets) or `-2up-a4.pdf` |
 | Deep study with layered explanations and 33 practice items | `ccdvp-deep-guide.pdf` (79 pages) |
 | Last pass before the exam | `ccdvp-cheatsheet.pdf` (2 pages, Letter) or `ccdvp-cheatsheet-a4.pdf` |
-| 2-hour set plus exam guide addendum | `devpro-2hour-v2.pdf` (47 + 13 pages) or the addendum alone |
+| Older 2-hour set plus exam guide addendum (replaced by `ccdvp-2hour-revision.pdf`) | `devpro-2hour-v2.pdf` (47 + 13 pages) |
 | Same content in a browser | the `.html` files |
 
 ## Source tags
@@ -35,6 +36,7 @@ Study material for the Claude Certified Developer, Professional exam. Sources: e
 2. Go to `src/`.
 3. Run `python3 build.py OUTDIR ../fonts`, `python3 fullbuild.py OUTDIR ../fonts`, and `python3 curbuild.py OUTDIR ../fonts`.
 4. For the 2-hour addendum, run `python3 twohour_add.py OUTDIR ../fonts PATH/TO/devpro-2hour.pdf`.
+5. For the 2-hour revision, render the diagrams with `node mmrender.js in.json out.json PATH/TO/mermaid.min.js fonts.css` (input from `twodiag.py`), or use the stored `twodiag-svg.json`. Then run `python3 twohour_build.py OUTDIR ../fonts PATH/TO/devpro-2hour.html twodiag-svg.json`.
 
 The fonts are Plus Jakarta Sans and JetBrains Mono (SIL Open Font License), from the Fontsource packages.
 
