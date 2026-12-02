@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCAR-P 2 Hour Revision</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<!-- PENDING-EXTRACTION: D2 model detail, D3 MCP lesson detail, D4 eval lesson detail await signed in Skilljar lesson extraction. See coverage_manifest.json pending_extraction. -->
+<h1>CCAR-P 2 Hour Revision</h1><p class="small">Claude Certified Architect, Professional. Source base: local CCAR-P course and EXAM-BLUEPRINT.md. Read plan: 7 domains in 105 minutes, then 15 minutes on the trap list at the end.</p><div class="card fact"><p><span class="layer">Exam facts.</span> 63 items. 120 minutes. Pass score 720 on a 100 to 1000 scale. Fee 175 US dollars. Guide v1.0, July 2026. Validity 12 months. Test via Pearson VUE.</p><p>720 is a scaled score. 720 does not mean 72 percent right.</p></div><svg width="100%" height="70" viewBox="0 0 800 70" role="img" aria-label="Domain weight bar"><rect x="0" y="20" width="152" height="26" fill="#0891b2"/><rect x="156" y="20" width="136" height="26" fill="#2563eb"/><rect x="296" y="20" width="128" height="26" fill="#059669"/><rect x="428" y="20" width="112" height="26" fill="#dc2626"/><rect x="544" y="20" width="112" height="26" fill="#d97706"/><rect x="660" y="20" width="104" height="26" fill="#7c3aed"/><rect x="768" y="20" width="32" height="26" fill="#db2777"/><text x="0" y="14" font-size="12">D3 19 | D1 17 | D4 16 | D5 14 | D6 14 | D2 13 | D7 7</text></svg><p>Weight order is a study order. D3 has the most items. D7 has the least items.</p><section class="d1"><h2>D1. Solution Design and Architecture</h2><p class="small">Weight: 17 percent, about 11 items.</p><h3>Objectives in the blueprint</h3><ul><li>Translate a business problem into a Claude solution.</li><li>Design a full path: input, process, output, feedback loop.</li><li>Pick a pattern: augmented LLM, workflow, or agent.</li><li>Design multi agent systems and a control plan.</li><li>Split a hard problem into small parts.</li><li>Match the design to value: cost, speed, quality, and SLA targets.</li></ul><div class="card"><p><span class="layer">Layer 1. Core atom.</span> Pick the most simple pattern that meets the goal.</p><p><span class="layer">Layer 2. Visual model.</span> Think of three tools. A helper adds facts. A fixed road runs set steps. A free driver picks steps alone.</p><pre class="mermaid">flowchart LR
+ A[Goal] --> B{Goal is fixed?}
+ B -->|Yes| C[Workflow]
+ B -->|No| D[Agent]
+ A --> E[One call plus facts: augmented LLM]</pre><p><span class="layer">Layer 3. Mechanism.</span></p><ol><li>Write the goal and the hard limits first.</li><li>Test if one call plus facts meets the goal.</li><li>Test if a fixed step list meets the goal.</li><li>Use an agent only if steps must change at run time.</li><li>Add a feedback loop: log, score, fix.</li></ol></div><div class="card trap"><p><span class="layer">Layer 4. Exam traps.</span></p><ul><li>Trap: an agent for a fixed task. A workflow costs less and fails less.</li><li>Trap: a design with no feedback loop. Quality drift stays hidden.</li><li>Trap: value talk with no number. An SLA needs a number and a time.</li></ul></div></section><section class="d2"><h2>D2. Claude Models, Prompting and Context</h2><p class="small">Weight: 13 percent, about 8 items.</p><h3>Objectives in the blueprint</h3><ul><li>Pick a model by task, cost, speed, and quality.</li><li>Write system prompts, templates, and guardrails.</li><li>Use zero-shot, few-shot, and chain-of-thought with care.</li><li>Budget the context window like money.</li><li>Reuse prompts: cache, modular parts, and Skills.</li></ul><div class="card"><p><span class="layer">Layer 1. Core atom.</span> Use the most low cost model that still passes your test set.</p><p><span class="layer">Layer 2. Visual model.</span> Think of a ladder. Small model at the low step. Big model at the top step. Climb only on proof of need.</p><pre class="mermaid">flowchart TD
+ A[Task] --> B[Test small model]
+ B --> C{Pass test set?}
+ C -->|Yes| D[Ship small model]
+ C -->|No| E[Test next model up]</pre><p><span class="layer">Layer 3. Mechanism.</span></p><ol><li>Build a small gold test set first.</li><li>Run the low cost model on the set.</li><li>Read the fails. Fix the prompt first.</li><li>Move up one model step only if fails stay.</li><li>Cache the long fixed prefix to cut cost.</li></ol></div><div class="card trap"><p><span class="layer">Layer 4. Exam traps.</span></p><ul><li>Trap: top model by habit. Cost grows with no quality proof.</li><li>Trap: a long prompt with no structure. Rules get lost in the middle.</li><li>Trap: few-shot cases that fight the rule. Cases teach the wrong act.</li></ul></div></section><section class="d3"><h2>D3. Integration</h2><p class="small">Weight: 19 percent, about 12 items.</p><h3>Objectives in the blueprint</h3><ul><li>Check tool sets for capability bloat.</li><li>Find auth gaps: who can call what.</li><li>Trade accuracy, latency, and cost with proof.</li><li>Plan logs and traces at scale.</li><li>Design a RAG pipeline: split, index, fetch, answer.</li><li>Match fetch method to data shape and query type.</li><li>Pick a link method: MCP, API or CLI, or agent to agent.</li><li>Pick progressive discovery or one big context load.</li></ul><div class="card"><p><span class="layer">Layer 1. Core atom.</span> Give the model only the tools and facts the task needs.</p><p><span class="layer">Layer 2. Visual model.</span> Think of a work bench. A clean bench has five tools in reach. A messy bench has fifty tools and slow hands.</p><pre class="mermaid">flowchart LR
+ U[User] --> M[Claude] --> T[Tool or MCP server]
+ T --> D[Data]
+ M --> R[RAG fetch] --> D</pre><p><span class="layer">Layer 3. Mechanism.</span></p><ol><li>List each tool. Cut tools the task has no need for.</li><li>Check auth per tool. Least access wins.</li><li>Split text by data shape, not by one fixed size.</li><li>Fetch with search that fits the query: word, vector, or both.</li><li>Log each call: tool, time, cost, and result.</li></ol></div><div class="card trap"><p><span class="layer">Layer 4. Exam traps.</span></p><ul><li>Trap: all tools on by default. Wrong tool picks and risk grow.</li><li>Trap: one chunk size for all data. Tables and code break in prose chunks.</li><li>Trap: MCP for a plain API task. A direct API call can be the right pick.</li></ul></div></section><section class="d4"><h2>D4. Evaluation, Testing and Optimization</h2><p class="small">Weight: 16 percent, about 10 items.</p><h3>Objectives in the blueprint</h3><ul><li>Set metrics: accuracy, latency, cost, safety.</li><li>Build eval data sets with mixed test methods.</li><li>Run A/B tests and step by step gains.</li><li>Find the fault layer: prompt, data, or model.</li><li>Cut token cost with quality floors held.</li><li>Watch live systems with logs and traces.</li></ul><div class="card"><p><span class="layer">Layer 1. Core atom.</span> Test first, trust later. A score per segment beats one big score.</p><p><span class="layer">Layer 2. Visual model.</span> Think of a school test. One class score hides the weak topic. A score per topic shows the fix.</p><pre class="mermaid">flowchart TD
+ A[Gold set] --> B[Run system]
+ B --> C[Score per segment]
+ C --> D{Weak segment?}
+ D -->|Yes| E[Fix that segment]
+ D -->|No| F[Ship]</pre><p><span class="layer">Layer 3. Mechanism.</span></p><ol><li>Write gold cases with right answers.</li><li>Score each segment apart: type, topic, user group.</li><li>Read low score cases by hand.</li><li>Fix one cause at a time. Run the test again.</li><li>Ship only if each key segment meets the floor.</li></ol></div><div class="card trap"><p><span class="layer">Layer 4. Exam traps.</span></p><ul><li>Trap: one total score of 96 percent. A weak segment can sit at 80 percent.</li><li>Trap: a judge model with no calibration. Judge scores drift from human scores.</li><li>Trap: cost cuts with no quality floor. Cheap and wrong fails the goal.</li></ul></div></section><section class="d5"><h2>D5. Governance, Safety and Risk</h2><p class="small">Weight: 14 percent, about 9 items.</p><h3>Objectives in the blueprint</h3><ul><li>Set guardrails and safety controls.</li><li>Name risks and failure modes of LLM systems.</li><li>Place human checks at high risk steps.</li><li>Meet law rules: GDPR, HIPAA, FedRAMP.</li><li>Cut bias. Keep acts fair and clear.</li></ul><div class="card"><p><span class="layer">Layer 1. Core atom.</span> Add a guard at each risk point, not one guard at the end.</p><p><span class="layer">Layer 2. Visual model.</span> Think of a road with rail posts. Each post stops one kind of fall. Posts sit at each sharp turn.</p><pre class="mermaid">flowchart LR
+ I[Input check] --> M[Model] --> O[Output check]
+ O --> H{Human check?}
+ H -->|High risk| P[Person approves]
+ H -->|Low risk| S[Send]</pre><p><span class="layer">Layer 3. Mechanism.</span></p><ol><li>List harm types for the task.</li><li>Block bad input and bad output with rules and tests.</li><li>Route high risk acts to a person.</li><li>Pick data rules per law: store less, mask names, set delete rules.</li><li>Log each guard act for audit.</li></ol></div><div class="card trap"><p><span class="layer">Layer 4. Exam traps.</span></p><ul><li>Trap: a prompt line as the only guard. Prompt text alone is a weak control.</li><li>Trap: human check on all acts. Staff drown and checks turn fake.</li><li>Trap: no data rule for the region. GDPR and HIPAA needs sit in the design.</li></ul></div></section><section class="d6"><h2>D6. Stakeholder Communication and Lifecycle</h2><p class="small">Weight: 14 percent, about 9 items.</p><h3>Objectives in the blueprint</h3><ul><li>Run structured discovery and gather needs.</li><li>State design picks and trade-offs in plain words.</li><li>Run feedback loops and align hopes with facts.</li><li>Write design records and build guides.</li><li>Support all life phases: find, design, hand off, watch, improve.</li></ul><div class="card"><p><span class="layer">Layer 1. Core atom.</span> Agree the goal, the limits, and the proof before build work starts.</p><p><span class="layer">Layer 2. Visual model.</span> Think of a map drawn with the group. All see the road, the stops, and the end point before the trip.</p><pre class="mermaid">flowchart LR
+ A[Discovery] --> B[Design record]
+ B --> C[Build] --> D[Hand off]
+ D --> E[Watch] --> F[Improve] --> B</pre><p><span class="layer">Layer 3. Mechanism.</span></p><ol><li>Ask who uses the system and who owns the risk.</li><li>Write each big pick in a design record: pick, reason, cost.</li><li>Set SLA terms in numbers: speed, up time, quality floor.</li><li>Meet on a set rhythm. Show scores, not claims.</li><li>Hand off with run guides and named owners.</li></ol></div><div class="card trap"><p><span class="layer">Layer 4. Exam traps.</span></p><ul><li>Trap: build first, ask later. Rework costs more than discovery.</li><li>Trap: trade-off talk with no cost side. Each gain has a price.</li><li>Trap: hand off with no owner. Small faults grow in silence.</li></ul></div></section><section class="d7"><h2>D7. Developer Productivity and Enablement</h2><p class="small">Weight: 7 percent, about 4 items.</p><h3>Objectives in the blueprint</h3><ul><li>Set up Claude tools and team environments, such as Claude Code.</li><li>Improve dev workflows with AI tool help.</li><li>Support debug work and live issue fixes.</li></ul><div class="card"><p><span class="layer">Layer 1. Core atom.</span> Give each team the same safe setup, then let teams adapt the edges.</p><p><span class="layer">Layer 2. Visual model.</span> Think of a team kit. All kits hold the same core tools. Each team adds its own small tools on top.</p><pre class="mermaid">flowchart TD
+ A[Org rules] --> B[Team config]
+ B --> C[Project config]
+ C --> D[Claude Code work]
+ D --> E[Human review gate]</pre><p><span class="layer">Layer 3. Mechanism.</span></p><ol><li>Set org rules first: access, secrets, data rules.</li><li>Add team and project config in layers.</li><li>Set allow, ask, and deny rules for tool acts.</li><li>Share MCP servers via team config, not by hand per person.</li><li>Keep a human gate on merge and on live change.</li></ol></div><div class="card trap"><p><span class="layer">Layer 4. Exam traps.</span></p><ul><li>Trap: secrets in plain config files. Keys leak fast.</li><li>Trap: no deny list. A tool with shell access needs hard stops.</li><li>Trap: AI code with no review gate. Speed with no check ships faults.</li></ul></div></section><section class="d3"><h2>Final 15 minutes. Trap list</h2><ul><li>Read the limit in the item first: SLA, budget, law rule, or latency cap.</li><li>Pick the act that meets the limit. Partial right acts lose.</li><li>Score per segment beats one total score.</li><li>Least access beats broad access.</li><li>The most simple pattern that meets the goal beats a complex pattern.</li></ul></section>
+
+<!-- ATOMIC-DEEPENING-V1 -->
+<h2>Atomic deepening. Every lesson topic in depth</h2>
+<p>These sections treat each lesson topic of the source course by name, in the same four layer form. They are original synthesis, written for standalone study.</p>
+<section class="d1"><h2>Objective deepening D1. Translate business problems, select architectural patterns, design multi-agent systems, apply decomposition, align solutions to business value pillars</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> D1 turns a business problem into a Claude system design. You translate business problems into Claude-based AI solutions, select architectural patterns, design multi-agent systems and orchestration strategies, apply decomposition techniques, and align solutions to business value pillars.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ BP[Business problem in plain words] --&gt; DC[Apply decomposition techniques: split into parts]
+ DC --&gt; SP[Select architectural patterns per part]
+ SP --&gt; MA[Design multi-agent systems where parts need agents]
+ MA --&gt; BV[Align solutions to business value pillars]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Translate business problems into Claude-based AI solutions: restate the problem as inputs, acts, and outputs. Name the user, the data, and the win in one page.</li><li>Select architectural patterns: workflow, agentic, augmented LLM. Augmented LLM is one call with tools and fetch. Workflow is fixed steps. Agentic is a loop with choice. Pick the plainest that fits.</li><li>Design multi-agent systems and orchestration strategies: split by part, keep one lead, set report forms, cap steps and cost.</li><li>Apply decomposition techniques for complex problem solving: split by task type, by data type, or by risk. Each part gets its own pattern pick.</li><li>Align solutions to business value pillars: efficiency, transformation, productivity, cost, performance SLAs. Tie each design choice to one pillar with a number.</li></ul>
+<p>D1 exam shape: a case with a constraint. The best answer fits the constraint first, then adds power. Read the constraint line twice before you pick.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: an agentic design for a fixed step job. Cost and risk grow with no gain. Trap two: a design with no value pillar number. Leaders cannot fund a design with no measure.</p></div>
+</section>
+<section class="d2"><h2>Objective deepening D2. Apply prompt engineering techniques, optimize context windows and manage token usage</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> D2 covers the ask and the view. Apply prompt engineering techniques: zero-shot, few-shot, chain-of-thought. Optimize context windows and manage token usage so the right facts sit in view at a fair cost.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ ZS[Zero-shot: ask alone] --&gt; FS[Few-shot: ask plus examples]
+ FS --&gt; CT[Chain-of-thought: steps shown]
+ CT --&gt; CW[Optimize context windows: right facts in view]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Zero-shot: the ask holds no example. Use it for plain tasks the model does well.</li><li>Few-shot: the ask holds one or more examples of the output shape. Use it when shape or tone must match a set form.</li><li>Chain-of-thought: the model writes steps before the answer. Use it for math, logic, and multi part checks. It costs tokens, so skip it for plain fetch tasks.</li><li>Optimize context windows: rank facts by use. Keep task facts and rules. Drop old turns and dead ends.</li><li>Manage token usage: count input and output per task type. Set caps. Cache fixed prefixes.</li></ul>
+<p>Technique pick rule: shape risk means few-shot. Reason risk means chain-of-thought. Plain task means zero-shot. Context rule: every token in view must earn its place.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: chain-of-thought on a simple extract task. Steps add cost and can add errors. Trap two: few-shot examples that fight the rule text. The model copies the example, so a bad example wins over good rules.</p></div>
+</section>
+<section class="d3"><h2>Objective deepening D3. Authentication and authorization gaps, accuracy-latency trade-offs, observability at scale, RAG pipeline design, retrieval strategies, connection protocols, progressive discovery vs monolithic context</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> D3 is the integration domain, the top weight on the exam. It tests authentication and authorization gaps, accuracy-latency trade-offs, observability challenges at scale, RAG pipeline design, retrieval strategies matched to data shape, connection protocol choice, and progressive discovery vs monolithic context.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ SEC[Analyze authentication and authorization: who, what act, what data] --&gt; RAG[Design a RAG pipeline: chunk, index, fetch]
+ RAG --&gt; RET[Apply retrieval strategies matched to data shape]
+ RET --&gt; CON[Evaluate connection protocols: MCP, API/CLI, agent-to-agent]
+ CON --&gt; OBS[Analyze observability challenges at scale]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Analyze authentication and authorization requirements to identify security gaps: list who calls, what each role may do, and what data each act touches. A gap is an act with no check or a role with wide access.</li><li>Evaluate accuracy-latency trade-offs and justify configuration decisions: name the gain and the wait for each option. A bigger model or more fetch steps can raise accuracy and latency at once.</li><li>Analyze observability challenges and select monitoring strategies at scale: log per call facts, trace across steps, alert on error rate, latency, and cost per task.</li><li>Design a RAG pipeline with appropriate chunking and indexing strategies: chunk by structure, index for meaning and for exact words, test fetch quality on real questions.</li><li>Apply retrieval strategies matched to data shape and query pattern: exact term search for codes and names, vector search for meaning, hybrid for mixed sets.</li><li>Evaluate connection protocols and select an integration mechanism: MCP for standard tool links, API/CLI for direct calls, agent-to-agent for agent teamwork.</li><li>Evaluate progressive discovery vs monolithic context strategy: progressive discovery loads facts in steps as the task needs them. Monolithic context loads all facts at start. Progressive wins on cost for wide data. Monolithic wins when all facts are small and always used.</li></ul>
+<p>D3 answers rest on fit: data shape picks retrieval, trust shape picks auth depth, task shape picks protocol. Name the fit in your head before you pick an option.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: one wide API key for all acts. That is the classic authorization gap. Trap two: vector search for exact code lookup. Codes need exact match. Trap three: monolithic context for a huge store. Cost and noise both spike.</p></div>
+</section>
+<section class="d4"><h2>Objective deepening D4. Design evaluation datasets with mixed methodologies, conduct A/B testing, diagnose system issues, optimize token usage latency and cost, monitor system performance with logging and observability</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> D4 is the proof domain. Design evaluation datasets and test frameworks using mixed methodologies. Conduct A/B testing and iterative improvements. Diagnose system issues. Optimize token usage, latency and cost-performance trade-offs. Monitor system performance using logging and observability tools.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ DS[Design evaluation datasets: gold cases per segment] --&gt; AB[Conduct A/B testing: one change, two groups]
+ AB --&gt; DG[Diagnose system issues: prompt, data, model]
+ DG --&gt; OP[Optimize token usage, latency, cost]
+ OP --&gt; MN[Monitor system performance with logging]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Design evaluation datasets using mixed methodologies: code checks for exact facts, model judges for open text, human reads for a sample. Mix all three.</li><li>Conduct A/B testing and iterative improvements: split live or test traffic in two. Change one part. Compare scores per segment, not one total.</li><li>Diagnose system issues: prompt failure, hallucinations, model mismatch. Test in order: prompt first, data second, model last.</li><li>Optimize token usage, latency and cost-performance trade-offs: cut the big line first. Model tier, input size, and call count lead the bill.</li><li>Monitor system performance using logging and observability tools: keep request IDs, token counts, tool calls, and times per run. Read the top fault each week.</li></ul>
+<p>Hallucination diagnosis: if the fetch gave no fact, it is a data fault. If the fact sat in view and the answer still strayed, it is a prompt or model fault. The split decides the fix.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: an A/B test that changes the prompt and the model at once. The win has no known cause. Trap two: a total score that hides a weak segment. Per segment scores are the D4 habit.</p></div>
+</section>
+<section class="d5"><h2>Objective deepening D5. Human-in-the-loop validation strategies, compliance with GDPR HIPAA FedRAMP, ethical AI: bias fairness transparency</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> D5 is the trust domain. Apply human-in-the-loop validation strategies. Ensure compliance with regulations like GDPR, HIPAA, and FedRAMP. Address ethical AI considerations: bias, fairness, transparency.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ R[Risk read per use case] --&gt; H[Human-in-the-loop validation at high risk acts]
+ H --&gt; C[Compliance map: GDPR, HIPAA, FedRAMP]
+ C --&gt; E[Ethics check: bias, fairness, transparency]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Apply human-in-the-loop validation strategies: put a human check before high risk acts, like sends, payments, and record writes. Low risk acts can run with post checks and samples.</li><li>Ensure compliance with regulations: GDPR guards personal data in Europe: law base for use, rights to see and delete data. HIPAA guards health data in the US: access rules and audit logs. FedRAMP is the US federal cloud security bar: a host must hold the right level for federal work.</li><li>Map each rule to a control: data store place, access list, log rule, delete path. A rule with no control is a hope.</li><li>Address ethical AI considerations: test outputs across groups for bias. Check fairness: like cases should get like results. Keep transparency: users know when AI acts and can reach a human.</li></ul>
+<p>D5 exam shape: a case names a data type and a place. Match the law set first (health means HIPAA, Europe personal data means GDPR, US federal means FedRAMP), then pick the control.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: human review of all acts. Review queues grow and staff rubber stamp. Risk tier the checks. Trap two: a GDPR delete ask with no delete path in the design. The right exists on paper only.</p></div>
+</section>
+<section class="d6"><h2>Objective deepening D6. Structured discovery and requirement gathering, communicate architectural decisions, manage stakeholder feedback loops and SLAs, document architectures</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> D6 is the people domain. Conduct structured discovery and requirement gathering. Communicate architectural decisions and trade-offs. Manage stakeholder feedback loops and expectation alignment, including SLAs. Document architectures and provide implementation guidance.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ DI[Structured discovery: users, jobs, constraints] --&gt; AD[Communicate architectural decisions with trade-offs]
+ AD --&gt; FB[Stakeholder feedback loops on a set rhythm]
+ FB --&gt; DOC[Document architectures and guidance]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Conduct structured discovery and requirement gathering: ask the same core set each time. Users, jobs, data, risks, success numbers, and hard constraints.</li><li>Communicate architectural decisions and trade-offs: use a short decision record. Choice, options read, reason, and the cost you accept.</li><li>Manage stakeholder feedback loops and expectation alignment, including SLAs: an SLA is a service level agreement, a promise with a number, like reply time or accuracy floor. Report scores against the SLA on a set rhythm.</li><li>Document architectures and provide implementation guidance: one diagram, one data flow read, and a build order a team can run.</li><li>Name what the design will not do. A clear no list stops scope creep in build.</li></ul>
+<p>D6 links to the FDE delivery courses: discovery first, decision records next, feedback rhythm always. The exam tests the order as much as the parts.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: discovery with no constraint hunt. The design then hits a law or cost wall late. Trap two: an SLA promise with no measure plan. A promise you cannot measure will break trust.</p></div>
+</section>
+<section class="d7"><h2>Objective deepening D7. Support debugging and operational issue resolution</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> D7 closes the exam. Support debugging and operational issue resolution means you find faults in live Claude systems fast and fix the right layer.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ T[Save the full trace of the bad run] --&gt; RP[Replay with the same input]
+ RP --&gt; L{Test one layer: prompt, data, model, tool}
+ L --&gt; FIX[Fix that layer]
+ FIX --&gt; EV[Run the eval set]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Save the trace first: prompt, context, tool calls, and output. A fault with no trace is a guess hunt.</li><li>Replay the run with the same input. A fault that does not replay may be a data change or a rare model path.</li><li>Test one layer at a time. Change two layers and the cause stays hid.</li><li>Write the cause in plain words in the incident note. Add a test case for the fault.</li><li>Close with the full eval set. A local fix that breaks a new case is not a fix.</li></ul>
+<p>D7 is small in weight and high in value: the debug order here is the same order in CCDV-P P6 and in the evals course. Learn it once, use it in three exams.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a model swap as the first act in an incident. Most live faults sit in prompt or data. Trap two: a fix with no new test case. The same fault returns in a month.</p></div>
+</section>
+
+<!-- ATOMIC-DEEPENING-V2 -->
+<section class="d1"><h2>Objective deepening D1b. Design end-to-end architectures: input, processing, output, feedback loops</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Design end-to-end architectures means you draw the whole path: input enters, processing acts, output leaves, and feedback loops carry results back to improve the system.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ IN[Input: user ask and data] --&gt; PR[Processing: model, tools, fetch]
+ PR --&gt; OUT[Output: answer or act]
+ OUT --&gt; FB[Feedback loops: scores, user fixes, logs]
+ FB --&gt; PR</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Input: name each entry form. Chat text, files, API calls, and events each need a check rule at the door.</li><li>Processing: place the model, the fetch step, and the tools in order. Mark where a human gate sits.</li><li>Output: name the form and the owner. An answer in chat, a record write, and a sent mail carry three risk levels.</li><li>Feedback loops: eval scores, user fix notes, and error logs flow back into prompt, data, and design changes.</li><li>Draw the loop on one page. A design that no one can draw in five boxes is not yet a design.</li></ul>
+<p>Every D1 case answer can be read off this path: find the weak box (input check, processing fit, output risk, feedback gap) and the best option fixes that box.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: an architecture with no feedback loop. The system then ships once and rots: no score read, no fix path. Trap two: output with no owner. Errors then have no home.</p></div>
+</section>
+
+<!-- ATOMIC-DEEPENING-V3 -->
+<section class="d2"><h2>Objective deepening D2b. Select Claude models based on trade-offs</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Select Claude models based on trade-offs: pick the model by the job. Big models reason deep and cost more. Small models run fast and cheap. The trade-offs are quality, speed, and cost.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ J[Job needs: depth, speed, volume, cost] --&gt; T{Pick tier by trade-offs}
+ T --&gt; TOP[Top tier: hard and high risk]
+ T --&gt; MID[Mid tier: daily work]
+ T --&gt; SMALL[Small tier: high volume plain]
+ TOP --&gt; EV[Test on gold set]
+ MID --&gt; EV
+ SMALL --&gt; EV</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>List the job needs first: reason depth, speed need, volume, and cost cap.</li><li>Match tier to need: a top tier model for hard reason and high risk work. A mid tier for daily production work. A small tier for high volume plain tasks.</li><li>Test the pick on the gold eval set. A lower tier that holds the score is the right pick, not a weak pick.</li><li>Read the trade-offs in numbers: cost per task, time per task, score per segment.</li><li>Set a route rule: plain cases to the small tier, hard cases up to the top tier. Routing beats one tier for all.</li></ul>
+<p>Model choice is a D2 anchor and a CCDV-P P8 anchor at once. The exam form: a case names a volume, a risk, and a budget. The best pick fits all three, and the trap picks fit one and break one.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: the top tier for all tasks by habit. Cost runs high and speed drops, with no score gain on plain tasks. Trap two: the small tier for a high risk task to save money. One bad act can cost more than a year of savings.</p></div>
+</section>
+</main></body></html>

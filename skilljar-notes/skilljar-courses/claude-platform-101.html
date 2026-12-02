@@ -106,4 +106,20 @@ svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
 <p>This deep dive rests on public Anthropic API docs and standard practice. DEPTH-PENDING: no Platform 101 lesson text read for this topic in this run.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Blind retry on all errors is a storm risk. Kind first, act second.</p></div>
 </section><section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: request, loop, reach, care, hand off. Five beats in course order.</li><li>FDE path: this course sits in the Building block of the FDE path.</li><li>CCDV-P links: P1 and P2 base facts.</li><li>Trap pair: stateless API, your code owns memory.</li><li>Trap pair: hand loop first, Tool Runner second.</li></ul></div></section>
+
+<!-- ATOMIC-DEEPENING-V1 -->
+<h2>Atomic deepening. Every lesson topic in depth</h2>
+<p>These sections treat each lesson topic of the source course by name, in the same four layer form. They are original synthesis, written for standalone study.</p>
+<section class="d2"><h2>Atomic deepening. Context management and managed agents on the Platform</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Context management on the Platform means you shape what the model sees across a long job: trim, sum up, and store facts outside the talk. Managed agents are agents Anthropic runs for you: the loop, the tools shell, and the session store sit on the host side.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ L[Long job] --&gt; CM[Context management: trim, summary, files]
+ CM --&gt; A[Agent loop stays sharp]
+ MA[Managed agents: hosted loop] --&gt; A</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Context fills as a job grows. Past a point, more context hurts: cost up, focus down.</li><li>Trim: drop turns the job no longer needs. Sum up: replace a long part with a short fact note.</li><li>Store big facts in files or a data store. The talk holds links and short sums, not full dumps.</li><li>What are managed agents: a hosted form of the agent loop. You give the task and the rules. The host runs steps, tools, and session state.</li><li>Pick managed agents when you want speed to first run. Pick your own loop when you need full control of each step.</li></ul>
+<p>Building your first managed agent in this course uses the same loop you built by hand in the tool use lessons. The host changes. The design rules do not.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: context management by hope. A job that never trims fails late, at the worst time. Trap two: a managed agent for a step that law or audit says you must run in house. Host fit is a design fact, not a taste.</p></div>
+</section>
 </main></body></html>

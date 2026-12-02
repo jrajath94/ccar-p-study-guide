@@ -123,4 +123,35 @@ svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
 <div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Server tools are not free of risk. A fetched page can hold hostile text. Treat page text as data, not as orders.</p></div>
 </section>
 <section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: one problem, one fix, in order. Name first, schema second, stream third, trim fourth.</li><li>CCAR-P links: D3 tool design facts at full weight.</li><li>CCDV-P links: P1 tool use in production, P5 guardrails on tool input.</li><li>Trap pair: streaming cuts felt wait, not total time.</li><li>Trap pair: each tool call id needs its own result block.</li></ul></div></section>
+
+<!-- ATOMIC-DEEPENING-V1 -->
+<h2>Atomic deepening. Every lesson topic in depth</h2>
+<p>These sections treat each lesson topic of the source course by name, in the same four layer form. They are original synthesis, written for standalone study.</p>
+<section class="d3"><h2>Atomic deepening. Reliability is a system, not a parameter, design for failure</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Reliability is a system, not a parameter: no single dial makes tool use safe. Design for failure means you plan for bad calls, tool errors, and odd model acts before they happen. The system around the model carries the safety.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ V[Check tool input] --&gt; R[Run tool with timeout]
+ R --&gt; E{Error?}
+ E --&gt;|yes| B[Send error back, cap retries]
+ E --&gt;|no| S[Check result shape]
+ S --&gt; A[Answer or safe stop]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>A parameter like temperature tunes text spread. It does not check a tool input or stop a loop. That is why reliability is a system.</li><li>Design for failure: list how a call can break. Bad input, tool down, slow tool, huge result, model asks again and again.</li><li>Add a guard per break: input check, timeout, result size cap, step cap, error text back to the model.</li><li>Give the model a safe path on error: retry once, pick a new tool, or tell the user in plain words.</li><li>Log breaks by type. The top break type is the next fix.</li></ul>
+<p>This lesson is the base of CCDV-P P1 and P5. Production marks go to the team with guards in code, not to the team with a careful prompt alone.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: trust in the model as the safety plan. The model writes the calls. Your code must check them. Trap two: a retry loop with no cap on a hard error. The error will not heal and the bill grows.</p></div>
+</section>
+<section class="d3"><h2>Atomic deepening. Tool use costs money and latency: use it wisely, parallel tools in depth</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Tool use costs money and latency: each call adds tokens and wait time. Use it wisely means call a tool only when the act earns its cost. Parallel tools cut wait when calls do not depend on each other.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ Q{Does the task need a tool?} --&gt;|no| A[Answer at once]
+ Q --&gt;|yes| P[Parallel tools for free parts]
+ P --&gt; J[Join results]
+ J --&gt; A</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Count the cost per task: tool schema tokens on each turn, plus call time, plus result tokens.</li><li>Skip tools for facts the model holds well and the user can check. Use tools for live data, exact math, and real acts.</li><li>Use parallel tools to speed up multi-part tasks: send free calls in one turn. The wait is the slowest call, not the sum.</li><li>Start fixing your own tools: the course close. A slow or vague tool is the top cost and error source in most systems.</li><li>Set a per task budget: max calls, max time. Stop with a plain note when the budget ends.</li></ul>
+<p>Cost and latency rules meet in one line: few calls, fat calls, parallel when free. That line is a CCDV-P P8 anchor as well.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a tool call for each small fact in a list of 50. One batch call or one fetch of the full list costs far less. Trap two: parallel calls that depend on each other. A later call then runs on a guess.</p></div>
+</section>
 </main></body></html>

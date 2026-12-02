@@ -112,4 +112,31 @@ svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
 <p>DEPTH-PENDING: auth depth here rests on public MCP spec material. The course learn list names config flags and transports. A lesson level auth read has no entry in this run.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> One wide grant for all tools is the remote form of the full disk trap.</p></div>
 </section><section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: sample, report, fence, shake hands, pick a wire.</li><li>CCAR-P links: D3 MCP depth, D5 least reach via roots.</li><li>CCDV-P links: P1 and P2 protocol depth.</li><li>Trap pair: request waits for a result. Notification waits for none.</li><li>Trap pair: stdout is the message wire in stdio. Logs live on stderr.</li></ul></div></section>
+
+<!-- ATOMIC-DEEPENING-V1 -->
+<h2>Atomic deepening. Every lesson topic in depth</h2>
+<p>These sections treat each lesson topic of the source course by name, in the same four layer form. They are original synthesis, written for standalone study.</p>
+<section class="d3"><h2>Atomic deepening. Sampling walkthrough, notifications walkthrough, roots walkthrough</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A walkthrough is a step by step run you can watch. The sampling walkthrough shows a server ask the host model for text. The notifications walkthrough shows progress notes in a live run. The roots walkthrough shows the server learn which folders it may touch.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ SW[Sampling walkthrough: server asks, host model writes] --&gt; NW[Notifications walkthrough: progress notes flow]
+ NW --&gt; RW[Roots walkthrough: folder list set and change notes]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Sampling walkthrough: the server sends a sampling request. The host shows the ask to the user or a rule. The host model writes the text. The text returns to the server.</li><li>Notifications walkthrough: a long tool call sends progress notes. The host shows a bar or a line per note. A cancel note can stop the call.</li><li>Roots walkthrough: the client sends the root list at session start. When the user opens a new folder, the client sends a list change note. The server reads files only under roots.</li><li>Each walkthrough uses the same message shape: request, response, and notes with no response.</li></ul>
+<p>These three runs are the test set for an advanced MCP build. If your server and client pass all three runs, the core advanced parts work.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a walkthrough read as theory only. Each step names a message you can log. In debug work, match the log line to the walkthrough step to find the break point.</p></div>
+</section>
+<section class="d3"><h2>Atomic deepening. StreamableHTTP transport, StreamableHTTP in depth</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> StreamableHTTP transport is the web form of MCP talk. The client sends HTTP posts to one server address. The server can stream notes back on the same link. StreamableHTTP in depth covers sessions, resend of lost notes, and scale rules.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ C[Client] --&gt;|HTTP POST| S[Server address]
+ S --&gt;|stream of notes and the reply| C
+ S --&gt; ID[Session ID on first reply]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>StreamableHTTP transport: one endpoint URL takes all messages. No separate event channel is a must. The server can open a stream when it needs one.</li><li>The first reply can carry a session ID. The client sends that ID on later calls so the server finds the session state.</li><li>StreamableHTTP in depth: a dropped link can lose a note. The server keeps recent notes with IDs so the client can ask for a resend.</li><li>State rule: keep session state small and safe to lose. A server that can rebuild state from the session ID scales across many hosts.</li><li>Auth on web transport uses standard web tokens. Check the token on each call, not only at connect.</li></ul>
+<p>Pick STDIO for a local tool on one machine. Pick StreamableHTTP for a shared server on a network. The transport choice is a top exam split in this course.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: STDIO habits on a web server. STDIO is one local process pair. A web server serves many users, so per user state and per call auth are a must.</p></div>
+</section>
 </main></body></html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Capabilities and Limitations. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>AI Capabilities and Limitations. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: AI capabilities and limitations, Claude Academy, https://academy.claude.com/courses/ai-capabilities-and-limitations . Academy count: 13 lessons, 3.5 hr. Section list: Getting started 3, Next Token Prediction 2, Knowledge 2, Working Memory 2, Steerability 2, Putting it all together 3. Section sum 14 holds quiz items in the 13 count. Count note on record in the manifest.</p>
+<p class="small">Coverage statement: section list verified from the Academy course page on 2026-12-02. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>This course shows how a language model works at a plain level, and where it fails. It is the science base under the AI Fluency family page. Read this page for the mechanism. Read the family page for the 4D work method.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Getting started</td><td>3 lessons</td></tr><tr><td>Next Token Prediction</td><td>2 lessons</td></tr><tr><td>Knowledge</td><td>2 lessons</td></tr><tr><td>Working Memory</td><td>2 lessons</td></tr><tr><td>Steerability</td><td>2 lessons</td></tr><tr><td>Putting it all together and next steps</td><td>3 lessons</td></tr></table>
+<section class="d2"><h2>Part 1. Next token prediction. How the model writes</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A language model picks the next word piece by odds, one piece at a time.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ T[Text so far] --&gt; M[Model scores next pieces]
+ M --&gt; P[Pick one piece by odds]
+ P --&gt; T</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>A token is a word piece. Text splits into tokens before the model reads it.</li><li>The model learns from vast text: which piece tends to come next.</li><li>At run time it scores each next piece, picks one, and adds it to the text.</li><li>No plan for the full reply sits in the model. Form comes from the pattern of text.</li><li>Odds based picks explain both skill and fault: fluent text, and fluent false text.</li></ul>
+<p>This one mechanism is the root of most limits on this page. Hold it and the rest reads fast.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> The model does not look up facts in a book at write time. It writes by pattern. Fact tasks need a source in context.</p></div>
+</section><section class="d2"><h2>Part 2. Knowledge. What the model knows and misses</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Model knowledge is a frozen pattern from past text, with a cut date and soft edges.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ P[Past text at train time] --&gt; K[Frozen knowledge in weights]
+ K --&gt; Q{Fact type?}
+ Q --&gt;|common and stable| G[Often right]
+ Q --&gt;|rare or new| B[Often wrong or blank]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Common facts in much text come out right most times.</li><li>Rare facts, new facts, and your facts sit weak or absent.</li><li>The cut date bars facts past train time. The model can still guess with a calm tone.</li><li>Fine points blur: exact dates, counts, and quotes fail first.</li><li>Fix path: put the fact in the prompt, or link a tool that reads the source.</li></ul>
+<p>RAG and tools exist due to this limit. Architecture is a reply to a model fact.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A calm tone on a rare fact is a risk flag, not a proof mark.</p></div>
+</section><section class="d2"><h2>Part 3. Working memory. The context window</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> The context window is the text the model can see at once. Text out of the window is gone for that run.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ A[All your facts] --&gt; W[Window holds a part]
+ W --&gt; M[Model works on that part]
+ X[Text out of window] -.->|not seen| M</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Window size counts in tokens. Long chats and big files fill it fast.</li><li>Early text can fall out as a long talk grows. Key facts need a repeat or a sum.</li><li>Facts in the middle of a long text get weak use. Put key facts at the start or end.</li><li>Sums and splits are the work tools: sum old parts, split big tasks.</li><li>Subagents and skills are window tools too: each moves bulk out of the main window.</li></ul>
+<p>Most agent design is window design. The D3 context craft in CCAR-P starts here.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A big window is not a big memory. Fill is not use. Order and bulk both count.</p></div>
+</section><section class="d2"><h2>Part 4. Steerability. How orders shape output</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Clear orders, samples, and form rules steer the model. Vague orders give vague text.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ V[Vague order] --&gt; D[Drift: form and facts wander]
+ C[Clear order plus sample] --&gt; S[Steady output in your form]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>State the task, the reader, and the form. The model fills the shape you set.</li><li>A sample of good output steers more than a page of rules.</li><li>Rules clash at times. The model picks a path with no note to you.</li><li>Steering has limits: no prompt makes a false fact true or a cut date move.</li><li>Test prompts on hard cases, not on the easy case that works at once.</li></ul>
+<p>Prompt craft is applied steerability. The API course turns this into system prompts and tool rules.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> More rules is not more steer. A short clear rule set beats a long clash set.</p></div>
+</section><section class="d4"><h2>Part 5. Put it all together. Work rules from the mechanism</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Each limit maps to one work rule. Learn the pairs.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ L1[Writes by odds] --&gt; R1[Verify facts]
+ L2[Frozen knowledge] --&gt; R2[Give facts or tools]
+ L3[Window limit] --&gt; R3[Sum and split]
+ L4[Steers by text] --&gt; R4[Clear orders and samples]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Fact task: give the source text or a tool. Then verify the output.</li><li>Long task: split it, sum parts, keep a fact sheet in the window.</li><li>Form task: give a sample and a short rule set. Test on a hard case.</li><li>Risk task: add a human check at the step where a fault costs most.</li><li>New fact task: browse or link a live source. Model memory is the wrong tool.</li></ul>
+<p>This page is the why under the Fluency 4D method: delegation picks the task split, description steers, discernment checks, diligence owns the result.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Skill with AI is rule use under limits, not faith in the model.</p></div>
+</section>
+<section class="d2"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: odds write the text, facts stay frozen, the window is small, text steers.</li><li>CCAR-P links: D2 model facts base, D4 check habits base.</li><li>Family link: full 4D method sits in ai-fluency-family.html.</li><li>Trap pair: calm tone is not proof. Window fill is not window use.</li></ul></div></section>
+
+<!-- ATOMIC-DEEPENING-V1 -->
+<h2>Atomic deepening. Every lesson topic in depth</h2>
+<p>These sections treat each lesson topic of the source course by name, in the same four layer form. They are original synthesis, written for standalone study.</p>
+<section class="d1"><h2>Atomic deepening. What we mean by AI, how AI gets its character, when properties collide, next steps</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> What we mean by AI in this course: a model that predicts text and acts from patterns in training data. How AI gets its character: training data, fine tuning, and rule text shape its tone and habits. When properties collide: the four properties can fight, like wide knowledge with a small working memory. Next steps point to the fluency courses for work habits.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ DEF[What we mean by AI: pattern model] --&gt; CH[How AI gets its character: data, tuning, rules]
+ CH --&gt; CO[When properties collide: trade-offs in real tasks]
+ CO --&gt; NS[Next steps: fluency frame]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>The model holds patterns, not a world copy. It can state a fact and miss its weight.</li><li>Character comes from three layers: base training, tuned behavior, and the rule text the builder sets. Tone is a trained habit, not a mood.</li><li>When properties collide: a long doc task hits working memory limits while knowledge is strong. The fix is fetch and chunk, not hope.</li><li>Steerability plus weak memory means a long rule list fades mid task. Put key rules near the act point.</li><li>Next steps: pair property reads with the 4D frame. Know the machine, then set the work habit.</li></ul>
+<p>Property collisions are exam gold: each case in this course names two properties and asks for the work fix. Name both properties before you pick the fix.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a human mind model for AI. The model has no goals or care. Acts that look like intent are pattern outputs. Design checks for outputs, not for intent.</p></div>
+</section>
+</main></body></html>

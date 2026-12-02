@@ -94,3 +94,17 @@ Both counts stand in each row. No count was merged or hid.
 Decision rules form: if-then tables, one rule per row, condition first, then action, then the trap the rule avoids. Source: local CCAR-P course decision patterns, verified lesson lists, and the track cheat sheets in this set.
 Memory aids form: mnemonic cards, number anchors, one line hooks per domain.
 Repo state at close of this run: jrajath94/ccar-p-study-guide is PUBLIC. Read back proof: private = false, visibility = public. No revert is on a schedule. Raj will say when.
+
+## Atomic audit addendum, 2026-12-02 late run
+
+Atomic coverage audit ran over 518 units: one per lesson topic for all 29 Academy courses, 38 CCAR-P objectives, 32 CCDV-P domain topics, 11 FDE path courses. Rule and full table: ATOMIC-AUDIT.md in this bundle, data in atomic-units.json.
+
+| State | Before repair | After repair |
+|---|---|---|
+| COVERED-DEEP | 190 | 505 |
+| COVERED-BASIC | 46 | 11 |
+| MISSING | 282 | 2 |
+
+Exam priority set: 225 of 225 units COVERED-DEEP after repair. CCAR-P 38 of 38 DEEP. CCDV-P 32 of 32 DEEP. FDE 11 of 11 DEEP. Repair added 56 grouped atomic deepening sections across 20 pages. The 2 MISSING units are SOURCE-PENDING: How this course was made, and Explore!, both in AI Fluency for pK-12 educators. Their lesson body text is not in any verified source. No depth was invented for them.
+
+Added in this run: exam-readiness pages per track (self-check statements with weak spot routes, no quiz), HTML plus PDF: ccar-p/ccar-p-exam-readiness.html and .pdf (9 pages), cc-developer-pro/ccdv-p-exam-readiness.html and .pdf (5 pages), claude-fde/fde-exam-readiness.html and .pdf (3 pages). CCAR-P 2 hour revision PDF rebuilt at 24 pages after deepening. STE prose lint: 0 hard fails on course pages, revision page, and readiness pages. The audit report file holds 3 lint flags on verbatim source titles in its data table, marked as data in the file.

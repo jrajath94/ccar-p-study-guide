@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CCAR-P Memory Aids. Hooks and Number Anchors</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>CCAR-P Memory Aids. Hooks and Number Anchors</h1>
+<div class="card fact"><p class="small">Source: local CCAR-P course, EXAM-BLUEPRINT.md, and the CCAR-P cheat sheet in this set. All facts verified at primary level in Phase 1. No quiz sits in this page.</p></div>
+<section class="d1"><h2>How to use this page</h2><div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A hook is one short line that holds one fact. Read the line, say the fact, move on.</p></div><p><span class="layer">Layer 2. Visual model.</span></p><pre class="mermaid">flowchart LR
+ H[Hook line] --> F[Fact it holds]
+ F --> R[Recall drill: cover the fact, say it]</pre><p><span class="layer">Layer 3. Mechanism.</span></p><ul><li>Read one card at a time. Say the fact out loud.</li><li>Cover the fact column. Say it from the hook alone.</li><li>Mark the hooks that fail. Re-read those at the next break.</li><li>Use the number anchors for all exam fact items.</li></ul><div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> 720 is scaled. 720 is not 72 percent. This is the top number trap in the set.</p></div></section><section class="d1"><h2>Number anchors. CCAR-P</h2><table><tr><th>Number</th><th>What it is</th></tr><tr><td>63</td><td>Exam items</td></tr><tr><td>120</td><td>Minutes for the exam</td></tr><tr><td>720</td><td>Pass score, scaled. Not a percent</td></tr><tr><td>175</td><td>Fee in US dollars</td></tr><tr><td>19 percent</td><td>D3 Integration, top weight</td></tr><tr><td>17 percent</td><td>D1 Architecture</td></tr><tr><td>16 percent</td><td>D4 Evaluation</td></tr><tr><td>14 percent</td><td>D5 Governance and D6 Stakeholders, each</td></tr><tr><td>13 percent</td><td>D2 Models and prompts</td></tr><tr><td>7 percent</td><td>D7 Dev productivity</td></tr></table></section><section class="d3"><h2>Domain hooks. CCAR-P</h2><div class="card hook"><p><span class="layer">Hook atom.</span> Seven domains, seven lines. Weight order is the read order.</p></div><table><tr><th>Item</th><th>One line hook</th></tr><tr><td>D3 Integration</td><td>Simple tools, fit fetch. Data shape picks the tool.</td></tr><tr><td>D1 Architecture</td><td>Simple pattern wins. No agent for a fixed task.</td></tr><tr><td>D4 Evaluation</td><td>Gold set first. Score by segment.</td></tr><tr><td>D5 Governance</td><td>Guard each risk point. Least access.</td></tr><tr><td>D6 Stakeholders</td><td>Goal, limits, proof. Agree before build.</td></tr><tr><td>D2 Models and prompts</td><td>Low cost pass wins. Facts go in context.</td></tr><tr><td>D7 Dev productivity</td><td>Layers stack. Human gate on merge.</td></tr></table></section><section class="d2"><h2>Mnemonic cards. CCAR-P</h2><div class="card hook"><p><span class="layer">Hook atom.</span> Two cards hold the whole method.</p></div><table><tr><th>Item</th><th>One line hook</th></tr><tr><td>Card: LIMIT</td><td>Read the Limit first. It picks the rule row: SLA, budget, law, latency.</td></tr><tr><td>Card: GOLF</td><td>Goal, Options table, Limits, Facts. The order for a design item.</td></tr><tr><td>Card: Brief five</td><td>Goal, Facts, Limits, Steps, Return shape. The subagent brief.</td></tr><tr><td>Card: Prompt four</td><td>Task, Facts, Form, Limits. The chat and API prompt.</td></tr><tr><td>Card: Trust log</td><td>Trust is a log fact: runs, fault rate, catch rate.</td></tr></table></section></main></body></html>

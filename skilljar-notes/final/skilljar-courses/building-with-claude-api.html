@@ -153,4 +153,159 @@ svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
 <p>Cost rule: batch plus cache plus right tier model is the full low cost stack. Exam items often test the stack as one design.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Batch for a live chat answer is a wait trap. Match job type to time need.</p></div>
 </section><section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: code sends, Claude answers. Your code owns keys, tools, and memory.</li><li>CCAR-P links: D2 model and prompt facts, D3 tool and MCP facts, D4 eval base.</li><li>CCDV-P links: P1 production API use, P2 agent patterns.</li><li>Trap pair: workflow is a set path. Agent is a free loop with caps.</li><li>Trap pair: cache needs a stable prefix. Change kills the cache.</li></ul></div></section>
+
+<!-- ATOMIC-DEEPENING-V1 -->
+<h2>Atomic deepening. Every lesson topic in depth</h2>
+<p>These sections treat each lesson topic of the source course by name, in the same four layer form. They are original synthesis, written for standalone study.</p>
+<section class="d3"><h2>Atomic deepening. Accessing the API, making a request, multi-turn conversations</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Accessing the API means your code talks to Claude over the web. Making a request means one send and one answer. Multi-turn conversations means you send the full talk history each time.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ A[Your code] --&gt; B[Request: model, messages, max tokens]
+ B --&gt; C[Claude]
+ C --&gt; D[Answer plus usage]
+ D --&gt; E[Your code adds the answer to history]
+ E --&gt; B</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Step 1. Get a key. Accessing the API starts with a key from the Console. The key proves who pays for the call.</li><li>Step 2. Making a request: set the model name, the max tokens, and the messages list. Messages hold role and content.</li><li>Step 3. Read the answer blocks, the stop reason, and the usage counts. Usage shows input and output tokens.</li><li>Step 4. Multi-turn conversations: the API keeps no memory. Your code stores each turn and sends the whole history again.</li><li>Step 5. End a turn with the user role. An answer that ends mid text often means the token cap hit.</li></ul>
+<p>Cost grows with history length. A 20 turn talk sends turn 1 text 20 times. This is why context trim and prompt caching sit in later sections of this course.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a team thinks the API saves the chat. It does not. A lost history in your code means Claude sees a new talk and answers off topic.</p></div>
+</section>
+<section class="d2"><h2>Atomic deepening. System prompts, prompt engineering, being specific, providing examples</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Prompt engineering is the craft of the ask. System prompts hold the standing rules. Being specific means the ask names the task, the data, and the output shape. Providing examples means you show one good answer.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ S[System prompts: role and rules] --&gt; P[Prompt engineering: task line]
+ P --&gt; X[Being specific: data and shape named]
+ X --&gt; E[Providing examples: one model answer]
+ E --&gt; O[Output in the set shape]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>System prompts sit apart from user turns. Put stable role and rule text there. Put task data in user turns.</li><li>Prompt engineering starts with one clear task line. One line, one job.</li><li>Being specific: name the fields, the order, the length, and what to do with a gap. Vague asks get vague answers.</li><li>Providing examples: add one or two input and output pairs. The model copies the shape of the example.</li><li>Test one change at a time. Score each change on the same test set.</li></ul>
+<p>Specific text cuts repair work. A support team that names the exact output fields gets data it can load at once. A loose ask gives prose that a human must fix by hand.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a prompt with 30 rule lines and no example. Rules fight each other. One clean example beats a rule wall.</p></div>
+</section>
+<section class="d4"><h2>Atomic deepening. Prompt evaluation, generating test datasets, running the eval, model based grading, code based grading</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Prompt evaluation is a test of the prompt, not a feel. Generating test datasets means you build fixed cases with known right answers. Running the eval means the same cases go to each prompt version. Model based grading uses a model as judge. Code based grading uses a script as judge.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ D[Generating test datasets] --&gt; R[Running the eval]
+ R --&gt; G{Grading}
+ G --&gt; M[Model based grading: judge model scores]
+ G --&gt; C[Code based grading: script checks]
+ M --&gt; V[Compare versions]
+ C --&gt; V</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Prompt evaluation starts with a goal line: the score that means pass, per case type.</li><li>Generating test datasets: mix easy cases, hard cases, and edge cases. Add real failed cases from live use.</li><li>Running the eval: freeze the dataset. Run each prompt version on the full set. Save every output.</li><li>Model based grading: a judge model scores open text with a rubric. Calibrate the judge with human scores first.</li><li>Code based grading: a script checks exact facts, formats, and numbers. Use code where a right answer is exact.</li></ul>
+<p>Use both graders. Code checks what is exact. A judge scores what is open. A human spot check keeps both honest. This mix is the mixed methodology the CCAR-P D4 objective names.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: model based grading with no human check. The judge can drift and mark bad answers good. Trap two: a test set of easy cases only. Hard live cases fail first.</p></div>
+</section>
+<section class="d3"><h2>Atomic deepening. Introducing tool use, project overview, tool functions, tool schemas, using multiple tools, fine grained tool calling</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Introducing tool use: Claude can ask for an act in the real world. A project overview is the plan of the build. Tool functions are the code that does the act. Tool schemas are the form that says what input a tool takes. Using multiple tools means one task can call many tools. Fine grained tool calling means the model streams tool input part by part.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ T[Tool list with schemas] --&gt; C[Claude picks a tool]
+ C --&gt; F[Tool functions run in your code]
+ F --&gt; R[Result returns]
+ R --&gt; C</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Project overview first: name the user job, the tools, and the data each tool may touch. Skip a tool with no clear job.</li><li>Tool functions: write small pure code per act. One function, one act. Check input before the act runs.</li><li>Tool schemas: write the input form in JSON Schema. Name each field. Say what each field means in the description.</li><li>Using multiple tools: Claude can ask for two calls in one turn when the calls do not depend on each other. Your code runs both and returns both results.</li><li>Fine grained tool calling: the input streams in parts. Use it for long inputs, like a big file edit, so work starts early.</li></ul>
+<p>Tool count is a cost. Each tool schema sits in the prompt on each call. Ten tools with long schemas eat tokens on every turn. Merge tools that do one job.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a tool with a weak description. Claude picks tools by description. A vague description gives wrong picks. Trap two: no input check in tool functions. Bad input then hits real data.</p></div>
+</section>
+<section class="d3"><h2>Atomic deepening. Multi-turn conversations with tools, implementing multiple turns, sending tool results</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Multi-turn conversations with tools means the talk and the tool calls mix. Implementing multiple turns means your code loops until Claude stops asking for tools. Sending tool results means each result goes back in a tool result block with the right call ID.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ U[User ask] --&gt; C[Claude: tool use block]
+ C --&gt; R[Your code runs the tool]
+ R --&gt; S[Sending tool results: tool result block]
+ S --&gt; C2{Claude asks again?}
+ C2 --&gt;|yes| C
+ C2 --&gt;|no| A[Final answer]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Read the stop reason. A tool use stop reason means Claude waits for a result, not for a user reply.</li><li>Implementing multiple turns: loop with a step cap. Ten steps is a sane start cap for most tasks.</li><li>Sending tool results: match each result to its call ID. A wrong ID breaks the talk.</li><li>On tool error, send the error text as the result. Claude can then retry, change plan, or tell the user.</li><li>Log each turn: tool name, input size, time, and result size. Logs pay off in debug work.</li></ul>
+<p>The loop is the agent core. The agent loop in Platform 101 and the orchestration rules in CCDV-P P2 both rest on this same loop with caps and logs.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a loop with no step cap. A confused model can call tools for hours and burn the budget. Trap two: a silent drop of a failed result. Claude then waits and the talk hangs.</p></div>
+</section>
+<section class="d3"><h2>Atomic deepening. Introducing RAG, text chunking strategies, text embeddings, implementing the RAG flow, a multi-index RAG pipeline</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Introducing RAG: RAG means fetch first, answer second. Text chunking strategies split long text into small parts. Text embeddings turn text into numbers that show meaning. Implementing the RAG flow wires the parts in code. A multi-index RAG pipeline keeps more than one store and merges the hits.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ D[Documents] --&gt; CH[Text chunking strategies]
+ CH --&gt; EM[Text embeddings]
+ EM --&gt; IX[Index store]
+ Q[Question] --&gt; S[Search]
+ IX --&gt; S
+ S --&gt; P[Top parts into prompt]
+ P --&gt; A[Answer with sources]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Text chunking strategies: split by structure first, like heads and paragraphs. Use overlap so a fact at a cut line stays whole in one part.</li><li>Text embeddings: an embedding model maps each part to a number list. Parts with close lists share meaning.</li><li>Implementing the RAG flow: embed the question, search the store, take the top parts, place them in the prompt, then ask.</li><li>A multi-index RAG pipeline: keep a vector index for meaning and a word index for exact terms. Merge and rank the two hit lists.</li><li>Test with known questions. If the right part is not in the top hits, fix chunk size or search before you touch the prompt.</li></ul>
+<p>Chunk size is a trade. Small chunks fetch with care but lose context. Big chunks hold context but blur the search. The right size comes from a fetch test on real questions, not from a guess.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: chunks that are too big. Big chunks add noise and cost. Trap two: chunks that are too small. Small chunks cut facts in half. Trap three: no test of the fetch step alone.</p></div>
+</section>
+<section class="d2"><h2>Atomic deepening. Image support and PDF support</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Image support means Claude can read a picture in the prompt. PDF support means Claude can read a PDF file as pages of text and image. Both turn files into prompt parts.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ I[Image support: photo or chart] --&gt; V[Vision read]
+ P[PDF support: file pages] --&gt; V
+ V --&gt; A[Answer about the file]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Image support: send the image as a content block with the ask. Name what to find in the image.</li><li>Charts and screens read well. Small text in a photo can fail. Crop to the part that matters.</li><li>PDF support: send the file as a document block. Claude reads text and page images.</li><li>Long PDFs cost many tokens. Send the pages that hold the answer when you can.</li><li>For a fact from a file, ask for the page or part name in the answer. That makes checks fast.</li></ul>
+<p>File inputs pair well with citations. The features section of this course covers citations: the answer names the source part, and a human can verify in one look.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a full 200 page PDF for one fact. Cost and noise both jump. Trap two: trust a read of tiny image text with no check. Vision reads can miss a digit.</p></div>
+</section>
+<section class="d3"><h2>Atomic deepening. Introducing MCP in the API course, MCP clients, project setup, the server inspector, implementing a client</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Introducing MCP in this course means the same protocol, now from API code. MCP clients are the app side that calls servers. Project setup is the first build step: folders, packages, and keys. The server inspector is a test tool that shows what a server offers. Implementing a client means code that connects, lists tools, and calls them.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ PS[Project setup] --&gt; SV[Server build]
+ SV --&gt; IN[The server inspector test]
+ IN --&gt; CL[Implementing a client]
+ CL --&gt; API[MCP clients inside API apps]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Project setup: make the project, add the MCP package, set the server run command, keep keys in a secret store.</li><li>Build the server with one tool first. Test that tool alone before you add more.</li><li>The server inspector: open the inspector, connect to the server, list tools, run one call, read the raw result. Fix faults here, not in the full app.</li><li>Implementing a client: connect, list tools, map tools into the API tool form, run the loop from the tool use sections.</li><li>MCP clients in chat apps and in API code share the same steps. Only the host shell differs.</li></ul>
+<p>The MCP intro course builds the same parts by hand. This course section shows the same parts inside a Claude API app. Learn one, and the other reads fast.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: first test of a new server inside the full app. A fault can sit in the server, the client, or the prompt, and you cannot tell which. The inspector splits the fault hunt.</p></div>
+</section>
+<section class="d3"><h2>Atomic deepening. Defining resources, accessing resources, defining prompts in the API course</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Defining resources means a server lists data it can give, like files or rows. Accessing resources means the client reads that data into the talk. Defining prompts means a server offers prompt templates a user can pick.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ DR[Defining resources: data list] --&gt; AR[Accessing resources: read into talk]
+ DP[Defining prompts: templates] --&gt; AR
+ AR --&gt; A[Claude answers with real data]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Defining resources: give each resource a URI, a name, and a type. A URI is the address of one data item.</li><li>Accessing resources: the client reads the item and adds the text to the context. Big items need a size cap.</li><li>Defining prompts: a template holds a fixed ask shape with slots. The user picks the template and fills the slots.</li><li>Tools act. Resources give data. Prompts shape asks. Keep the three apart in your design.</li><li>Log which resources enter a talk. A data leak hunt needs that list.</li></ul>
+<p>In the API course these parts sit inside the tool loop. The client reads a resource, adds it to the messages, and Claude answers with the data in view.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a resource with no size cap. One huge file can fill the context and push out the task. Trap two: prompts used as tools. A template is not an act.</p></div>
+</section>
+<section class="d1"><h2>Atomic deepening. Parallelization workflows, chaining workflows, routing workflows, environment inspection</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Parallelization workflows run parts at once. Chaining workflows run steps in a line, each step feeds the next. Routing workflows send each case to the right path. Environment inspection means the agent reads the work setting before it acts.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ R[Routing workflows: read the case] --&gt; A[Path A: simple chain]
+ R --&gt; B[Path B: parallel parts]
+ B --&gt; J[Join and check]
+ A --&gt; J</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Chaining workflows: split a task into fixed steps. Check each step output before the next step runs. A fail stops the chain early.</li><li>Parallelization workflows: split work that does not depend on other parts. Run at once. Join with a merge step that checks all parts came back.</li><li>Routing workflows: a first read sorts the case by type or risk. Each type goes to its own chain or agent.</li><li>Environment inspection: the agent lists files, tools, and rules first. Acts come after the read. This stops acts on wrong facts.</li><li>Pick the plainest pattern that fits. A chain beats an agent when the steps are known.</li></ul>
+<p>These three patterns plus the agent loop form the full workflow set in this course. Exam items give a task shape and ask which pattern fits. Match on dependence: known steps mean chain, split work means parallel, case types mean route.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: parallel parts that share one file. Two writers clash. Trap two: a route with no default path. An odd case then falls out of the system.</p></div>
+</section>
+
+<!-- ATOMIC-DEEPENING-V2 -->
+<section class="d2"><h2>Atomic deepening. Response streaming, structured data, a typical eval workflow, the web search tool, agents and tools</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Response streaming sends answer tokens as they form, so the user sees text at once. Structured data means the answer comes in a set field shape a script can read. A typical eval workflow is the full loop in one view. The web search tool lets Claude fetch fresh web facts. Agents and tools is the close of the course: an agent loop that picks tools on its own.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ RS[Response streaming: tokens live] --&gt; SD[Structured data: set fields out]
+ SD --&gt; EV[A typical eval workflow: dataset, run, grade]
+ EV --&gt; WS[The web search tool: fresh facts]
+ WS --&gt; AG[Agents and tools: loop with choice]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Response streaming: set the stream flag. Read events as they come. Show text parts at once. Save the final usage from the close event.</li><li>Structured data: name the fields and types in the ask or in a tool form. Check the output in code. A field that fails the check goes back for a fix turn.</li><li>A typical eval workflow: build the dataset, run the current prompt, grade with code and judge mix, read fails by type, change one part, run again.</li><li>The web search tool: the model asks for a search, the host runs it, results return as blocks with sources. Use it for facts that change, like prices and news.</li><li>Agents and tools: the loop from the tool sections, now with the agent free to pick order and count. Caps and logs stay on.</li></ul>
+<p>These five close the API course map: stream for feel, shape for machines, eval for proof, search for fresh facts, agents for open tasks.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: streaming read as full text at once in code. A script that waits for a close event that a stream form names in a new way can hang. Trap two: structured data with no code check. A near right shape breaks the loader in silence.</p></div>
+</section>
 </main></body></html>
