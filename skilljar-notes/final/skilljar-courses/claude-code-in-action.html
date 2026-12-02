@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Code in Action. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Claude Code in Action. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Claude Code in action, Claude Academy, https://academy.claude.com/courses/claude-code-in-action . Academy count: 9 lessons plus 1 quiz, 1 hr. Audience per the course page: developers who use Claude Code for single prompts and want long, low watch, team wide runs.</p>
+<p class="small">Coverage statement: lesson list verified from the Academy course page on 2026-12-02. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>Short prompts are day one skill. This course is day thirty skill: point Claude Code at hours of work, walk away, and trust the result for clear reasons. Four blocks, in course order.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Lessons</td><td>9 lessons in 4 blocks</td></tr><tr><td>Blocks</td><td>Steer, Configure, Automate, Verify and share</td></tr><tr><td>Quiz</td><td>1 graded quiz, not part of these notes</td></tr></table>
+
+<section class="d7"><h2>Block 1. Steer the work. Plan, compact, rewind, and run modes</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Long runs need a driver. Plan first, steer mid run, rewind on a wrong turn.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ P[Plan mode: agree the path] --&gt; W[Work runs]
+ W --&gt; C[Compact with your steer]
+ C --&gt; W
+ W --&gt; R[Rewind menu on a wrong turn]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Plan mode makes Claude show the plan before edits. Approve, fix, or scrap the plan first.</li><li>Compaction sums up a long session. Steer the summary: name what must stay, such as open bugs and set choices.</li><li>The rewind menu rolls the session back to a prior point when a path goes wrong.</li><li>Pick run style per job: hands on steer for risky work, goal and loop runs for clear repeat work.</li><li>A goal run takes a target state and works to it. A loop run repeats a task on a cycle.</li></ul>
+<p>Steer level is a risk dial. New code in a core path: hands on. A docs sweep with tests as gate: hands off with strong verify, block 4 of this course.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> An unsteered compact can drop the one fact the rest of the job needs. Name keep items before you compact.</p></div>
+</section><section class="d7"><h2>Block 2. Configure Claude. Lean CLAUDE.md, skills, permission modes, hooks</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Config is how a team makes Claude act the same way on each run.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ M[CLAUDE.md: short and sharp] --&gt; S[Skills for repeat jobs]
+ S --&gt; P[Permission mode per job]
+ P --&gt; H[Hooks hold hard rules]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Keep CLAUDE.md lean. A short file gets read and held. A fat file gets skimmed and lost.</li><li>Move repeat procedures out of CLAUDE.md into skills. A skill loads only when the task fits.</li><li>Permission modes set what Claude can do sans a prompt: read only, edit with asks, or auto acts per rules.</li><li>Hooks are code rules that fire on events. Use hooks for rules that must never bend.</li><li>A rule in prose can be missed. A rule in a hook can not be talked past.</li></ul>
+<p>This block pairs with the agent skills course in this set. Skills detail sits there. This course sets where skills sit in the full config stack.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> All rules in CLAUDE.md is the classic fail. Hard rules go to hooks. Repeat jobs go to skills. Core facts stay in CLAUDE.md.</p></div>
+</section><section class="d7"><h2>Block 3. Automate repeat work. Cloud tasks, headless runs, and pull requests</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A proven prompt can run on a clock, in a pipeline, or on a pull request.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ T{Where must the run live?} --&gt;|Anthropic hosts| C[Cloud scheduled task]
+ T --&gt;|your pipeline| H[Headless mode run]
+ T --&gt;|code review flow| G[GitHub action and managed review]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Cloud scheduled tasks run prompts on Anthropic hosts on a set clock. No local machine stays on.</li><li>Headless mode runs Claude Code with no screen, inside your own pipeline and scripts.</li><li>The GitHub action wires Claude into pull requests: review, fix asks, and issue work.</li><li>Managed code review gives a set review flow for team pull requests.</li><li>Automate only tasks with a proven manual run and a clear check at the end.</li></ul>
+<p>Pick host by data and control needs. Cloud tasks cut ops load. Headless runs keep data and tools on your ground.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Automate a vague task and you get vague work at scale. Proof first, clock second.</p></div>
+</section><section class="d7"><h2>Block 4. Verify and share. Trust checks and plugins</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> The less you watch a run, the more proof you need at the end.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ R[Run ends] --&gt; T[Test gate via hooks]
+ T --&gt; D[Diff and log review]
+ D --&gt; P[Pack the setup as a plugin]
+ P --&gt; S[Team installs one pack]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Scale verify effort to watch level. A full hands off run gets a full check pass.</li><li>Gate turns on real test results with hooks: tests fail, the work is not done.</li><li>Read the diff and the run log. A green claim with no diff read is not a check.</li><li>Pack a trusted setup as a plugin: config, skills, and hooks in one install pack.</li><li>Share the plugin so the whole team runs the same base. One base, fewer odd faults.</li></ul>
+<p>FDE link: a plugin pack is a strong pilot asset. A customer team can install one pack and start from your proven base on day one.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trust by claim is the trap. Trust by test and diff is the rule.</p></div>
+</section>
+<section class="d7"><h2>Deep dive. Goal runs and loop runs in depth</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A goal run works to a target state. A loop run repeats a task on a set cycle.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ G[Goal: target state text] --&gt; W[Work step]
+ W --&gt; C{Target met by test?}
+ C --&gt;|no| W
+ C --&gt;|yes| D[Stop and report]
+ L[Loop: task on a cycle] --&gt; W</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Write the goal as a checkable state: tests pass, file set built, list clear.</li><li>The run checks state by tools, not by feel. A test or a file read gives the verdict.</li><li>Set a turn cap and a cost cap on goal runs. An open goal with no cap can spin.</li><li>Loop runs fit watch tasks: new issues, queue drain, report builds.</li><li>End each run with a report: what changed, what proof ran, what blocks stay.</li></ul>
+<p>Pair goal runs with hooks from block 2: a test gate hook turns the goal check into a hard rule.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A goal with no check rule is a wish. The check is the goal.</p></div>
+</section><section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: steer, set, automate, verify. Four blocks in order.</li><li>CCAR-P links: D7 developer productivity at full weight.</li><li>FDE path: this course sits in the Building block.</li><li>Trap pair: prose rule can bend, hook rule can not.</li><li>Trap pair: verify scale grows as watch level drops.</li></ul></div></section>
+</main></body></html>
