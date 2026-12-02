@@ -89,4 +89,44 @@ svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
 <div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Fleet wide day one roll out is the trap. No gate proof, no scale.</p></div>
 </section>
 <section class="d7"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: agents work the chain, humans hold the gates.</li><li>CCAR-P links: D6 lifecycle part, D7 productivity part.</li><li>CCDV-P links: P7 fleet operations at strong weight.</li><li>Trap pair: a gate with no rule is a mood. A gate that never fails is no gate.</li></ul></div></section>
+
+<!-- ATOMIC-DEEPENING-V1 -->
+<h2>Atomic deepening. Every lesson topic in depth</h2>
+<p>These sections treat each lesson topic of the source course by name, in the same four layer form. They are original synthesis, written for standalone study.</p>
+<section class="d7"><h2>Atomic deepening. What changes and where to start, capture as intent.md, requirements and design</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> What changes and where to start: AI shifts the code work: the human steers and checks, the agent writes. Capture as intent.md means the goal of a change sits in a file the agent reads first. Requirements and design turns intent into a spec: what to build, what to skip, how to test.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ CH[What changes: steer and check] --&gt; IN[Capture as intent.md]
+ IN --&gt; RD[Requirements and design: spec and tests]
+ RD --&gt; B[Build stage]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Start where pain is plain: slow reviews, repeat fixes, weak tests. One stage first.</li><li>Intent.md holds: the user win, the scope lines, the done tests. Short beats grand.</li><li>Requirements: name inputs, outputs, and edge cases. Design: name parts and data flow in a small diagram.</li><li>The agent reads intent.md at each session start. Drift drops when the goal sits in a file, not in chat memory.</li><li>Update intent.md when scope shifts. A stale intent file steers work to a dead goal.</li></ul>
+<p>The playbook order is a chain: intent, design, build, test, deploy, maintain. Each stage hands a file or a check to the next.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a spec that names only the happy path. Edge cases then arrive as bugs. Name the top five edge cases in the design step.</p></div>
+</section>
+<section class="d7"><h2>Atomic deepening. Claude Code plan mode as the default starting point, skills as institutional knowledge, parallel sessions and subagents</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Plan mode as the default starting point means the agent plans and you approve before code changes. Skills as institutional knowledge means team know-how sits in skill packs, not in one head. Parallel sessions and subagents split work across runs that do not block each other.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ PM[Plan mode: plan first, approve, then code] --&gt; SK[Skills: team know-how packs]
+ SK --&gt; PS[Parallel sessions and subagents on split work]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Plan mode: read the plan for scope and risk. Fix the plan, not the code, when the path is wrong.</li><li>A good plan names files to touch, tests to run, and the order of steps.</li><li>Skills as institutional knowledge: when a senior fixes a class of bug, that fix path becomes a skill. New staff and agents share the craft.</li><li>Parallel sessions: split by part with no shared files. Each session owns its part and its tests.</li><li>Join with a review pass. Parallel speed with no join check stacks hidden clashes.</li></ul>
+<p>Institutional knowledge in files is the D7 heart: CLAUDE.md for facts, skills for methods, intent.md for goals. Three files carry the team mind.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: plan mode skipped for speed on a wide change. The code then needs the review the plan would have cost, plus rework.</p></div>
+</section>
+<section class="d7"><h2>Atomic deepening. Give Claude a feedback loop, continuous evals in CI, AI in the PR review loop, CI/CD integration and deployment, closing the loop on metrics, closing thoughts</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Give Claude a feedback loop means tests and checks run inside the work loop, not after it. Continuous evals in CI means each change runs the eval set in the pipeline. AI in the PR review loop adds an agent read on each pull request. CI/CD integration and deployment wires the stages into one pipe. Closing the loop on metrics reads live numbers back into stage rules. Closing thoughts restate the chain.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ FL[Feedback loop in the work] --&gt; EV[Continuous evals in CI]
+ EV --&gt; PR[AI in the PR review loop]
+ PR --&gt; CD[CI/CD integration and deployment]
+ CD --&gt; MT[Closing the loop on metrics]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Feedback loop: the agent runs the test after each part. A red test is a stop and fix point.</li><li>Continuous evals in CI: the eval set runs on each merge path. A score drop blocks the merge, like a failed test.</li><li>PR review loop: the agent reads the diff for risk, test gaps, and rule breaks. A human keeps the final merge call.</li><li>Deployment: stage the release, watch error and cost rates, roll back on a set rule, not on a feel.</li><li>Metrics close the loop: if review finds the same fault weekly, add a skill or a check at the stage where the fault is born.</li></ul>
+<p>Closing thoughts of the playbook: the SDLC is now a set of loops with files and gates. That is the whole shift in one line.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: evals in CI with no block rule. Scores drop in plain sight and merges continue. A gate needs a floor and a block.</p></div>
+</section>
 </main></body></html>
