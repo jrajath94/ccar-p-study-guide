@@ -87,4 +87,49 @@ svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
 <div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A free public server from the web is code with reach. Read it before you link it.</p></div>
 </section>
 <section class="d3"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: host holds the talk, client speaks MCP, server holds the tools.</li><li>CCAR-P links: D3 integration at strong weight.</li><li>FDE links: build block core skill.</li><li>CCDV-P links: P1 production integration and P2 agent architecture.</li><li>Trap pair: tools act, resources give data, prompts give saved text.</li></ul></div></section>
+
+<!-- ATOMIC-DEEPENING-V1 -->
+<h2>Atomic deepening. Every lesson topic in depth</h2>
+<p>These sections treat each lesson topic of the source course by name, in the same four layer form. They are original synthesis, written for standalone study.</p>
+<section class="d3"><h2>Atomic deepening. Introducing MCP, the full picture in one place</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Introducing MCP: MCP is a standard plug. It lets any host app talk to any tool server in the same way. One plug shape ends custom wires for each tool.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ H[Host app] --&gt; C[MCP client]
+ C --&gt;|standard plug| S[MCP server]
+ S --&gt; T[Tools, resources, prompts]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>MCP stands for Model Context Protocol. A protocol is a set of talk rules both sides obey.</li><li>The host is the app the user sees. The client lives in the host and speaks MCP.</li><li>The server wraps one data source or tool set. It lists what it offers and runs calls.</li><li>Both sides swap JSON messages. JSON is a text form for data with named fields.</li><li>One server can serve many hosts. One host can use many servers.</li></ul>
+<p>Before MCP, each app built a custom link per tool. Ten apps and ten tools meant up to 100 links. With one standard, each side builds one plug: 20 builds. That math is the core case for MCP.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: MCP is not a model and not a tool. It is the talk rules between them. An item that calls MCP a database or a model is wrong.</p></div>
+</section>
+<section class="d3"><h2>Atomic deepening. Implementing a client, defining resources, accessing resources, defining prompts</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Implementing a client means code that connects to a server and uses what it offers. Defining resources means the server lists data it can give. Accessing resources means the client reads that data. Defining prompts means the server offers ask templates.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ IC[Implementing a client: connect] --&gt; L[List tools and resources]
+ L --&gt; DR[Defining resources on the server]
+ DR --&gt; AR[Accessing resources: read data]
+ DP[Defining prompts: templates] --&gt; AR
+ AR --&gt; A[Answer with data in context]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Implementing a client: open a transport, start a session, list the server offers, then call as the task needs.</li><li>Defining resources: each resource has a URI, a name, and a type. The server can also offer resource templates for sets of items.</li><li>Accessing resources: the client sends a read call with the URI. The server returns the content. The host adds it to the talk.</li><li>Defining prompts: each prompt has a name, a text shape, and named slots. The user or host picks one and fills the slots.</li><li>Keep the three offers apart: tools act, resources give data, prompts shape asks.</li></ul>
+<p>The walk in this course builds a server first, then a client. That order matters: you test the server with the inspector, then the client has a known good base.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a client that trusts all server data as safe. Server data can hold bad text that tries to steer the model. Treat resource text as data, not as orders.</p></div>
+</section>
+
+<!-- ATOMIC-DEEPENING-V2 -->
+<section class="d3"><h2>Atomic deepening. MCP clients in depth</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> MCP clients are the host side of the plug. A client connects to one server, lists its offers, and calls tools, reads resources, and gets prompts for the host app.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ H[Host app] --&gt; CL[MCP client]
+ CL --&gt; CN[Connect and start session]
+ CN --&gt; LS[List tools, resources, prompts]
+ LS --&gt; CALL[Calls as the task needs]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>One client per server link. A host with three servers runs three clients, one per link.</li><li>Start: the client opens the transport, swaps version and capability notes, then lists offers.</li><li>The client maps server tools into the host tool list so the model can pick them like local tools.</li><li>Calls carry the tool name and input. Results return in blocks the host adds to the talk.</li><li>Close clean: end the session when the host drops the server, so no ghost link stays live.</li></ul>
+<p>Clients are thin by design. The smarts sit in the host and the server. The client is a faithful pipe with a list and a call form.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a client that hides server errors. The host then shows a stall with no cause. Pass error text up in a form the user or the model can act on.</p></div>
+</section>
 </main></body></html>
