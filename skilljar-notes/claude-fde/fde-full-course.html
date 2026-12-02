@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude FDE. Full Course Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Claude FDE. Full Course Notes</h1>
+<div class="card fact"><p class="small">Source: Claude FDE path, https://anthropic-partners.skilljar.com/path/claude-fde , read with Raj Skilljar login in the browser run. Path: 11 courses, about 9.5 hours, in 3 blocks: Core, Building, Delivering.</p>
+<p class="small">Coverage statement: path order and course list verified from the path page read. Notes are original synthesis in my own words. Four partner only courses carry a PARTNER-TEXT-PENDING mark. No quiz sits in this page.</p></div>
+<p>A forward deployed engineer, FDE in short, works at the customer site. The FDE finds the task, builds the fix with the customer team, proves the gain, and helps the firm adopt Claude at scale. This page runs the full path in path order. Each course gets the Russian doll form: atom first, work use next, trap last.</p>
+<h2>Layer 2 for the whole path. The path as one picture</h2>
+<pre class="mermaid">flowchart LR
+ C[Core: know the model and the frame] --> B[Building: API, Code, MCP, Skills]
+ B --> D[Delivering: pilot method and adoption]
+ D --> P[Proof at each step]</pre>
+<section class="d5"><h2>Course 1. AI Capabilities and Limitations</h2><p class="small">Block: Core</p>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Know what the model can and can not do before you sell a plan.</p></div>
+<p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Learn the four machine properties: next token prediction, knowledge, working memory, steerability.</li><li>Map each customer task to a property. Name the weak property in the plan.</li><li>Set proof steps for weak spots: source in prompt, search tools, human check.</li><li>Full notes sit in the AI Fluency family page in skilljar-courses.</li></ul>
+<p>FDE field use: this course is the honesty base. A forward deployed engineer who names limits early keeps the room. One who learns limits from a failed demo loses the room.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> A pilot on a weak property task with no proof step fails in week one and kills trust.</p></div></section><section class="d6"><h2>Course 2. AI Fluency for Builders</h2><p class="small">Block: Core</p>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Teach the customer team the 4D frame on their own build work.</p></div>
+<p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Run Delegation, Description, Discernment, and Diligence on real builder tasks.</li><li>Set acceptance tests before AI build work starts.</li><li>Coach the ship, fix, or stop call with tests as the safety net.</li><li>Full notes sit in the AI Fluency family page in skilljar-courses.</li></ul>
+<p>Adoption grows when the frame lands on live work in week one. Keep the frame short and the tasks real.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Train on toy tasks and the team learns zero. Train on their next real task.</p></div></section><section class="d1"><h2>Course 3. Claude Platform and Model Foundations</h2><p class="small">Block: Core</p><p class="small">PARTNER-TEXT-PENDING: lesson text for this course has no read in this run. Notes rest on the path description and public Anthropic material.</p>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Know the platform parts and the model family before design work starts.</p></div>
+<p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Name the platform parts: API, console, models, tools, and cloud hosts.</li><li>State what each part owns and what your code owns.</li><li>Map model tiers to task types at a first pass level.</li><li>Feed the map into the model choice course next in the path.</li></ul>
+<p>This is a partner path course. Its facts here rest on the path description. Verify names and ids in partner material at delivery time.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Design on a vague platform picture leads to host and feature errors late in the pilot.</p></div></section><section class="d2"><h2>Course 4. Choosing the Right Claude Model</h2><p class="small">Block: Core</p><p class="small">PARTNER-TEXT-PENDING: lesson text for this course has no read in this run. Notes rest on the path description and public Anthropic material.</p>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Pick the model by task proof: score, cost, and speed on real cases.</p></div>
+<p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Sort tasks by type: reason deep, daily work, high volume short work.</li><li>Run the eval set per tier. Record score, cost, and time.</li><li>Set a route rule per task type. Send hard cases up, keep easy cases low.</li><li>Re-run the pick on price or model change.</li></ul>
+<p>Short course, high field value. Model choice is the first cost talk in each pilot review. Bring the eval table, not a view.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Top model for all tasks is the cost trap. Small model for a hard task is the quality trap.</p></div></section><section class="d3"><h2>Course 5. Claude Platform 101</h2><p class="small">Block: Building</p>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Build the loop by hand, then add reach, context care, and hand off choice.</p></div>
+<p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>First call, model choice, agent loop, Tool Runner, in that order.</li><li>Add server tools, Skills, and MCP reach with host support checks.</li><li>Plan context care past turn ten: compact, clear, store out of band.</li><li>Full notes sit in the Claude Platform 101 page in skilljar-courses.</li></ul>
+<p>In FDE work, this course is the build spine for the pilot app. Teach it to the customer dev team in week one of the build block.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Tool Runner with no hand loop base leaves the team blind at the first fault.</p></div></section><section class="d7"><h2>Course 6. Claude Code 101</h2><p class="small">Block: Building</p>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Set up Claude Code for the team: loop, modes, CLAUDE.md, and review habits.</p></div>
+<p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Install across the team tools: terminal, editor, desktop, web.</li><li>Teach the rhythm: Explore, Plan, Code, Commit.</li><li>Write the project CLAUDE.md with the team in the room.</li><li>Full notes base sits in the Claude Code in action page plus the subagent and skills pages.</li></ul>
+<p>DEPTH-PENDING: a stand alone Claude Code 101 notes page has no build in this run. Its section list sits in the manifest: What is Claude Code 2, Your first prompt 2, Daily workflows 3, Customizing 5.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> A solo setup per dev gives five odd setups. One team base gives one fix point.</p></div></section><section class="d7"><h2>Course 7. Claude Code in Action</h2><p class="small">Block: Building</p>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Run long, low watch Claude Code work with steer, hooks, and proof at the end.</p></div>
+<p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Steer with plan mode, steer compaction, and rewind.</li><li>Configure with a lean CLAUDE.md, skills, permission modes, and hooks.</li><li>Automate with cloud tasks, headless runs, and pull request flows.</li><li>Full notes sit in the Claude Code in action page in skilljar-courses.</li></ul>
+<p>FDE use: set this stack at the customer site in the build block. The plugin pack from block 4 of the course is a clean hand off asset.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Hands off run plus claim based trust is the field fail. Proof scale must grow as watch drops.</p></div></section><section class="d3"><h2>Course 8. Introduction to MCP</h2><p class="small">Block: Building</p>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Connect Claude to customer systems with one protocol for tools, resources, and prompts.</p></div>
+<p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Server offers tools the model can ask for, resources the app reads in, prompts the user picks.</li><li>Build a server with the Python SDK and test with the Inspector tool.</li><li>Build a client that reads resources and runs the full flow.</li><li>Full depth sits in the MCP pages in skilljar-courses, intro facts plus advanced topics.</li></ul>
+<p>Customer systems are the FDE home ground. MCP turns a per app build into a per system build that many apps can share.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> Tool, resource, and prompt mix ups are the top MCP exam fault. Tools are model led, resources are app led, prompts are user led.</p></div></section><section class="d2"><h2>Course 9. Introduction to Agent Skills</h2><p class="small">Block: Building</p>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Pack customer procedures as skills so the pilot runs the same way each time.</p></div>
+<p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Write SKILL.md with a sharp description as the match key.</li><li>Pre-approve the tool set per skill with care.</li><li>Share by repo or plugin so the whole pilot team runs one base.</li><li>Full notes sit in the agent skills page in skilljar-courses.</li></ul>
+<p>Pilot gold: turn each workshop fix into a skill on the spot. The customer sees value stack up in files they own.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> A procedure in a chat thread dies with the thread. A skill lives in the repo and fires on fit.</p></div></section><section class="d6"><h2>Course 10. Delivery Methodology</h2><p class="small">Block: Delivering</p><p class="small">PARTNER-TEXT-PENDING: lesson text for this course has no read in this run. Notes rest on the path description and public Anthropic material.</p>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Run the pilot as a set path: find the task, build thin, prove, then scale.</p></div>
+<p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Start with task find: pick a high pain, high proof task with a named owner.</li><li>Build a thin first version in days, not months. One task, one team, one metric.</li><li>Prove with an eval set and user facts. Show score and time saved with real data.</li><li>Scale in waves after proof: new team, new task, same base.</li></ul>
+<p>This is a partner path course. Steps here rest on the path description and standard Anthropic delivery reports. Verify step names in partner material at delivery time.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> A big bang launch with no thin proof is the classic delivery fail.</p></div></section><section class="d6"><h2>Course 11. Driving Enterprise Adoption of Claude</h2><p class="small">Block: Delivering</p><p class="small">PARTNER-TEXT-PENDING: lesson text for this course has no read in this run. Notes rest on the path description and public Anthropic material.</p>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Adoption is a wave plan: champions first, proof stories next, wide rollout last.</p></div>
+<p><span class="layer">Layer 3. Mechanism and work use.</span></p><ul><li>Pick champions in each team. Train them first, on their real tasks.</li><li>Collect proof stories with numbers: time saved, error drop, user quotes with consent.</li><li>Run office hours and a help channel. Fast help in week one sets the trend.</li><li>Track use and score facts per wave. Fix weak spots before the next wave.</li></ul>
+<p>This is a partner path course. Steps here rest on the path description and the enterprise rollout themes in Deploying Claude Enterprise with confidence. Verify in partner material at delivery time.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam and field trap.</span> A tool drop with no champions and no help path stalls at ten percent use.</p></div></section>
+<section class="d6"><h2>Pilot delivery timeline. One pilot in eight weeks</h2>
+<svg width="100%" height="150" viewBox="0 0 880 150" role="img" aria-label="Eight week pilot timeline">
+<rect x="5" y="55" width="105" height="45" fill="#dbeafe" stroke="#2563eb"/><text x="12" y="82" font-size="12">Week 1: Find</text>
+<rect x="120" y="55" width="105" height="45" fill="#ede9fe" stroke="#7c3aed"/><text x="127" y="82" font-size="12">Week 2: Frame</text>
+<rect x="235" y="55" width="105" height="45" fill="#cffafe" stroke="#0891b2"/><text x="242" y="82" font-size="12">Week 3-4: Build</text>
+<rect x="350" y="55" width="105" height="45" fill="#dcfce7" stroke="#059669"/><text x="357" y="82" font-size="12">Week 5: Prove</text>
+<rect x="465" y="55" width="105" height="45" fill="#fef3c7" stroke="#d97706"/><text x="472" y="82" font-size="12">Week 6: Harden</text>
+<rect x="580" y="55" width="105" height="45" fill="#fee2e2" stroke="#dc2626"/><text x="587" y="82" font-size="12">Week 7: Train</text>
+<rect x="695" y="55" width="105" height="45" fill="#fce7f3" stroke="#db2777"/><text x="702" y="82" font-size="12">Week 8: Wave 2</text>
+<text x="5" y="30" font-size="14">Find the task, frame the proof, build thin, prove with data, harden, train champions, then scale.</text>
+<text x="5" y="130" font-size="12">Each week ends with a demo and a fact sheet. No fact sheet, no next week.</text></svg>
+<table><tr><th>Week</th><th>Work</th><th>Proof at week end</th></tr>
+<tr><td>1</td><td>Task find with the customer team. Pick one task, one owner, one metric.</td><td>Task card with pain facts</td></tr>
+<tr><td>2</td><td>Frame: eval set, model pick, host check, risk list.</td><td>Eval set file plus model table</td></tr>
+<tr><td>3 to 4</td><td>Build thin: API loop, tools, MCP links, skills for procedures.</td><td>Demo on real cases</td></tr>
+<tr><td>5</td><td>Prove: run the eval set, log cost and time, fix top fails.</td><td>Score sheet per segment</td></tr>
+<tr><td>6</td><td>Harden: guards, caps, logs, error paths.</td><td>Risk list with a fix per item</td></tr>
+<tr><td>7</td><td>Train champions on the 4D frame and the pilot app.</td><td>Champion list plus help channel live</td></tr>
+<tr><td>8</td><td>Wave 2 plan: next team, next task, same base.</td><td>Wave plan with dates and owners</td></tr></table></section>
+<section class="d4"><h2>FDE path facts and memory hooks</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Path order hook: Core four, Building five, Delivering two. Eleven in all.</li><li>Time claim: about 9.5 hours for the path, from the browser read of the path page.</li><li>Next step after FDE per the path page: Claude Certified Developer Foundations prep path, about 13 hours.</li><li>Trap pair: proof before scale. Champions before wide rollout.</li><li>Rule: PARTNER-TEXT-PENDING marks sit on courses 3, 4, 10, and 11. No claim of a lesson text read for those four.</li></ul></div></section>
+</main></body></html>
