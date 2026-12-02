@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deploying Claude Enterprise with Confidence. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Deploying Claude Enterprise with Confidence. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Deploying Claude Enterprise with confidence, Claude Academy, https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence . Academy count: 14 lessons, 2.5 hr.</p>
+<p class="small">Coverage statement: lesson titles at title level rest on the Academy catalog and third party course reports. Status: title level list on record, lesson body text PENDING-EXTRACTION. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>This course is a roll out plan for Claude across a whole firm. Public course text frames the work as five decisions that shape the roll out. This page turns the five decisions into a work plan an FDE can run.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Lessons</td><td>14 lessons</td></tr><tr><td>Time</td><td>2.5 hr</td></tr><tr><td>Focus</td><td>Firm wide Claude roll out: use cases, access, data rules, enablement, measure</td></tr></table>
+<section class="d6"><h2>Decision 1. Pick use cases and owners first</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A roll out starts with named use cases and a named owner per case. Seats come next.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ U[Use case list from real work] --&gt; V[Value and risk sort]
+ V --&gt; O[Owner per case]
+ O --&gt; P[Pilot scope per case]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>List use cases from real work pain, not from tool hype.</li><li>Sort by value and risk: high value low risk cases go first.</li><li>Name one owner per case. The owner holds the result and the rules.</li><li>Set pilot scope per case: one team, one work type, one time box.</li><li>Kill weak cases at pilot end. Proof decides scale, not hope.</li></ul>
+<p>This is FDE adoption craft at firm scale: the same pilot logic as the FDE path, with more seats.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Seats first, cases next is the trap order. Idle seats read as fail at review time.</p></div>
+</section><section class="d5"><h2>Decision 2. Access, identity, and seat rules</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Access runs on firm identity: single sign on, groups, and seat rules by role.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ I[Firm identity and SSO] --&gt; G[Groups by team and role]
+ G --&gt; S[Seat grant by group]
+ S --&gt; R[Review cycle: join, move, leave]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Link sign in to firm identity. One off accounts break off board steps.</li><li>Grant seats by group, not by one off asks. Groups scale, asks do not.</li><li>Set join, move, and leave rules. A leave with live access is a top risk.</li><li>Admin roles stay few and named. Admin reach is the top reach in the system.</li><li>Review access on a set cycle, with logs as the proof base.</li></ul>
+<p>Access craft is governance in work form: CCAR-P D5 with seat facts.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A grant with no review cycle drifts. Drift ends as risk or waste, in most cases both.</p></div>
+</section><section class="d5"><h2>Decision 3. Data and security rules</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Data rules name what staff can share with Claude, by data class, in plain words.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ C[Data classes: open, firm, client, secret] --&gt; R[Rule per class: can share, must not share]
+ R --&gt; T[Train staff on the rules]
+ T --&gt; L[Logs and spot checks]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Write rules per data class, with one sample per class.</li><li>Name the hard bans in plain words: secrets, keys, and barred client data.</li><li>Set data hold rules: what the vendor keeps, for how long, and where.</li><li>Give staff a safe path: a clear yes list cuts rule breaks more than a ban list.</li><li>Spot check use logs for rule breaks. Fix rules and train, in that order.</li></ul>
+<p>Staff break vague rules by accident. Plain rules with samples are a safety tool.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A ban list with no yes list pushes work to shadow tools with no rules at all.</p></div>
+</section><section class="d7"><h2>Decision 4. Enablement. Train and back the users</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Seats do not create skill. Train sessions, champions, and fast help do.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ T[Short role based training] --&gt; C[Champions per team]
+ C --&gt; H[Help path with fast reply]
+ H --&gt; L[Shared prompt and brief library]
+ L --&gt; T</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Train by role: each team learns its own top tasks first.</li><li>Name champions per team. Champions hold local know how and morale.</li><li>Set a help path with a reply time rule. Slow help kills use.</li><li>Build a shared library: prompts, briefs, and check forms that work.</li><li>Share wins in plain posts: task, time saved, check used.</li></ul>
+<p>Enablement is D7 at firm scale. The library and the champions are the scale tools.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> One big launch talk is not a train plan. Role task work in small sets is a train plan.</p></div>
+</section><section class="d4"><h2>Decision 5. Measure use and value, then scale</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Measure active use, task value, and fault rate. Scale the cases that prove out.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ M[Use data: active users, task types] --&gt; V[Value data: time saved, work done]
+ V --&gt; F[Fault data: breaks, checks caught]
+ F --&gt; S{Scale, fix, or kill per case}</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Track active use by team and task type, not raw seat count.</li><li>Ask owners for value proof: time saved or work done, with a base line.</li><li>Track faults and rule breaks as a rate, not as blame tales.</li><li>Scale cases with use plus value plus low fault rate.</li><li>Fix or kill the rest. A kill call with proof is a good call.</li></ul>
+<p>This measure loop is the FDE adoption loop: pilot, proof, scale. Same loop, firm scale.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Seat count as the top metric is the trap. Seats are cost. Use and value are the return.</p></div>
+</section>
+<section class="d6"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: cases and owners, access by group, data rules in plain words, train by role, measure then scale.</li><li>CCAR-P links: D5 governance, D6 lifecycle, D7 enablement.</li><li>FDE links: adoption block at firm scale.</li><li>Trap pair: seats are cost. Active use and value are the return.</li></ul></div></section>
+</main></body></html>
