@@ -1,0 +1,6447 @@
+{
+ "facts": [
+  {
+   "id": "M1-001",
+   "module": "M1",
+   "fact": "Four decisions: what Claude owns, shape of work, reference architecture, where work meets Claude.",
+   "screen": "S01",
+   "why": "Order of design thinking.",
+   "unit": "D1.1",
+   "score": 0.099,
+   "alt": "D1.4"
+  },
+  {
+   "id": "M1-002",
+   "module": "M1",
+   "fact": "Decision 01 asks what part of the work Claude should own. Start there.",
+   "screen": "S01",
+   "why": "Exam asks which decision comes first.",
+   "unit": "D1.1",
+   "score": 0.103,
+   "alt": "D1.4"
+  },
+  {
+   "id": "M1-003",
+   "module": "M1",
+   "fact": "Partners are enterprise buyers, often in regulated settings. A clean demo can fail in audit later.",
+   "screen": "S01",
+   "why": "Sets the risk frame for later choices.",
+   "unit": "D1.1",
+   "score": 0.072,
+   "alt": "D2.3"
+  },
+  {
+   "id": "M1-004",
+   "module": "M1",
+   "fact": "Course content is educational. It is not legal, financial, or professional advice.",
+   "screen": "S01",
+   "why": "Disclaimer only. Low exam value.",
+   "unit": "D1.1",
+   "score": 0.067,
+   "alt": "D1.2"
+  },
+  {
+   "id": "M1-005",
+   "module": "M1",
+   "fact": "Decompose first. Then pick the pattern, then pick the model.",
+   "screen": "S01, S07",
+   "why": "Order trap. Model choice comes last.",
+   "unit": "D1.3",
+   "score": 0.092,
+   "alt": "D2.1"
+  },
+  {
+   "id": "M1-006",
+   "module": "M1",
+   "fact": "Next-token prediction mitigation: citations, uncertainty signals, generator-verifier loops, and tool lookups for specifics.",
+   "screen": "S02",
+   "why": "Matches each property to its fix.",
+   "unit": "F2",
+   "score": 0.083,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-007",
+   "module": "M1",
+   "fact": "Knowledge mitigation: web search, retrieval (RAG), tool use, or MCP servers. Make the external system the source of truth.",
+   "screen": "S02",
+   "why": "Same fix pattern as retrieval versus live state.",
+   "unit": "F2",
+   "score": 0.138,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M1-008",
+   "module": "M1",
+   "fact": "Working memory mitigation: progressive context loading, chunking, front-loading critical facts, summarizing across turns.",
+   "screen": "S02",
+   "why": "Ties the property to context strategy.",
+   "unit": "F2",
+   "score": 0.139,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-009",
+   "module": "M1",
+   "fact": "Steerability mitigation: system prompts, structured outputs, code execution. Restate the goal beside the instruction.",
+   "screen": "S02",
+   "why": "Matches steerability to its fix.",
+   "unit": "F2",
+   "score": 0.107,
+   "alt": "D2.3"
+  },
+  {
+   "id": "M1-010",
+   "module": "M1",
+   "fact": "Steerability is weak on abstract instructions, long reasoning chains, and precise math or logic.",
+   "screen": "S02",
+   "why": "Names the limitation side.",
+   "unit": "F2",
+   "score": 0.062,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-011",
+   "module": "M1",
+   "fact": "Content outside the context window is not visible to the model at all.",
+   "screen": "S02",
+   "why": "Hard edge, unlike a soft quality drop.",
+   "unit": "F2",
+   "score": 0.165,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-012",
+   "module": "M1",
+   "fact": "Confidence is not validity. A wrong answer can sound as sure as a right one.",
+   "screen": "S02",
+   "why": "Explains why human review placement is architecture.",
+   "unit": "F2",
+   "score": 0.056,
+   "alt": "D1.2"
+  },
+  {
+   "id": "M1-013",
+   "module": "M1",
+   "fact": "Five identical demo runs proved nothing. A later run categorized the same statement differently.",
+   "screen": "S02",
+   "why": "Scenario trap. A demo is not proof of determinism.",
+   "unit": "F2",
+   "score": 0.063,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-014",
+   "module": "M1",
+   "fact": "Non-determinism is covered by evaluation frameworks in Module 2. Confidence issues go to Module 3.",
+   "screen": "S02",
+   "why": "Maps each property to a later module.",
+   "unit": "F2",
+   "score": 0.054,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-015",
+   "module": "M1",
+   "fact": "Three layers: entry point (for the user), build-time interface (for engineers), delivery route (for cloud and compliance).",
+   "screen": "S03",
+   "why": "Core layer definitions. Mix-ups lose points.",
+   "unit": "D3.7",
+   "score": 0.053,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-016",
+   "module": "M1",
+   "fact": "All routes run the same model. The wrapper still changes the design decision.",
+   "screen": "S03",
+   "why": "Trap: saying all of it is Claude.",
+   "unit": "D3.7",
+   "score": 0.082,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M1-017",
+   "module": "M1",
+   "fact": "Name the user before choosing a layer. Choosing an entry point by habit is an avoidable error.",
+   "screen": "S03, S29",
+   "why": "Basis for the bank and warehouse scenarios.",
+   "unit": "D3.7",
+   "score": 0.055,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M1-018",
+   "module": "M1",
+   "fact": "Entry points in the checkpoint: claude.ai, Claude Desktop, Claude Code.",
+   "screen": "S04",
+   "why": "Placement question.",
+   "unit": "D3.7",
+   "score": 0.065,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-019",
+   "module": "M1",
+   "fact": "Build-time interfaces in the checkpoint: Direct API, SDKs, MCP, Agent SDK.",
+   "screen": "S04",
+   "why": "Placement question. Engineers code to these.",
+   "unit": "D3.7",
+   "score": 0.09,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-020",
+   "module": "M1",
+   "fact": "Delivery routes in the checkpoint: Bedrock, Vertex, Foundry.",
+   "screen": "S04",
+   "why": "Placement question. Routes are where traffic runs.",
+   "unit": "D3.7",
+   "score": 0.029,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M1-021",
+   "module": "M1",
+   "fact": "Pass rule: all 8 platform pieces must be placed correctly.",
+   "screen": "S04",
+   "why": "Scoring rule for the checkpoint.",
+   "unit": "D3.7",
+   "score": 0.051,
+   "alt": "D1.5"
+  },
+  {
+   "id": "M1-022",
+   "module": "M1",
+   "fact": "Seven primitives: Tools, MCP, Subagents, Hooks, Skills, Agent Teams, Dynamic Workflows.",
+   "screen": "S05",
+   "why": "Named list. Each name can be a wrong pick.",
+   "unit": "D1.3",
+   "score": 0.143,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-023",
+   "module": "M1",
+   "fact": "Job words: Tools Act. MCP Connect. Subagents Isolate or parallelize. Hooks Guarantee. Skills Package a procedure.",
+   "screen": "S05, S06",
+   "why": "Primitive to job matching.",
+   "unit": "D1.3",
+   "score": 0.115,
+   "alt": "D7.2"
+  },
+  {
+   "id": "M1-024",
+   "module": "M1",
+   "fact": "Agent Teams coordinate peers. Dynamic Workflows compose steps at runtime.",
+   "screen": "S05",
+   "why": "Two newer primitives and their job words.",
+   "unit": "D1.3",
+   "score": 0.193,
+   "alt": "D1.4"
+  },
+  {
+   "id": "M1-025",
+   "module": "M1",
+   "fact": "Workflow means steps wired in code. Agent means the model chooses its own tool calls.",
+   "screen": "S05",
+   "why": "Separates pattern meaning from primitive.",
+   "unit": "D1.3",
+   "score": 0.276,
+   "alt": "D1.4"
+  },
+  {
+   "id": "M1-026",
+   "module": "M1",
+   "fact": "Multi-agent means an orchestrator delegating to subagents.",
+   "screen": "S05",
+   "why": "Definition used in orchestration questions.",
+   "unit": "D1.3",
+   "score": 0.153,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-027",
+   "module": "M1",
+   "fact": "Agent Teams and Dynamic Workflows extend older words. Many older systems predate them.",
+   "screen": "S05",
+   "why": "Explains the newer names.",
+   "unit": "D1.3",
+   "score": 0.126,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-028",
+   "module": "M1",
+   "fact": "Set 1 pairs: non-determinism with evaluation frameworks. Knowledge boundary with retrieval and tools.",
+   "screen": "S06",
+   "why": "Matching checkpoint. Each pair has one right answer.",
+   "unit": "D1.3",
+   "score": 0.064,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-029",
+   "module": "M1",
+   "fact": "Set 1 pairs: context as a finite resource with context strategy. Confidence with human-in-the-loop placement.",
+   "screen": "S06",
+   "why": "Second half of set 1.",
+   "unit": "D1.3",
+   "score": 0.116,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-030",
+   "module": "M1",
+   "fact": "Set 2 pairs: Claude Code with entry point. MCP with build-time interface. Bedrock with delivery route.",
+   "screen": "S06",
+   "why": "Layer matching checkpoint.",
+   "unit": "D1.3",
+   "score": 0.104,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M1-031",
+   "module": "M1",
+   "fact": "Set 3 pairs: Tools with Act. Subagents with Isolate or parallelize. Hooks with Guarantee. Skills with Package a procedure.",
+   "screen": "S06",
+   "why": "Job word matching. Same words as S05.",
+   "unit": "D1.3",
+   "score": 0.063,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-032",
+   "module": "M1",
+   "fact": "Feedback rule: each property has one mitigation class. Each primitive has one primary job.",
+   "screen": "S06",
+   "why": "Explains why a near miss is wrong.",
+   "unit": "D1.3",
+   "score": 0.063,
+   "alt": "D6.3"
+  },
+  {
+   "id": "M1-033",
+   "module": "M1",
+   "fact": "Hidden older quiz (S06g1 to S06g3) answers are C, B, and D. The screen does not show it.",
+   "screen": "S06",
+   "why": "Found only in the .js file. Low value.",
+   "unit": "D1.3",
+   "score": 0.078,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-034",
+   "module": "M1",
+   "fact": "Pairs to remember: working memory with progressive context, MCP with build-time interface, multi-client reuse with MCP.",
+   "screen": "S06",
+   "why": "Quick recall pairs.",
+   "unit": "D1.3",
+   "score": 0.128,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-035",
+   "module": "M1",
+   "fact": "Decomposition comes first. Architecture comes after.",
+   "screen": "S07",
+   "why": "Order rule.",
+   "unit": "D1.5",
+   "score": 0.09,
+   "alt": "D1.2"
+  },
+  {
+   "id": "M1-036",
+   "module": "M1",
+   "fact": "Ask where the four properties argue for Claude over a system that already works. Do not ask where Claude can help.",
+   "screen": "S07",
+   "why": "Reframes the decomposition question.",
+   "unit": "D1.5",
+   "score": 0.075,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-037",
+   "module": "M1",
+   "fact": "Delegation is the first of the four AI Fluency competencies.",
+   "screen": "S07",
+   "why": "Names a competency. Watch the count.",
+   "unit": "D1.5",
+   "score": 0.042,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-038",
+   "module": "M1",
+   "fact": "Claims triage: Claude reads the claim. An existing rule engine decides priority.",
+   "screen": "S07",
+   "why": "Worked owner split. Rules stay with systems.",
+   "unit": "D2.2",
+   "score": 0.08,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-039",
+   "module": "M1",
+   "fact": "Claims triage: policy coverage comes from an existing system through tool use or MCP.",
+   "screen": "S07",
+   "why": "Policies change. Model knowledge goes stale.",
+   "unit": "D3.7",
+   "score": 0.08,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-040",
+   "module": "M1",
+   "fact": "Claims triage: Claude drafts the adjuster email. The email system sends it after human approval above a value threshold.",
+   "screen": "S07",
+   "why": "One step split between Claude and a system.",
+   "unit": "D1.5",
+   "score": 0.097,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-041",
+   "module": "M1",
+   "fact": "A rule over \u00a35,000 needed a senior adjuster. An SQL check did this, until the architect moved it into the prompt.",
+   "screen": "S08",
+   "why": "Example of a rule that must stay in code.",
+   "unit": "D1.1",
+   "score": 0.065,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-042",
+   "module": "M1",
+   "fact": "After three months, 41 of 14,000 claims were routed wrong.",
+   "screen": "S08",
+   "why": "Numbers for the drift scenario.",
+   "unit": "D1.1",
+   "score": 0.042,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-043",
+   "module": "M1",
+   "fact": "Cause: \"damages estimated around five thousand pounds\" sat in text. The model read it as a loose estimate.",
+   "screen": "S08",
+   "why": "A rule in text is not a rule.",
+   "unit": "D1.1",
+   "score": 0.058,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-044",
+   "module": "M1",
+   "fact": "An audit found the 41 misroutes. Monitoring did not flag them, and logs missed the model choices.",
+   "screen": "S08",
+   "why": "Monitoring gap is the exam point.",
+   "unit": "D1.1",
+   "score": 0.073,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-045",
+   "module": "M1",
+   "fact": "A rule the business counts on needs a test, watching, and a human owner.",
+   "screen": "S08",
+   "why": "Core rule from the drift screen.",
+   "unit": "D1.1",
+   "score": 0.095,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-046",
+   "module": "M1",
+   "fact": "Claude owns: summarize case notes, extract the part number from a photo, draft the delay email.",
+   "screen": "S09",
+   "why": "Language work goes to Claude.",
+   "unit": "D1.1",
+   "score": 0.099,
+   "alt": "D1.4"
+  },
+  {
+   "id": "M1-047",
+   "module": "M1",
+   "fact": "Existing systems own: live stock level, total billable time, and warranty status.",
+   "screen": "S09",
+   "why": "Looks like language, but is data or exact sums.",
+   "unit": "D1.1",
+   "score": 0.069,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-048",
+   "module": "M1",
+   "fact": "Human owns: a refund above \u00a32,000 when the engineer requests one, and the safety escalation decision.",
+   "screen": "S09",
+   "why": "Money and safety calls go to a person.",
+   "unit": "D1.1",
+   "score": 0.056,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M1-049",
+   "module": "M1",
+   "fact": "Items that look like language tasks can be authoritative data.",
+   "screen": "S09",
+   "why": "Main miss pattern in the sort.",
+   "unit": "D1.1",
+   "score": 0.071,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-050",
+   "module": "M1",
+   "fact": "Pass rule: all 8 capabilities must have the correct owner.",
+   "screen": "S09",
+   "why": "Scoring rule.",
+   "unit": "D1.1",
+   "score": 0.057,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-051",
+   "module": "M1",
+   "fact": "Claude reads the carrier's free-text exception note and drafts the customer notification.",
+   "screen": "S10",
+   "why": "Language steps go to Claude.",
+   "unit": "D1.1",
+   "score": 0.122,
+   "alt": "D1.5"
+  },
+  {
+   "id": "M1-052",
+   "module": "M1",
+   "fact": "An existing system decides refund eligibility under the published policy and looks up the contract tier.",
+   "screen": "S10",
+   "why": "Rules and data, even though they look like language.",
+   "unit": "D1.1",
+   "score": 0.126,
+   "alt": "D2.1"
+  },
+  {
+   "id": "M1-053",
+   "module": "M1",
+   "fact": "Human issues the refund. Money moves, and the action is hard to reverse.",
+   "screen": "S10",
+   "why": "High-stakes action sits behind a human gate.",
+   "unit": "D1.1",
+   "score": 0.082,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-054",
+   "module": "M1",
+   "fact": "Pass rule: all 5 steps must have the correct owner.",
+   "screen": "S10",
+   "why": "Scoring rule.",
+   "unit": "D1.1",
+   "score": 0.145,
+   "alt": "D1.5"
+  },
+  {
+   "id": "M1-055",
+   "module": "M1",
+   "fact": "Score each use case on predictability and model autonomy.",
+   "screen": "S11",
+   "why": "Two axes for pattern placement.",
+   "unit": "D1.3",
+   "score": 0.101,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-056",
+   "module": "M1",
+   "fact": "Quadrant: augmented LLM sits in high predictability, low autonomy. Agent sits in low predictability, high autonomy.",
+   "screen": "S11",
+   "why": "Placement of the three patterns.",
+   "unit": "D1.3",
+   "score": 0.069,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-057",
+   "module": "M1",
+   "fact": "Five factors: predictability, error cost, observability, latency budget, cost. The first factor that rules out a pattern decides.",
+   "screen": "S11",
+   "why": "Ordered test for pattern choice.",
+   "unit": "D1.3",
+   "score": 0.124,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M1-058",
+   "module": "M1",
+   "fact": "Latency: augmented LLM is fastest. Workflow adds time per step. Agent needs a budget for the worst case.",
+   "screen": "S11",
+   "why": "Latency ranking across patterns.",
+   "unit": "D1.4",
+   "score": 0.113,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-059",
+   "module": "M1",
+   "fact": "Agents in production need constrained tool entry points, per-turn budgets, explicit permissions, and stopping criteria.",
+   "screen": "S11",
+   "why": "Listed as required, not optional.",
+   "unit": "D1.3",
+   "score": 0.072,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-060",
+   "module": "M1",
+   "fact": "Workflow sub-patterns: chaining, routing, parallelization, evaluator-optimizer.",
+   "screen": "S11",
+   "why": "Named list of four.",
+   "unit": "D1.4",
+   "score": 0.077,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-061",
+   "module": "M1",
+   "fact": "Chaining: step 2 takes step 1 output. Sequential and linear.",
+   "screen": "S11",
+   "why": "Chaining shape.",
+   "unit": "D1.5",
+   "score": 0.137,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-062",
+   "module": "M1",
+   "fact": "Routing: a classifier, often Claude, picks the path for each kind of input.",
+   "screen": "S11",
+   "why": "Routing shape.",
+   "unit": "F2",
+   "score": 0.057,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-063",
+   "module": "M1",
+   "fact": "Parallelization: several calls run at once. Results are aggregated or voted on.",
+   "screen": "S11",
+   "why": "Shape for independent sub-tasks.",
+   "unit": "D1.5",
+   "score": 0.094,
+   "alt": "D1.4"
+  },
+  {
+   "id": "M1-064",
+   "module": "M1",
+   "fact": "Evaluator-optimizer: one call drafts, another grades, and the loop repeats until a criterion or retry limit.",
+   "screen": "S11",
+   "why": "Shape for quality checks.",
+   "unit": "D1.3",
+   "score": 0.114,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M1-065",
+   "module": "M1",
+   "fact": "Try prompting before fine-tuning. Order: prompt, then tools or retrieval, then a stronger pattern, then fine-tuning.",
+   "screen": "S11",
+   "why": "Ordered path. Fine-tuning comes last.",
+   "unit": "D1.3",
+   "score": 0.087,
+   "alt": "D1.5"
+  },
+  {
+   "id": "M1-066",
+   "module": "M1",
+   "fact": "Fine-tuning fits three cases: very high volume, critical latency, or a consistent format that prompting has not solved.",
+   "screen": "S11",
+   "why": "Three named cases.",
+   "unit": "F2",
+   "score": 0.073,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M1-067",
+   "module": "M1",
+   "fact": "Fine-tuning Claude is not broadly available. Confirm options with the Anthropic account team first.",
+   "screen": "S11",
+   "why": "Procurement fact.",
+   "unit": "F4",
+   "score": 0.065,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-068",
+   "module": "M1",
+   "fact": "Packaging options: prompt-only, direct tool use, or a Skills-based architecture.",
+   "screen": "S11",
+   "why": "Three options on one spectrum.",
+   "unit": "F2",
+   "score": 0.067,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-069",
+   "module": "M1",
+   "fact": "Pick a Skill when a procedure runs often, spans teams or products, or needs versioning and governance.",
+   "screen": "S11",
+   "why": "Decision rule for Skills.",
+   "unit": "D3.8",
+   "score": 0.095,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-070",
+   "module": "M1",
+   "fact": "Factor table lists augmented LLM predictability as Low. The quadrant places it at high predictability.",
+   "screen": "S11",
+   "why": "Source tension. Use the quadrant for placement.",
+   "unit": "F2",
+   "score": 0.056,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-071",
+   "module": "M1",
+   "fact": "Team chose an agent for flexibility. Traces later showed only four real path shapes.",
+   "screen": "S12",
+   "why": "Trace mining trap.",
+   "unit": "D1.3",
+   "score": 0.055,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M1-072",
+   "module": "M1",
+   "fact": "Mine the traces. If paths fall into a few shapes, build a router with chains.",
+   "screen": "S12",
+   "why": "Decision rule from the screen.",
+   "unit": "D1.3",
+   "score": 0.051,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M1-073",
+   "module": "M1",
+   "fact": "A router with four chains would have saved six months.",
+   "screen": "S12",
+   "why": "Cost figure from the retrospective.",
+   "unit": "D1.3",
+   "score": 0.055,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M1-074",
+   "module": "M1",
+   "fact": "Compliance could not find which step approved a disbursement. The answer was a model turn.",
+   "screen": "S12",
+   "why": "Non-determinism became a compliance problem.",
+   "unit": "D1.3",
+   "score": 0.069,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-075",
+   "module": "M1",
+   "fact": "The model version rolled forward two weeks earlier with no re-validation.",
+   "screen": "S12",
+   "why": "An unpinned version is a governance gap for any pattern.",
+   "unit": "D1.3",
+   "score": 0.074,
+   "alt": "D2.3"
+  },
+  {
+   "id": "M1-076",
+   "module": "M1",
+   "fact": "Orchestrator owns the goal, decomposes work, decides delegation, and synthesizes. It does not do the sub-task work.",
+   "screen": "S13",
+   "why": "Role split between agent types.",
+   "unit": "D1.4",
+   "score": 0.218,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-077",
+   "module": "M1",
+   "fact": "Subagent owns one scoped sub-task in its own context and returns a result.",
+   "screen": "S13",
+   "why": "Subagent role.",
+   "unit": "D1.4",
+   "score": 0.304,
+   "alt": "D7.2"
+  },
+  {
+   "id": "M1-078",
+   "module": "M1",
+   "fact": "Design three things: how work splits, how each result is shaped, and how conflicts are resolved.",
+   "screen": "S13",
+   "why": "Three design questions for orchestration.",
+   "unit": "D1.4",
+   "score": 0.181,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-079",
+   "module": "M1",
+   "fact": "Subagent failures are usually recoverable. Orchestrator failures are usually not.",
+   "screen": "S13",
+   "why": "Recoverability rule.",
+   "unit": "D1.4",
+   "score": 0.168,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-080",
+   "module": "M1",
+   "fact": "Malformed or empty subagent result: validate, retry or re-route, and record the gap.",
+   "screen": "S13",
+   "why": "Recovery response for a subagent.",
+   "unit": "D1.4",
+   "score": 0.24,
+   "alt": "F3"
+  },
+  {
+   "id": "M1-081",
+   "module": "M1",
+   "fact": "Conflicting subagent results: give the orchestrator a conflict rule, or escalate to a human.",
+   "screen": "S13",
+   "why": "Recovery response at synthesis.",
+   "unit": "D1.4",
+   "score": 0.191,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-082",
+   "module": "M1",
+   "fact": "Orchestrator state lost: protect state and checkpoint progress so the run can resume.",
+   "screen": "S13",
+   "why": "Recovery response for the orchestrator.",
+   "unit": "D1.4",
+   "score": 0.132,
+   "alt": "D1.2"
+  },
+  {
+   "id": "M1-083",
+   "module": "M1",
+   "fact": "Design rule: make subagent work idempotent and retryable. Protect the orchestrator's state.",
+   "screen": "S13",
+   "why": "Named design rule.",
+   "unit": "D1.4",
+   "score": 0.205,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-084",
+   "module": "M1",
+   "fact": "The dangerous failure is silent. A dropped unit can leave a summary that still looks complete.",
+   "screen": "S13",
+   "why": "Silent failure is the key risk.",
+   "unit": "D1.4",
+   "score": 0.118,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-085",
+   "module": "M1",
+   "fact": "Each subagent has its own context. Use multi-agent only when work exceeds one context.",
+   "screen": "S13",
+   "why": "Cost and use rule.",
+   "unit": "D1.4",
+   "score": 0.302,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-086",
+   "module": "M1",
+   "fact": "Fan-out example: a 400-file codebase, a 200-document corpus, and a regulatory filing checked against fifty rules.",
+   "screen": "S13",
+   "why": "Worked example numbers.",
+   "unit": "D1.4",
+   "score": 0.118,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-087",
+   "module": "M1",
+   "fact": "Vendor contract had 50 sections. The summary said 48 reviewed and 3 flagged.",
+   "screen": "S14",
+   "why": "Numbers from the dropped unit case.",
+   "unit": "D1.4",
+   "score": 0.074,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M1-088",
+   "module": "M1",
+   "fact": "Two sections were never reviewed, and nothing flagged them.",
+   "screen": "S14",
+   "why": "The gap was silent.",
+   "unit": "D1.4",
+   "score": 0.035,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-089",
+   "module": "M1",
+   "fact": "One subagent timed out. Another returned empty after failing to parse a scanned page.",
+   "screen": "S14",
+   "why": "Two failure causes.",
+   "unit": "D1.4",
+   "score": 0.081,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-090",
+   "module": "M1",
+   "fact": "Fix: a coverage check at synthesis. Results returned must equal units dispatched.",
+   "screen": "S14",
+   "why": "Named check and count rule.",
+   "unit": "D1.4",
+   "score": 0.079,
+   "alt": "D1.2"
+  },
+  {
+   "id": "M1-091",
+   "module": "M1",
+   "fact": "Orchestration defect: synthesis sums verdicts with no count check (component 3).",
+   "screen": "S15",
+   "why": "Defect list.",
+   "unit": "D1.4",
+   "score": 0.075,
+   "alt": "D1.5"
+  },
+  {
+   "id": "M1-092",
+   "module": "M1",
+   "fact": "Orchestration defect: irreversible auto-archive with no human gate (component 4).",
+   "screen": "S15",
+   "why": "High-stakes action with no gate.",
+   "unit": "D1.4",
+   "score": 0.074,
+   "alt": "D5.3"
+  },
+  {
+   "id": "M1-093",
+   "module": "M1",
+   "fact": "Orchestration defect: no retry or gap flag on a failed subagent (component 5).",
+   "screen": "S15",
+   "why": "Recoverable failure not handled.",
+   "unit": "D1.4",
+   "score": 0.136,
+   "alt": "F3"
+  },
+  {
+   "id": "M1-094",
+   "module": "M1",
+   "fact": "Components 1, 2, and 6 are normal: decomposition, parallel fan-out, and a shared trace ID.",
+   "screen": "S15",
+   "why": "Non-defects in the critique.",
+   "unit": "D1.5",
+   "score": 0.112,
+   "alt": "D1.4"
+  },
+  {
+   "id": "M1-095",
+   "module": "M1",
+   "fact": "Pass rule: exactly the 3 defects, with no wrong picks.",
+   "screen": "S15",
+   "why": "Scoring rule.",
+   "unit": "D1.4",
+   "score": 0.05,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-096",
+   "module": "M1",
+   "fact": "Five reference shapes: Agent, RAG, document processing pipeline, customer-service triage, and coding agent.",
+   "screen": "S16",
+   "why": "Named list of five.",
+   "unit": "D1.3",
+   "score": 0.112,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-097",
+   "module": "M1",
+   "fact": "Reference architectures are references, not blueprints. Adapt them.",
+   "screen": "S16",
+   "why": "Adapt, do not copy.",
+   "unit": "D3.8",
+   "score": 0.063,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-098",
+   "module": "M1",
+   "fact": "Document pipeline: structured extraction, OCR, schema fields, validation, and exception routing.",
+   "screen": "S16",
+   "why": "Pipeline steps.",
+   "unit": "D1.3",
+   "score": 0.139,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-099",
+   "module": "M1",
+   "fact": "Document pipeline trap: no exception path. Low-confidence items take the clean route.",
+   "screen": "S16",
+   "why": "Missing exception path.",
+   "unit": "D1.3",
+   "score": 0.056,
+   "alt": "D1.4"
+  },
+  {
+   "id": "M1-100",
+   "module": "M1",
+   "fact": "Customer-service triage: docs questions to retrieval, live state to a transactional API, high-consequence actions to human approval.",
+   "screen": "S16",
+   "why": "Routing destinations.",
+   "unit": "D3.6",
+   "score": 0.082,
+   "alt": "D5.3"
+  },
+  {
+   "id": "M1-101",
+   "module": "M1",
+   "fact": "Triage trap: deploying an agent before the routed workflow is measured.",
+   "screen": "S16",
+   "why": "Ordering trap.",
+   "unit": "D1.4",
+   "score": 0.11,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-102",
+   "module": "M1",
+   "fact": "Coding agent has two phases. An agent explores, then fixed steps run: parse, plan, propose, test, review.",
+   "screen": "S16",
+   "why": "Two-phase shape.",
+   "unit": "D1.3",
+   "score": 0.194,
+   "alt": "D1.4"
+  },
+  {
+   "id": "M1-103",
+   "module": "M1",
+   "fact": "Coding agent trap: it edits and commits with no human review gate.",
+   "screen": "S16",
+   "why": "Missing review gate.",
+   "unit": "D1.3",
+   "score": 0.086,
+   "alt": "D1.4"
+  },
+  {
+   "id": "M1-104",
+   "module": "M1",
+   "fact": "Combine two shapes only when their parts break in different ways. Otherwise adapt one shape.",
+   "screen": "S16",
+   "why": "Rule for combining shapes.",
+   "unit": "D1.3",
+   "score": 0.056,
+   "alt": "D1.4"
+  },
+  {
+   "id": "M1-105",
+   "module": "M1",
+   "fact": "Order #88412 trace: two chunks at similarity 0.78 and 0.74 gave a shipped answer.",
+   "screen": "S17",
+   "why": "Numbers in the retrieval trap.",
+   "unit": "D3.6",
+   "score": 0.073,
+   "alt": "D1.2"
+  },
+  {
+   "id": "M1-106",
+   "module": "M1",
+   "fact": "Truth: the order was returned to the depot and waited for re-dispatch. Neither chunk showed this.",
+   "screen": "S17",
+   "why": "Retrieval shows stale snapshots.",
+   "unit": "D3.6",
+   "score": 0.071,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M1-107",
+   "module": "M1",
+   "fact": "Similarity means the text is close to the query. It does not mean true or current.",
+   "screen": "S17",
+   "why": "Core trap. A high score is not truth.",
+   "unit": "D3.6",
+   "score": 0.059,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M1-108",
+   "module": "M1",
+   "fact": "Fix: a tool call to the order-status service. Not a better chunker, a shorter refresh, or a higher threshold.",
+   "screen": "S17",
+   "why": "Three rejected fixes.",
+   "unit": "D3.6",
+   "score": 0.069,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-109",
+   "module": "M1",
+   "fact": "FAQ content uses retrieval. Orders use a tool call to the transactional database.",
+   "screen": "S17",
+   "why": "Data type to access pattern.",
+   "unit": "D3.6",
+   "score": 0.091,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M1-110",
+   "module": "M1",
+   "fact": "Diagram defect: retrieval over the Order Status Index (component 2).",
+   "screen": "S18",
+   "why": "Live state in an index is wrong.",
+   "unit": "D3.6",
+   "score": 0.139,
+   "alt": "D1.2"
+  },
+  {
+   "id": "M1-111",
+   "module": "M1",
+   "fact": "Diagram defect: refund, cancel, and update-address tool loop with no gate (component 4).",
+   "screen": "S18",
+   "why": "High-consequence loop needs a gate.",
+   "unit": "D3.6",
+   "score": 0.114,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-112",
+   "module": "M1",
+   "fact": "Diagram defect: no escalation path to a human agent (component 5). The gap is not drawn.",
+   "screen": "S18",
+   "why": "A missing component is a defect.",
+   "unit": "D3.6",
+   "score": 0.052,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-113",
+   "module": "M1",
+   "fact": "Intent classifier, product manual retrieval, and response composer are correct (components 1, 3, and 6).",
+   "screen": "S18",
+   "why": "Non-defects in the critique.",
+   "unit": "D3.6",
+   "score": 0.05,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M1-114",
+   "module": "M1",
+   "fact": "Pass rule: exactly 3 misapplied components, with no wrong picks.",
+   "screen": "S18",
+   "why": "Scoring rule.",
+   "unit": "D3.6",
+   "score": 0.042,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-115",
+   "module": "M1",
+   "fact": "Fixed-size chunking uses uniform spans with overlap. Simplest, for plain text with weak boundaries.",
+   "screen": "S19",
+   "why": "Fixed-size use case.",
+   "unit": "D3.5",
+   "score": 0.069,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M1-116",
+   "module": "M1",
+   "fact": "Semantic chunking splits on meaning boundaries. Used for prose.",
+   "screen": "S19",
+   "why": "Semantic use case.",
+   "unit": "D3.5",
+   "score": 0.066,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M1-117",
+   "module": "M1",
+   "fact": "Hierarchical chunking keeps sections and subsections. Used for contracts, manuals, and policies.",
+   "screen": "S19",
+   "why": "Hierarchical use case.",
+   "unit": "D3.5",
+   "score": 0.036,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M1-118",
+   "module": "M1",
+   "fact": "Dense indexing matches meaning. Sparse indexing matches exact terms, identifiers, codes, and names, such as BM25.",
+   "screen": "S19",
+   "why": "Index use cases.",
+   "unit": "D3.5",
+   "score": 0.085,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M1-119",
+   "module": "M1",
+   "fact": "Hybrid indexing combines dense and sparse. It is the common production case for mixed queries.",
+   "screen": "S19",
+   "why": "Mixed query answer.",
+   "unit": "D3.5",
+   "score": 0.052,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M1-120",
+   "module": "M1",
+   "fact": "Reciprocal rank fusion merges two ranked lists. Items that rank well in both lists win.",
+   "screen": "S19",
+   "why": "Name and rule for merging.",
+   "unit": "D3.5",
+   "score": 0.057,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M1-121",
+   "module": "M1",
+   "fact": "Chunk size is not a default. Choose it from the source structure, and state the trade-off.",
+   "screen": "S19",
+   "why": "Trap and rule.",
+   "unit": "D3.5",
+   "score": 0.103,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M1-122",
+   "module": "M1",
+   "fact": "Smaller chunks with hybrid indexing raise quality and latency together. Larger chunks with dense only lower latency and maintenance.",
+   "screen": "S19",
+   "why": "Trade-off pairs.",
+   "unit": "D3.5",
+   "score": 0.054,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M1-123",
+   "module": "M1",
+   "fact": "RAG exercise corpus: about 4,000 documents in three types.",
+   "screen": "S20",
+   "why": "Scenario numbers.",
+   "unit": "D3.5",
+   "score": 0.067,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M1-124",
+   "module": "M1",
+   "fact": "Contracts and the methodology handbook use hierarchical chunking. Project write-ups use semantic chunking.",
+   "screen": "S20",
+   "why": "Chunking per document type.",
+   "unit": "D3.5",
+   "score": 0.058,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M1-125",
+   "module": "M1",
+   "fact": "Index for the full corpus: hybrid, dense plus sparse. Sparse handles clause lookups. Dense handles concepts.",
+   "screen": "S20",
+   "why": "Index answer.",
+   "unit": "D3.5",
+   "score": 0.09,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M1-126",
+   "module": "M1",
+   "fact": "Query types: concept lookup, exact clause lookup, and broad synthesis. A mixed query set needs both modes.",
+   "screen": "S20",
+   "why": "Why hybrid is chosen.",
+   "unit": "D3.5",
+   "score": 0.074,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M1-127",
+   "module": "M1",
+   "fact": "Self-check bands: Correct, Partial, Incorrect. The most common miss is the index.",
+   "screen": "S20",
+   "why": "Scoring bands.",
+   "unit": "D3.5",
+   "score": 0.064,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M1-128",
+   "module": "M1",
+   "fact": "Four context terms: context window, retrieval, persistent application state, summaries and memory layers.",
+   "screen": "S21",
+   "why": "Named list. The model has no memory between calls.",
+   "unit": "D2.4",
+   "score": 0.195,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-129",
+   "module": "M1",
+   "fact": "Persistent application state, such as order status, is owned by your system. The model needs a tool call to get it.",
+   "screen": "S21",
+   "why": "Ties state to the tool rule.",
+   "unit": "D2.4",
+   "score": 0.157,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-130",
+   "module": "M1",
+   "fact": "Everything in the window counts: system prompt, history, retrieved documents, tool output, and responses.",
+   "screen": "S21",
+   "why": "Budget items.",
+   "unit": "F2",
+   "score": 0.231,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-131",
+   "module": "M1",
+   "fact": "Do not budget the full window. Budget for the largest realistic conversation, retrieval, system prompt, scratch space, and growth.",
+   "screen": "S21",
+   "why": "Budgeting rule. The window is a ceiling.",
+   "unit": "D2.4",
+   "score": 0.213,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-132",
+   "module": "M1",
+   "fact": "Four context strategies: monolithic, progressive, retrieval, and compaction. Most production systems combine them.",
+   "screen": "S21",
+   "why": "Named list of four.",
+   "unit": "D2.4",
+   "score": 0.174,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-133",
+   "module": "M1",
+   "fact": "Monolithic context fits bounded tasks. It breaks down when context grows each turn.",
+   "screen": "S21",
+   "why": "Where monolithic fits.",
+   "unit": "D2.4",
+   "score": 0.195,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-134",
+   "module": "M1",
+   "fact": "A 4,000-token prompt can carry 80,000 tokens by turn 30.",
+   "screen": "S21",
+   "why": "Growth example.",
+   "unit": "D2.4",
+   "score": 0.168,
+   "alt": "D2.3"
+  },
+  {
+   "id": "M1-135",
+   "module": "M1",
+   "fact": "Progressive context is the right default for most production work.",
+   "screen": "S21",
+   "why": "Default strategy.",
+   "unit": "D2.4",
+   "score": 0.179,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-136",
+   "module": "M1",
+   "fact": "Compaction fits long-running agents. It breaks when summaries drop identifiers, numbers, decisions, or edge cases.",
+   "screen": "S21",
+   "why": "Compaction trade-off.",
+   "unit": "D2.4",
+   "score": 0.179,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-137",
+   "module": "M1",
+   "fact": "Worked agent: monolithic prefix at start, progressive while working, retrieval on discovery, compaction when context fills.",
+   "screen": "S21",
+   "why": "Phase-by-phase strategy.",
+   "unit": "D2.4",
+   "score": 0.19,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-138",
+   "module": "M1",
+   "fact": "Four design questions: start needs, recent-step needs, on-demand fetch, and material that can be compressed safely.",
+   "screen": "S21",
+   "why": "Maps each question to a strategy.",
+   "unit": "D2.4",
+   "score": 0.128,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-139",
+   "module": "M1",
+   "fact": "Opus is the most capable model. Use it for demanding reasoning, advanced coding, and research synthesis.",
+   "screen": "S21",
+   "why": "Tier use case.",
+   "unit": "D2.1",
+   "score": 0.131,
+   "alt": "D2.1"
+  },
+  {
+   "id": "M1-140",
+   "module": "M1",
+   "fact": "Adaptive thinking with effort is recommended on Opus 4.6 and later, Sonnet 4.6 and later, and Sonnet 5.",
+   "screen": "S21",
+   "why": "Thinking mode by model.",
+   "unit": "D2.3",
+   "score": 0.199,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-141",
+   "module": "M1",
+   "fact": "On Claude Fable 5, adaptive thinking is the only thinking mode.",
+   "screen": "S21",
+   "why": "Single-mode model.",
+   "unit": "D2.3",
+   "score": 0.236,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-142",
+   "module": "M1",
+   "fact": "budget_tokens is deprecated on the 4.6 generation. It is removed on Claude Sonnet 5, where it returns a 400 error.",
+   "screen": "S21",
+   "why": "Setting status and error code.",
+   "unit": "D2.3",
+   "score": 0.12,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-143",
+   "module": "M1",
+   "fact": "Thinking tokens are billed as output tokens. They add latency.",
+   "screen": "S21",
+   "why": "Cost and speed effect.",
+   "unit": "D2.3",
+   "score": 0.178,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-144",
+   "module": "M1",
+   "fact": "Run evals without extended thinking first. Turn it on only for a measured gap that remains.",
+   "screen": "S21",
+   "why": "Rule for thinking.",
+   "unit": "D2.3",
+   "score": 0.187,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-145",
+   "module": "M1",
+   "fact": "Eval gate needs three things: a test set with known-good outputs, a grading function, and a delta threshold set in advance.",
+   "screen": "S21",
+   "why": "The pass line is set before the test.",
+   "unit": "D2.1",
+   "score": 0.12,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-146",
+   "module": "M1",
+   "fact": "Sonnet to Haiku case: 250 hand-checked documents. Sonnet averaged 0.94. Haiku averaged 0.86.",
+   "screen": "S21",
+   "why": "Eval numbers.",
+   "unit": "D2.1",
+   "score": 0.111,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-147",
+   "module": "M1",
+   "fact": "Two document types fell to 0.71 and 0.74 on Haiku.",
+   "screen": "S21",
+   "why": "Failing document types.",
+   "unit": "D2.1",
+   "score": 0.109,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-148",
+   "module": "M1",
+   "fact": "Rollback rule set in advance: any document type under 0.85 rejects the move.",
+   "screen": "S21",
+   "why": "Threshold per document type.",
+   "unit": "D2.1",
+   "score": 0.127,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-149",
+   "module": "M1",
+   "fact": "Outcome: full move rejected. The two weak types went to Sonnet through the classifier. The rest went to Haiku.",
+   "screen": "S21",
+   "why": "Partial move is the answer.",
+   "unit": "D2.1",
+   "score": 0.109,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-150",
+   "module": "M1",
+   "fact": "Opus on every call: cost reached 7\u00d7 (seven times) the modeled figure at 90 days.",
+   "screen": "S22",
+   "why": "Cost overrun number.",
+   "unit": "D2.1",
+   "score": 0.096,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M1-151",
+   "module": "M1",
+   "fact": "Median latency was 2.3 seconds, against an 800 millisecond target.",
+   "screen": "S22",
+   "why": "Latency gap.",
+   "unit": "D2.1",
+   "score": 0.108,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-152",
+   "module": "M1",
+   "fact": "Fix: classifier to Haiku, mid-pipeline summarization to Sonnet, final response kept on Opus.",
+   "screen": "S22",
+   "why": "Per-step tier routing.",
+   "unit": "D2.1",
+   "score": 0.117,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-153",
+   "module": "M1",
+   "fact": "After the fix: monthly cost fell 71%. Median latency fell to 940 milliseconds.",
+   "screen": "S22",
+   "why": "Results after routing.",
+   "unit": "D2.1",
+   "score": 0.083,
+   "alt": "D3.3"
+  },
+  {
+   "id": "M1-154",
+   "module": "M1",
+   "fact": "Extended thinking was on for a routing classifier that did not need it.",
+   "screen": "S22",
+   "why": "Unneeded thinking cost.",
+   "unit": "D2.1",
+   "score": 0.117,
+   "alt": "D2.1"
+  },
+  {
+   "id": "M1-155",
+   "module": "M1",
+   "fact": "Cost was reviewed monthly, not during the build.",
+   "screen": "S22",
+   "why": "Late cost visibility.",
+   "unit": "D2.1",
+   "score": 0.113,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M1-156",
+   "module": "M1",
+   "fact": "Calculator controls: model tier (Opus, Sonnet, Haiku), context strategy (Monolithic, Progressive), calls per day, and extended thinking.",
+   "screen": "S23",
+   "why": "Four controls on the screen.",
+   "unit": "D2.1",
+   "score": 0.149,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-157",
+   "module": "M1",
+   "fact": "Calculator readouts: estimated monthly cost and median latency.",
+   "screen": "S23",
+   "why": "Two outputs.",
+   "unit": "D2.1",
+   "score": 0.094,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-158",
+   "module": "M1",
+   "fact": "Load-bearing control: the setting tied to the budget with the least margin.",
+   "screen": "S23",
+   "why": "Core idea for the checkpoint.",
+   "unit": "D2.1",
+   "score": 0.077,
+   "alt": "D2.1"
+  },
+  {
+   "id": "M1-159",
+   "module": "M1",
+   "fact": "Answer B: the dominant constraint's control. Option A, call volume, is the least flexible input.",
+   "screen": "S23",
+   "why": "Checkpoint answer and reason.",
+   "unit": "D2.1",
+   "score": 0.097,
+   "alt": "F1"
+  },
+  {
+   "id": "M1-160",
+   "module": "M1",
+   "fact": "Cost binding: model tier and context strategy are load-bearing. Latency binding: model tier and extended thinking.",
+   "screen": "S23",
+   "why": "Rationale prompt answer.",
+   "unit": "D2.1",
+   "score": 0.217,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-161",
+   "module": "M1",
+   "fact": "Calculator figures are illustrative, based on list pricing as of June 2026.",
+   "screen": "S23",
+   "why": "Source caveat.",
+   "unit": "D2.1",
+   "score": 0.067,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-162",
+   "module": "M1",
+   "fact": "A system prompt is set once per deployment. It is separate from the per-turn user message.",
+   "screen": "S24",
+   "why": "Scope of the system prompt.",
+   "unit": "D2.2",
+   "score": 0.208,
+   "alt": "D2.5"
+  },
+  {
+   "id": "M1-163",
+   "module": "M1",
+   "fact": "A template is a system prompt with parameterized slots and fixed scaffolding.",
+   "screen": "S24",
+   "why": "Template definition.",
+   "unit": "D2.5",
+   "score": 0.188,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-164",
+   "module": "M1",
+   "fact": "Filling a slot cannot remove a constraint. The safe path is the default path.",
+   "screen": "S24",
+   "why": "Template design goal.",
+   "unit": "D2.5",
+   "score": 0.124,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-165",
+   "module": "M1",
+   "fact": "Guardrail: a rule or check, in a prompt, code, or pipeline, that keeps output within set limits.",
+   "screen": "S24",
+   "why": "Definition.",
+   "unit": "D2.2",
+   "score": 0.154,
+   "alt": "D2.5"
+  },
+  {
+   "id": "M1-166",
+   "module": "M1",
+   "fact": "AI Fluency Description names three parts: scope, format, and constraints.",
+   "screen": "S24",
+   "why": "Parts of a described prompt.",
+   "unit": "D2.2",
+   "score": 0.112,
+   "alt": "D2.5"
+  },
+  {
+   "id": "M1-167",
+   "module": "M1",
+   "fact": "Where the prompt is silent, the model guesses, and each guess can differ.",
+   "screen": "S24",
+   "why": "Underspecification causes drift.",
+   "unit": "D2.2",
+   "score": 0.089,
+   "alt": "D2.5"
+  },
+  {
+   "id": "M1-168",
+   "module": "M1",
+   "fact": "Diagnose a gap by asking: does the prompt state the requirement, or only hope for it?",
+   "screen": "S24",
+   "why": "Diagnosis question.",
+   "unit": "D2.2",
+   "score": 0.087,
+   "alt": "D2.5"
+  },
+  {
+   "id": "M1-169",
+   "module": "M1",
+   "fact": "A rule in role text can be routed around. Put the rule in the output contract, where the format enforces it.",
+   "screen": "S24, S27",
+   "why": "Guardrail placement rule.",
+   "unit": "D2.2",
+   "score": 0.185,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-170",
+   "module": "M1",
+   "fact": "Chain-of-thought fits when the path to the answer matters, such as multi-step conditional reasoning.",
+   "screen": "S25",
+   "why": "Named fit for chain-of-thought.",
+   "unit": "D2.3",
+   "score": 0.075,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-171",
+   "module": "M1",
+   "fact": "Few-shot fits when format or judgment is easier to show than to describe.",
+   "screen": "S25",
+   "why": "Named fit for few-shot.",
+   "unit": "D2.3",
+   "score": 0.116,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-172",
+   "module": "M1",
+   "fact": "Matrix answers: ticket classification is zero-shot. Receipt extraction is few-shot.",
+   "screen": "S25",
+   "why": "Checkpoint answers 1 and 2.",
+   "unit": "D2.3",
+   "score": 0.077,
+   "alt": "D2.1"
+  },
+  {
+   "id": "M1-173",
+   "module": "M1",
+   "fact": "Matrix answers: multi-step liability clause is chain-of-thought. A 400-word summary is zero-shot.",
+   "screen": "S25",
+   "why": "Checkpoint answers 3 and 4.",
+   "unit": "D2.4",
+   "score": 0.102,
+   "alt": "D2.3"
+  },
+  {
+   "id": "M1-174",
+   "module": "M1",
+   "fact": "Pass rule: all four tasks correct, each with a one-sentence reason.",
+   "screen": "S25",
+   "why": "Scoring rule.",
+   "unit": "D2.4",
+   "score": 0.066,
+   "alt": "D2.3"
+  },
+  {
+   "id": "M1-175",
+   "module": "M1",
+   "fact": "Common wrong picks: chain-of-thought on classification or summarization, and few-shot where a clear instruction is enough.",
+   "screen": "S25",
+   "why": "Two named wrong picks.",
+   "unit": "D2.3",
+   "score": 0.076,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-176",
+   "module": "M1",
+   "fact": "A more capable model may need fewer examples. A less capable model may need more.",
+   "screen": "S25",
+   "why": "Prompt behavior differs by tier.",
+   "unit": "D2.3",
+   "score": 0.128,
+   "alt": "D2.1"
+  },
+  {
+   "id": "M1-177",
+   "module": "M1",
+   "fact": "Bias enters through leading wording, unbalanced examples, and built-in assumptions. Phrase prompts neutrally.",
+   "screen": "S25",
+   "why": "Prompt bias rule.",
+   "unit": "D2.3",
+   "score": 0.118,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-178",
+   "module": "M1",
+   "fact": "A token is the unit Claude uses to process text. Cost and context limits are measured in tokens.",
+   "screen": "S25",
+   "why": "Basic definition.",
+   "unit": "D2.4",
+   "score": 0.115,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M1-179",
+   "module": "M1",
+   "fact": "Writing to a cache has a cost. A rarely used prompt may never pay back the write.",
+   "screen": "S26",
+   "why": "Cache write trade-off.",
+   "unit": "D2.5",
+   "score": 0.134,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M1-180",
+   "module": "M1",
+   "fact": "Failure example: a per-request document placed before a large fixed block. The prefix changed each call, so the cache never hit.",
+   "screen": "S26",
+   "why": "Breakpoint order mistake.",
+   "unit": "D2.5",
+   "score": 0.204,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M1-181",
+   "module": "M1",
+   "fact": "Modular prompt library: shared fragments that engineers assemble in their own code.",
+   "screen": "S26",
+   "why": "Library definition.",
+   "unit": "D2.5",
+   "score": 0.08,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-182",
+   "module": "M1",
+   "fact": "Skill: a SKILL.md packaging instructions, optional scripts, and version management as one governed artifact.",
+   "screen": "S26",
+   "why": "Skill definition.",
+   "unit": "D3.8",
+   "score": 0.161,
+   "alt": "D2.5"
+  },
+  {
+   "id": "M1-183",
+   "module": "M1",
+   "fact": "Library fits one codebase or team with light governance. Skill fits a stable procedure across teams with versioning and rollback.",
+   "screen": "S26",
+   "why": "Choice table.",
+   "unit": "D2.5",
+   "score": 0.11,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-184",
+   "module": "M1",
+   "fact": "Reply drafting asset: stable rules first. The no-promise guardrail goes into the output contract.",
+   "screen": "S27",
+   "why": "Asset design decisions.",
+   "unit": "D2.5",
+   "score": 0.076,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-185",
+   "module": "M1",
+   "fact": "Package the repeated reply procedure as a versioned Skill, not a template each agent keeps locally.",
+   "screen": "S27",
+   "why": "A local template has no governance and cannot roll back.",
+   "unit": "D2.5",
+   "score": 0.111,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-186",
+   "module": "M1",
+   "fact": "Selection order: check regulated constraints, then entry point, then build-time interface, then delivery route.",
+   "screen": "S28",
+   "why": "Order of the selection process.",
+   "unit": "D3.7",
+   "score": 0.09,
+   "alt": "D2.1"
+  },
+  {
+   "id": "M1-187",
+   "module": "M1",
+   "fact": "Claude.ai serves end users. It has zero build cost and zero integration. It cannot be embedded in another product.",
+   "screen": "S28",
+   "why": "Claude.ai trade-off.",
+   "unit": "D3.7",
+   "score": 0.087,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-188",
+   "module": "M1",
+   "fact": "Claude Code serves engineers. It is built for engineering and can be the wrong shape for non-engineering work.",
+   "screen": "S28",
+   "why": "Claude Code trade-off.",
+   "unit": "D3.7",
+   "score": 0.085,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-189",
+   "module": "M1",
+   "fact": "Claude Cowork is a desktop agent for non-developers. It works with local files and apps on the user's machine.",
+   "screen": "S28",
+   "why": "Cowork definition.",
+   "unit": "D3.7",
+   "score": 0.099,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-190",
+   "module": "M1",
+   "fact": "Claude Cowork is available on Pro, Max, Team, and Enterprise through Claude Desktop on macOS and Windows. Linux is in beta.",
+   "screen": "S28",
+   "why": "Cowork availability.",
+   "unit": "D3.7",
+   "score": 0.087,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-191",
+   "module": "M1",
+   "fact": "Claude in Chrome navigates pages and acts for the user. Claude for Excel works with cells, formulas, and structured data.",
+   "screen": "S28",
+   "why": "Two other entry points.",
+   "unit": "D5.4",
+   "score": 0.094,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-192",
+   "module": "M1",
+   "fact": "Claude.ai consumer tiers are Free, Pro, and Max. Claude for Work has Team and Enterprise tiers.",
+   "screen": "S28",
+   "why": "Tier names.",
+   "unit": "D3.7",
+   "score": 0.116,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-193",
+   "module": "M1",
+   "fact": "Team tier: admin controls, SSO and SAML, domain capture, and a contractual commitment not to train on customer content.",
+   "screen": "S28",
+   "why": "Team feature list.",
+   "unit": "D5.4",
+   "score": 0.101,
+   "alt": "D2.1"
+  },
+  {
+   "id": "M1-194",
+   "module": "M1",
+   "fact": "Enterprise tier: SCIM, configurable retention, audit logs, a Compliance API, and a HIPAA-ready option with a signed BAA.",
+   "screen": "S28",
+   "why": "Enterprise feature list.",
+   "unit": "D5.4",
+   "score": 0.128,
+   "alt": "F4"
+  },
+  {
+   "id": "M1-195",
+   "module": "M1",
+   "fact": "SSO lets users sign in once for many connected systems. A BAA is a contract that governs protected health information.",
+   "screen": "S28",
+   "why": "Terms on the screen.",
+   "unit": "D5.4",
+   "score": 0.08,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-196",
+   "module": "M1",
+   "fact": "Direct API: the team owns retries, streaming, tool use, observability, and UI. Use it when an SDK lacks a feature.",
+   "screen": "S28",
+   "why": "Direct API trade-off.",
+   "unit": "D3.7",
+   "score": 0.131,
+   "alt": "F3"
+  },
+  {
+   "id": "M1-197",
+   "module": "M1",
+   "fact": "SDKs exist for Python, TypeScript, Java, Go, Ruby, C#, and PHP. They are the default for embedding Claude.",
+   "screen": "S28",
+   "why": "Language list and default choice.",
+   "unit": "D3.7",
+   "score": 0.079,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-198",
+   "module": "M1",
+   "fact": "Agent SDK is a managed agent loop, the same loop that powers Claude Code.",
+   "screen": "S28",
+   "why": "Agent SDK definition.",
+   "unit": "D3.7",
+   "score": 0.239,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-199",
+   "module": "M1",
+   "fact": "Agent SDK packages: @anthropic-ai/claude-agent-sdk on npm, and claude-agent-sdk on PyPI.",
+   "screen": "S28",
+   "why": "Package names.",
+   "unit": "D3.7",
+   "score": 0.108,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-200",
+   "module": "M1",
+   "fact": "One request and one response: use API or SDK. Reused tools across clients: MCP. Multi-turn action in your product: Agent SDK.",
+   "screen": "S28",
+   "why": "Interface choice rule.",
+   "unit": "D3.7",
+   "score": 0.177,
+   "alt": "D3.7"
+  },
+  {
+   "id": "M1-201",
+   "module": "M1",
+   "fact": "API and SDK are one entry point. The Anthropic SDK does not run an agent loop. The Agent SDK does.",
+   "screen": "S28",
+   "why": "Common mix-up.",
+   "unit": "D3.7",
+   "score": 0.18,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-202",
+   "module": "M1",
+   "fact": "MCP exposes tools across clients. API tool use is how Claude calls a tool in one request. They are different layers.",
+   "screen": "S28",
+   "why": "Layer mix-up.",
+   "unit": "D3.7",
+   "score": 0.179,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-203",
+   "module": "M1",
+   "fact": "Delivery routes: Anthropic first-party, AWS Bedrock, GCP Vertex AI, Microsoft Foundry. The model behaves the same on each.",
+   "screen": "S28",
+   "why": "Four routes.",
+   "unit": "D5.4",
+   "score": 0.079,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-204",
+   "module": "M1",
+   "fact": "A delivery route sets billing, sign-in, region, and contract. It does not change model behavior.",
+   "screen": "S28",
+   "why": "Route effects.",
+   "unit": "D5.4",
+   "score": 0.08,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-205",
+   "module": "M1",
+   "fact": "Bedrock: Messages API at /anthropic/v1/messages, billed on the AWS account, authenticated with IAM.",
+   "screen": "S28",
+   "why": "Bedrock path and sign-in.",
+   "unit": "F4",
+   "score": 0.085,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-206",
+   "module": "M1",
+   "fact": "Vertex AI: Claude in the Model Garden. Billed on the GCP project. Authenticated with Google Cloud credentials.",
+   "screen": "S28",
+   "why": "Vertex billing and sign-in.",
+   "unit": "F4",
+   "score": 0.07,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-207",
+   "module": "M1",
+   "fact": "Foundry: billed on the Azure subscription. Authenticated through Entra ID.",
+   "screen": "S28",
+   "why": "Foundry billing and sign-in.",
+   "unit": "D5.4",
+   "score": 0.074,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-208",
+   "module": "M1",
+   "fact": "Foundry hosting: Azure-hosted models run in the partner's Azure environment. Other models route to Anthropic infrastructure.",
+   "screen": "S28",
+   "why": "Two hosting forms.",
+   "unit": "D5.4",
+   "score": 0.072,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-209",
+   "module": "M1",
+   "fact": "Foundry Azure-hosted models, as written: Opus 4.8, Sonnet 5, and Haiku 4.5. Verify at publish time.",
+   "screen": "S28",
+   "why": "Model list changes over time.",
+   "unit": "D5.4",
+   "score": 0.073,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-210",
+   "module": "M1",
+   "fact": "CSP routes tend to lag the first-party API on new features by weeks, sometimes longer.",
+   "screen": "S28",
+   "why": "Feature lag.",
+   "unit": "D5.4",
+   "score": 0.083,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-211",
+   "module": "M1",
+   "fact": "Shaping layers: CLAUDE.md, Skills, Subagents, MCP servers. Governing layers: Hooks, permission boundaries, sandboxing.",
+   "screen": "S28",
+   "why": "Claude Code layer groups.",
+   "unit": "D3.7",
+   "score": 0.108,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-212",
+   "module": "M1",
+   "fact": "Six Claude Code permission modes: Default, acceptEdits, Plan, Auto, dontAsk, bypassPermissions.",
+   "screen": "S28",
+   "why": "Named list of six.",
+   "unit": "D7.1",
+   "score": 0.081,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-213",
+   "module": "M1",
+   "fact": "acceptEdits approves edits and common filesystem commands: mkdir, touch, rm, mv, cp, and sed.",
+   "screen": "S28",
+   "why": "Commands approved in that mode.",
+   "unit": "D7.1",
+   "score": 0.069,
+   "alt": "D7.3"
+  },
+  {
+   "id": "M1-214",
+   "module": "M1",
+   "fact": "Plan mode locks the session to read-only until the user approves a plan.",
+   "screen": "S28",
+   "why": "Plan mode behavior.",
+   "unit": "D7.1",
+   "score": 0.076,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-215",
+   "module": "M1",
+   "fact": "Auto mode uses a classifier that approves safe actions and blocks risky ones. It is a research preview.",
+   "screen": "S28",
+   "why": "Auto mode behavior.",
+   "unit": "D7.1",
+   "score": 0.086,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-216",
+   "module": "M1",
+   "fact": "Permissions govern what the agent may touch. Hooks govern what must happen before or after an action.",
+   "screen": "S28",
+   "why": "Core split between the two controls.",
+   "unit": "D7.1",
+   "score": 0.085,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-217",
+   "module": "M1",
+   "fact": "A Skill attaches to a request through the container.skills parameter. It is versioned through /v1/skills.",
+   "screen": "S28",
+   "why": "API path for Skills.",
+   "unit": "D3.8",
+   "score": 0.139,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-218",
+   "module": "M1",
+   "fact": "Skills need the Code Execution Tool, so they carry a sandbox dependency.",
+   "screen": "S28",
+   "why": "Dependency for Skills.",
+   "unit": "D3.8",
+   "score": 0.115,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M1-219",
+   "module": "M1",
+   "fact": "Name the regulated constraint first. Constraints rule out options before cost or ease.",
+   "screen": "S28",
+   "why": "Constraints come first.",
+   "unit": "D5.4",
+   "score": 0.086,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M1-220",
+   "module": "M1",
+   "fact": "Attorney-client privilege rules out consumer Claude.ai tiers. The survivor is an API or SDK behind the firm's app, with SSO and a logging gateway.",
+   "screen": "S28",
+   "why": "Privilege answer.",
+   "unit": "D5.4",
+   "score": 0.092,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-221",
+   "module": "M1",
+   "fact": "HIPAA: a BAA must cover the exact configuration. A BAA for one setup does not cover another.",
+   "screen": "S28",
+   "why": "BAA scope rule.",
+   "unit": "D5.4",
+   "score": 0.08,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-222",
+   "module": "M1",
+   "fact": "HIPAA: beta features are generally excluded from BAA coverage unless listed as eligible.",
+   "screen": "S28",
+   "why": "Beta exclusion.",
+   "unit": "D5.4",
+   "score": 0.079,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-223",
+   "module": "M1",
+   "fact": "GDPR and residency: pin the region on a CSP route, with DPA terms from the existing cloud contract.",
+   "screen": "S28",
+   "why": "Residency answer.",
+   "unit": "D5.4",
+   "score": 0.12,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-224",
+   "module": "M1",
+   "fact": "Claude for Government (C4G) fits FedRAMP High civilian work.",
+   "screen": "S28",
+   "why": "Government product.",
+   "unit": "D5.4",
+   "score": 0.076,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-225",
+   "module": "M1",
+   "fact": "Bedrock GovCloud fits FedRAMP High and DoD IL4/5. Vertex Assured Workloads fits FedRAMP High and IL2.",
+   "screen": "S28",
+   "why": "Government cloud routes.",
+   "unit": "D5.4",
+   "score": 0.076,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-226",
+   "module": "M1",
+   "fact": "Newest models arrive later on government routes. Verify the authorization scope with Anthropic before you commit.",
+   "screen": "S28",
+   "why": "Authorization caveat.",
+   "unit": "F4",
+   "score": 0.087,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M1-227",
+   "module": "M1",
+   "fact": "Internal residency policy: use the route on the approved CSP. This is a procurement choice.",
+   "screen": "S28",
+   "why": "Residency by policy.",
+   "unit": "D5.4",
+   "score": 0.116,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-228",
+   "module": "M1",
+   "fact": "Key order: name the user first, then the constraint, then the entry point.",
+   "screen": "S28",
+   "why": "Order of the three checks.",
+   "unit": "F4",
+   "score": 0.102,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-229",
+   "module": "M1",
+   "fact": "Two common mistakes: Claude Code for non-engineering work, and MCP as the default layer.",
+   "screen": "S28",
+   "why": "Two named traps.",
+   "unit": "D3.7",
+   "score": 0.115,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-230",
+   "module": "M1",
+   "fact": "Bank case: Claude Code on branch laptops with a per-branch CLAUDE.md is the wrong entry point for branch staff.",
+   "screen": "S29",
+   "why": "Bank proposal.",
+   "unit": "D3.7",
+   "score": 0.118,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M1-231",
+   "module": "M1",
+   "fact": "MCP was not needed. MCP earns its place only when a tool entry point is reused across clients.",
+   "screen": "S29",
+   "why": "MCP reuse rule.",
+   "unit": "D3.7",
+   "score": 0.275,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-232",
+   "module": "M1",
+   "fact": "Subagents gave weaker deterministic guarantees than server-side code for a compliance path.",
+   "screen": "S29",
+   "why": "Compliance placement.",
+   "unit": "D3.7",
+   "score": 0.109,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-233",
+   "module": "M1",
+   "fact": "Right fit: a custom web app calling the API. Compliance in server code, SSO, and tool calls audited at the server boundary.",
+   "screen": "S29",
+   "why": "Right design for the bank.",
+   "unit": "D3.7",
+   "score": 0.243,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-234",
+   "module": "M1",
+   "fact": "Scenario 1 example: a non-technical ops team with approved docs uses claude.ai with a Project. Deciding trade-off: audience.",
+   "screen": "S30",
+   "why": "Worked example.",
+   "unit": "D3.7",
+   "score": 0.085,
+   "alt": "D2.3"
+  },
+  {
+   "id": "M1-235",
+   "module": "M1",
+   "fact": "Scenario 2: AWS enterprise agreement and core banking data point to AWS Bedrock. Deciding trade-off: integration depth.",
+   "screen": "S30",
+   "why": "Answer A.",
+   "unit": "D3.7",
+   "score": 0.073,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M1-236",
+   "module": "M1",
+   "fact": "Scenario 3: privileged documents behind the firm's audit infrastructure point to a direct API or SDK behind its gateway. Deciding trade-off: governance.",
+   "screen": "S30",
+   "why": "Answer B.",
+   "unit": "D3.7",
+   "score": 0.064,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-237",
+   "module": "M1",
+   "fact": "Scenario 4: non-technical warehouse staff on tablets point to claude.ai with a Project. Deciding trade-off: audience.",
+   "screen": "S30",
+   "why": "Answer B.",
+   "unit": "D3.7",
+   "score": 0.092,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-238",
+   "module": "M1",
+   "fact": "Scenario 5: an existing AWS BAA covers Bedrock, so AWS Bedrock is answer C. Deciding trade-off: governance and control.",
+   "screen": "S30",
+   "why": "Answer C.",
+   "unit": "D3.7",
+   "score": 0.064,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M1-239",
+   "module": "M1",
+   "fact": "Scenario 6: a 400 millisecond budget on GCP points to Google Vertex AI. Deciding trade-off: latency.",
+   "screen": "S30",
+   "why": "Answer A.",
+   "unit": "D3.7",
+   "score": 0.074,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-240",
+   "module": "M1",
+   "fact": "A right entry point with the wrong reason is still wrong.",
+   "screen": "S30",
+   "why": "Scoring rule.",
+   "unit": "D3.7",
+   "score": 0.038,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M1-241",
+   "module": "M1",
+   "fact": "Pass rule: all five scenarios, 2 to 6, must be answered correctly.",
+   "screen": "S30",
+   "why": "Scoring rule.",
+   "unit": "D3.7",
+   "score": 0.048,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M1-242",
+   "module": "M1",
+   "fact": "Contract-review brief: 180 lawyers. Senior associates spend 12 to 18 hours a week on vendor and partnership contracts.",
+   "screen": "S31",
+   "why": "Brief numbers.",
+   "unit": "D1.1",
+   "score": 0.059,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-243",
+   "module": "M1",
+   "fact": "Average contract is 35 pages. Target: cut associate time per contract by 60%.",
+   "screen": "S31",
+   "why": "Target numbers.",
+   "unit": "D1.1",
+   "score": 0.087,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-244",
+   "module": "M1",
+   "fact": "Correct design D: direct API or SDK in a thin internal app, with SSO and the approved LLM gateway.",
+   "screen": "S31",
+   "why": "Entry point in D.",
+   "unit": "D1.1",
+   "score": 0.077,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-245",
+   "module": "M1",
+   "fact": "Design D: parallel section review, an evaluator pass on a strict schema, and Sonnet with progressive context.",
+   "screen": "S31",
+   "why": "Pattern and model in D.",
+   "unit": "D1.1",
+   "score": 0.09,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-246",
+   "module": "M1",
+   "fact": "Design D: the playbook stays in firm systems and is retrieved per clause. iManage handles document fetch.",
+   "screen": "S31",
+   "why": "Context in D.",
+   "unit": "D1.1",
+   "score": 0.07,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-247",
+   "module": "M1",
+   "fact": "Design D: the senior associate signs off on every output. Low-confidence clauses are flagged.",
+   "screen": "S31",
+   "why": "Human gate in D.",
+   "unit": "D1.1",
+   "score": 0.069,
+   "alt": "F1"
+  },
+  {
+   "id": "M1-248",
+   "module": "M1",
+   "fact": "Option A fails on entry point. Option B loads the full playbook each call. Option C runs an open agent on Opus each call.",
+   "screen": "S31",
+   "why": "Why the other three fail.",
+   "unit": "D1.1",
+   "score": 0.079,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M1-249",
+   "module": "M1",
+   "fact": "Five decisions must hold together: entry point, pattern, work split, model and context, and human gate.",
+   "screen": "S31",
+   "why": "The five-decision test.",
+   "unit": "D1.1",
+   "score": 0.08,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-250",
+   "module": "M1",
+   "fact": "Takeaway screens: decomposition S07 to S10, patterns S11 to S15, reference shapes S16 to S18.",
+   "screen": "S32",
+   "why": "Screen map.",
+   "unit": "D1.1",
+   "score": 0.049,
+   "alt": "D1.5"
+  },
+  {
+   "id": "M1-251",
+   "module": "M1",
+   "fact": "Takeaway screens: model and context S21 to S23, entry point S28 to S30.",
+   "screen": "S32",
+   "why": "Screen map.",
+   "unit": "D1.1",
+   "score": 0.066,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-252",
+   "module": "M1",
+   "fact": "Takeaway 04: start with Sonnet. Treat every swap as a release. Progressive context beats monolithic over time.",
+   "screen": "S32",
+   "why": "Model gate rule.",
+   "unit": "D1.1",
+   "score": 0.105,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M1-253",
+   "module": "M1",
+   "fact": "Takeaway 05: pick the entry point by the work, not the shelf. Name the trade-off out loud.",
+   "screen": "S32",
+   "why": "Entry point rule.",
+   "unit": "D1.1",
+   "score": 0.047,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M1-254",
+   "module": "M1",
+   "fact": "Sources named on the screen include Claude 101, Claude Code 101 In Action, and AI Fluency Foundations.",
+   "screen": "S32",
+   "why": "Source titles only.",
+   "unit": "D1.1",
+   "score": 0.086,
+   "alt": "D1.2"
+  },
+  {
+   "id": "M1-255",
+   "module": "M1",
+   "fact": "Glossary has 25 terms, listed alphabetically.",
+   "screen": "GLOSSARY",
+   "why": "Term count.",
+   "unit": "D1.6",
+   "score": 0.11,
+   "alt": "D3.7"
+  },
+  {
+   "id": "M1-256",
+   "module": "M1",
+   "fact": "Adaptive thinking: the model decides whether and how much to think. You steer it with an effort level, not a token budget.",
+   "screen": "GLOSSARY",
+   "why": "Control name and steering.",
+   "unit": "D2.1",
+   "score": 0.186,
+   "alt": "D2.3"
+  },
+  {
+   "id": "M1-257",
+   "module": "M1",
+   "fact": "Authoritative: the source you agreed to treat as correct, such as the system of record or a live price list.",
+   "screen": "GLOSSARY",
+   "why": "Term used in decomposition rules.",
+   "unit": "D1.6",
+   "score": 0.114,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-258",
+   "module": "M1",
+   "fact": "Parametric knowledge: what the model learned in training. An answer from memory, with no lookup.",
+   "screen": "GLOSSARY",
+   "why": "Knowledge without retrieval.",
+   "unit": "D2.3",
+   "score": 0.06,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-259",
+   "module": "M1",
+   "fact": "Shippable: meets the accuracy, latency, cost, and reliability bar, and has passed the evals and gates.",
+   "screen": "GLOSSARY",
+   "why": "Release definition.",
+   "unit": "D2.3",
+   "score": 0.084,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M1-260",
+   "module": "M1",
+   "fact": "Wrapper: code around another library or API that makes it easier to use or translates its interface.",
+   "screen": "GLOSSARY",
+   "why": "Definition.",
+   "unit": "D3.7",
+   "score": 0.074,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M1-261",
+   "module": "M1",
+   "fact": "Corpus: the set of documents a retrieval system searches. Loaded and indexed ahead of time.",
+   "screen": "GLOSSARY",
+   "why": "Retrieval term.",
+   "unit": "D3.6",
+   "score": 0.089,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M1-262",
+   "module": "M1",
+   "fact": "Observability: seeing what the system does, why it behaved that way, and when it went wrong.",
+   "screen": "GLOSSARY",
+   "why": "Definition.",
+   "unit": "D2.2",
+   "score": 0.073,
+   "alt": "D2.3"
+  },
+  {
+   "id": "M1-263",
+   "module": "M1",
+   "fact": "Deterministic rule: the same input always gives the same output.",
+   "screen": "GLOSSARY",
+   "why": "Contrast with model output.",
+   "unit": "D1.1",
+   "score": 0.107,
+   "alt": "F2"
+  },
+  {
+   "id": "M1-264",
+   "module": "M1",
+   "fact": "MCP: an open standard that connects Claude to tools and data through a server. Write once, reuse across apps.",
+   "screen": "GLOSSARY",
+   "why": "Reuse definition.",
+   "unit": "D3.7",
+   "score": 0.209,
+   "alt": "D2.5"
+  },
+  {
+   "id": "M1-265",
+   "module": "M1",
+   "fact": "SDK: a language library that wraps the API and handles formatting, auth, retries, and parsing.",
+   "screen": "GLOSSARY",
+   "why": "Definition.",
+   "unit": "D2.2",
+   "score": 0.079,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M1-266",
+   "module": "M1",
+   "fact": "Terminal: a text interface where you type commands. Also called a command line or shell.",
+   "screen": "GLOSSARY",
+   "why": "Term aliases.",
+   "unit": "D5.1",
+   "score": 0.087,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M1-267",
+   "module": "M1",
+   "fact": "IDE: an editor, debugger, and tools in one app, for example VS Code, PyCharm, or Xcode.",
+   "screen": "GLOSSARY",
+   "why": "Term examples.",
+   "unit": "D2.3",
+   "score": 0.135,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M1-268",
+   "module": "M1",
+   "fact": "Claude Code is customized with CLAUDE.md, skills, subagents, hooks, MCP servers, and permissions.",
+   "screen": "GLOSSARY",
+   "why": "Customization list.",
+   "unit": "D3.7",
+   "score": 0.142,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M1-269",
+   "module": "M1",
+   "fact": "Module has 11 checkpoints.",
+   "screen": "CERT",
+   "why": "Count.",
+   "unit": "D2.4",
+   "score": 0.043,
+   "alt": "F1"
+  },
+  {
+   "id": "M1-270",
+   "module": "M1",
+   "fact": "Checkpoint screens: S04, S06, S09, S10, S15, S18, S20, S23, S25, S30, and S31.",
+   "screen": "CERT",
+   "why": "Screen list for recall.",
+   "unit": "F2",
+   "score": 0.019,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M1-271",
+   "module": "M1",
+   "fact": "The live page counts passed checkpoints out of 11. The static HTML shows 0 of 0 until the script fills it.",
+   "screen": "CERT",
+   "why": "Display detail. Low exam value.",
+   "unit": "D1.6",
+   "score": 0.059,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M2-001",
+   "module": "M2",
+   "fact": "Module teaches five production skills: evals, POC to production, sizing, integration, and A/B tests with observability",
+   "screen": "S01",
+   "why": "Scope of the module. Old has the sections only in coverage check 2.",
+   "unit": "D4.2",
+   "score": 0.069,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-002",
+   "module": "M2",
+   "fact": "Write the eval suite before production code, and run it as the gate for every change",
+   "screen": "S02",
+   "why": "Partly covered. Old has metric before build only. Evals are acceptance tests, not end-of-build QA.",
+   "unit": "D4.2",
+   "score": 0.134,
+   "alt": "D4.3"
+  },
+  {
+   "id": "M2-003",
+   "module": "M2",
+   "fact": "Grade a model judge with a different model than the one being graded",
+   "screen": "S02",
+   "why": "Same-model grading is the distractor. Old sheet is silent.",
+   "unit": "D4.2",
+   "score": 0.085,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M2-004",
+   "module": "M2",
+   "fact": "Calibrate a judge on human-labeled outputs before trusting its scores",
+   "screen": "S02",
+   "why": "An uncalibrated judge gives confident scores that may be wrong.",
+   "unit": "D4.2",
+   "score": 0.077,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M2-005",
+   "module": "M2",
+   "fact": "Multi-turn evals need their own golden dataset of full transcripts",
+   "screen": "S02",
+   "why": "A single-turn set does not test context or follow-up turns.",
+   "unit": "D4.2",
+   "score": 0.091,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M2-006",
+   "module": "M2",
+   "fact": "Success criteria in four steps: name behavior, set threshold, list failure modes, add adversarial inputs",
+   "screen": "S02",
+   "why": "Partly covered. Old has adjective to metric only.",
+   "unit": "D4.2",
+   "score": 0.188,
+   "alt": "D4.1"
+  },
+  {
+   "id": "M2-007",
+   "module": "M2",
+   "fact": "Source example thresholds: 100% accuracy on structured fields, under 2% hallucination, 99.5% in schema",
+   "screen": "S02",
+   "why": "Numbers for eval gate stems. Old has no eval threshold numbers.",
+   "unit": "D4.2",
+   "score": 0.118,
+   "alt": "F1"
+  },
+  {
+   "id": "M2-008",
+   "module": "M2",
+   "fact": "Eval suite gates model swaps, prompt revisions, context strategy changes, and retrieval changes",
+   "screen": "S02",
+   "why": "Partly covered. Old has the swap gate only.",
+   "unit": "D4.2",
+   "score": 0.086,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-009",
+   "module": "M2",
+   "fact": "Model-based evals cost API calls, so do not shrink the set to save money",
+   "screen": "S02",
+   "why": "Cost trade-off trap in eval design stems.",
+   "unit": "D4.2",
+   "score": 0.104,
+   "alt": "F1"
+  },
+  {
+   "id": "M2-010",
+   "module": "M2",
+   "fact": "Suite must match real input mix and change with every prompt change",
+   "screen": "S03",
+   "why": "Partly covered. A stale suite passes on old expected outputs.",
+   "unit": "D4.2",
+   "score": 0.095,
+   "alt": "D4.3"
+  },
+  {
+   "id": "M2-011",
+   "module": "M2",
+   "fact": "Spot-checks confirm one input and cannot show behavior on unknown inputs",
+   "screen": "S03",
+   "why": "Spot-check is a distractor for a real eval suite.",
+   "unit": "D4.2",
+   "score": 0.101,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-012",
+   "module": "M2",
+   "fact": "Example: ten known contracts passed, then unusual clauses failed in production",
+   "screen": "S03",
+   "why": "Shows why convenient test sets mislead.",
+   "unit": "D4.2",
+   "score": 0.096,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-013",
+   "module": "M2",
+   "fact": "Code-based items 1, 3, 5, and 7: JSON schema, length under 500 tokens, claim number match, required sections",
+   "screen": "S04",
+   "why": "Checkpoint answer key for eval type sorting.",
+   "unit": "D4.2",
+   "score": 0.082,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M2-014",
+   "module": "M2",
+   "fact": "Model-based items 2, 4, 6, and 8: complex reasoning, emotional complaint, summary importance, brand voice",
+   "screen": "S04",
+   "why": "Checkpoint answer key for eval type sorting.",
+   "unit": "D4.2",
+   "score": 0.077,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M2-015",
+   "module": "M2",
+   "fact": "Rule: one right answer that a function can check means code. Judgment means a model-based eval",
+   "screen": "S04",
+   "why": "Partly covered. Old has code for binary checks.",
+   "unit": "D4.2",
+   "score": 0.099,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M2-016",
+   "module": "M2",
+   "fact": "Four POC gaps hidden in a demo: cost, latency, reliability, and failure modes",
+   "screen": "S05",
+   "why": "Names what a POC cannot show.",
+   "unit": "D3.3",
+   "score": 0.076,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M2-017",
+   "module": "M2",
+   "fact": "Cost model inputs: call volume, token budget per request (input plus expected output), and model tier",
+   "screen": "S05",
+   "why": "Three drivers for a production cost model.",
+   "unit": "F1",
+   "score": 0.17,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-018",
+   "module": "M2",
+   "fact": "Design latency to p95, the value below which 95% of requests complete",
+   "screen": "S05",
+   "why": "Median hides the slow tail that breaks SLAs.",
+   "unit": "D1.6",
+   "score": 0.094,
+   "alt": "D3.3"
+  },
+  {
+   "id": "M2-019",
+   "module": "M2",
+   "fact": "Token counts have a long tail. An average can miss the cost by a factor of two or three",
+   "screen": "S05",
+   "why": "Average-based cost answers are the distractor.",
+   "unit": "D4.4",
+   "score": 0.1,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M2-020",
+   "module": "M2",
+   "fact": "Caching a long, stable system prompt is the biggest cost and latency lever. Caching live state breaks consistency",
+   "screen": "S05",
+   "why": "Partly covered. Old has the cache prefix rule only.",
+   "unit": "D2.5",
+   "score": 0.159,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M2-021",
+   "module": "M2",
+   "fact": "Retries with exponential backoff for 429, timeouts, and 5xx, placed close to the API call",
+   "screen": "S05",
+   "why": "Partly covered. Old lists 429 and 5xx, not timeouts or placement.",
+   "unit": "F3",
+   "score": 0.102,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M2-022",
+   "module": "M2",
+   "fact": "Fallback chains route to another tier or cached response, and should not raise an error to the user",
+   "screen": "S05",
+   "why": "Old has the refusal fallback only, not the reliability fallback.",
+   "unit": "D4.4",
+   "score": 0.078,
+   "alt": "F3"
+  },
+  {
+   "id": "M2-023",
+   "module": "M2",
+   "fact": "Circuit breaker trips when a dependency error rate exceeds a threshold, then fails fast during cooldown",
+   "screen": "S05",
+   "why": "Old says circuit breaker is Not in source. See Contradictions.",
+   "unit": "F1",
+   "score": 0.071,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M2-024",
+   "module": "M2",
+   "fact": "Circuit breakers sit at the service boundary. Fallbacks sit in the orchestration layer. Retries sit near the API call",
+   "screen": "S05",
+   "why": "Placement of each control is a stem signal.",
+   "unit": "D4.4",
+   "score": 0.104,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-025",
+   "module": "M2",
+   "fact": "Test fallback behavior in the eval suite. A control in the wrong layer protects the wrong part",
+   "screen": "S05",
+   "why": "Named in the source as a rule for reliability controls.",
+   "unit": "D4.4",
+   "score": 0.138,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-026",
+   "module": "M2",
+   "fact": "Agent failure: unbounded tool use and growing context. Fix with per-turn token budgets, max tool calls, stopping criteria",
+   "screen": "S05",
+   "why": "Failure mode by architecture.",
+   "unit": "D3.1",
+   "score": 0.134,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M2-027",
+   "module": "M2",
+   "fact": "RAG failure: retrieval drifts as documents change without reindexing. Track precision and recall",
+   "screen": "S05",
+   "why": "Partly covered. Old has stale index fixes.",
+   "unit": "D3.6",
+   "score": 0.136,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M2-028",
+   "module": "M2",
+   "fact": "Document pipeline (evaluator-optimizer) fails with no exception path for low-confidence extractions",
+   "screen": "S05",
+   "why": "Fix: confidence scoring and a human review queue.",
+   "unit": "D4.4",
+   "score": 0.075,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M2-029",
+   "module": "M2",
+   "fact": "Orchestrator-workers: a dropped subagent fails silently at synthesis. Use one trace ID and reconcile coverage",
+   "screen": "S05",
+   "why": "Failure boundary named in the source.",
+   "unit": "D4.6",
+   "score": 0.079,
+   "alt": "D3.4"
+  },
+  {
+   "id": "M2-030",
+   "module": "M2",
+   "fact": "Pin model versions in configuration, watch the deprecation page, and keep a version-update runbook",
+   "screen": "S05",
+   "why": "Partly covered. Old has pinned model ID rule.",
+   "unit": "D4.6",
+   "score": 0.126,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M2-031",
+   "module": "M2",
+   "fact": "Post-launch case: raw demo costs were shown without scaling to production volume",
+   "screen": "S06",
+   "why": "Cost trap. Old has no demo-cost case.",
+   "unit": "D1.6",
+   "score": 0.105,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M2-032",
+   "module": "M2",
+   "fact": "Post-launch case: the token mix was assumed uniform, and long documents in the tail used 80% of token spend",
+   "screen": "S06",
+   "why": "Number for the long-tail cost trap.",
+   "unit": "D1.6",
+   "score": 0.127,
+   "alt": "F1"
+  },
+  {
+   "id": "M2-033",
+   "module": "M2",
+   "fact": "Post-launch case: a 529 error at peak took the workflow down, with no fallback because failure was never tested",
+   "screen": "S06",
+   "why": "Three failures stack: volume, token mix, and untested reliability.",
+   "unit": "D1.6",
+   "score": 0.096,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M2-034",
+   "module": "M2",
+   "fact": "Calculator scenario: 50,000 requests per month, 5,000-token stable system prompt, 300 input and 400 output tokens",
+   "screen": "S07",
+   "why": "Numbers for the cost checkpoint.",
+   "unit": "F1",
+   "score": 0.135,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M2-035",
+   "module": "M2",
+   "fact": "Calculator cost ceiling is $800/month, with a p95 latency target of 3 seconds",
+   "screen": "S07",
+   "why": "Both targets must hold at once.",
+   "unit": "F1",
+   "score": 0.128,
+   "alt": "D4.1"
+  },
+  {
+   "id": "M2-036",
+   "module": "M2",
+   "fact": "Calculator controls: model tier, prompt caching on or off, max_tokens cap (default 512), call-volume multiplier (default 1.0x)",
+   "screen": "S07",
+   "why": "Lever names in the checkpoint.",
+   "unit": "F1",
+   "score": 0.097,
+   "alt": "D2.5"
+  },
+  {
+   "id": "M2-037",
+   "module": "M2",
+   "fact": "Calculator default readout: Sonnet with caching on gives $720 per month and p95 of 2.5s",
+   "screen": "S07",
+   "why": "Default numbers in the checkpoint.",
+   "unit": "F1",
+   "score": 0.084,
+   "alt": "F1"
+  },
+  {
+   "id": "M2-038",
+   "module": "M2",
+   "fact": "Checkpoint answer B: turn on prompt caching, because the 5,000-token prompt is read on all 50,000 calls",
+   "screen": "S07",
+   "why": "Answer key.",
+   "unit": "F1",
+   "score": 0.13,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-039",
+   "module": "M2",
+   "fact": "Opus breaks the $800 ceiling at this volume. A higher max_tokens cap adds cost and latency and meets neither target",
+   "screen": "S07",
+   "why": "Wrong options in the checkpoint.",
+   "unit": "F1",
+   "score": 0.139,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M2-040",
+   "module": "M2",
+   "fact": "Two bars for production readiness: output quality checked with evals, and system reliability checked with architecture controls",
+   "screen": "S08",
+   "why": "Both bars must be met before release.",
+   "unit": "F1",
+   "score": 0.092,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M2-041",
+   "module": "M2",
+   "fact": "Three feasibility verdicts: feasible as scoped, feasible with constraints, not feasible",
+   "screen": "S08",
+   "why": "Old sheet has no feasibility verdict set.",
+   "unit": "F1",
+   "score": 0.052,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M2-042",
+   "module": "M2",
+   "fact": "Feasible with constraints: document each constraint and name the failure mode for each violation",
+   "screen": "S08",
+   "why": "What a constrained verdict must include.",
+   "unit": "D1.1",
+   "score": 0.065,
+   "alt": "F1"
+  },
+  {
+   "id": "M2-043",
+   "module": "M2",
+   "fact": "Not feasible: name the disqualifying constraint. Offer the owner a choice if scope reduction changes the verdict",
+   "screen": "S08",
+   "why": "Required content for a negative verdict.",
+   "unit": "F1",
+   "score": 0.068,
+   "alt": "D3.1"
+  },
+  {
+   "id": "M2-044",
+   "module": "M2",
+   "fact": "Sizing steps: get volume from the business owner, set token budget, project monthly cost, run sensitivity analysis",
+   "screen": "S08",
+   "why": "Order of the sizing method.",
+   "unit": "F1",
+   "score": 0.144,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M2-045",
+   "module": "M2",
+   "fact": "Sensitivity questions: what if call volume doubles, and what if the token tail grows",
+   "screen": "S08",
+   "why": "Named tests in the sizing method.",
+   "unit": "D3.6",
+   "score": 0.081,
+   "alt": "F1"
+  },
+  {
+   "id": "M2-046",
+   "module": "M2",
+   "fact": "Scoping steps: requirement to capability list, to architecture sketch with owners, to boundary conditions, to SOW scope",
+   "screen": "S08",
+   "why": "Order of the scoping method.",
+   "unit": "F1",
+   "score": 0.064,
+   "alt": "D3.1"
+  },
+  {
+   "id": "M2-047",
+   "module": "M2",
+   "fact": "Four AI properties with feasibility questions: next-token (exact values), knowledge (rare or live), working memory (fits window), steerability (verifiable instructions)",
+   "screen": "S08",
+   "why": "Partly covered. Old names the four properties only.",
+   "unit": "D3.6",
+   "score": 0.104,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-048",
+   "module": "M2",
+   "fact": "Working memory is the property most often missed in feasibility checks",
+   "screen": "S08",
+   "why": "Stated in the source as the most common gap.",
+   "unit": "F1",
+   "score": 0.045,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M2-049",
+   "module": "M2",
+   "fact": "Design controls by property: generator-verifier and code evals, RAG and tools, chunking, explicit schemas",
+   "screen": "S08",
+   "why": "Partly covered. Old has no property-to-control map.",
+   "unit": "D3.1",
+   "score": 0.069,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M2-050",
+   "module": "M2",
+   "fact": "ROI mapping in four steps: measured baseline, predicted state with human review cost, subtract run cost, state payback period",
+   "screen": "S08",
+   "why": "Old sheet has no payback step.",
+   "unit": "D4.6",
+   "score": 0.074,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M2-051",
+   "module": "M2",
+   "fact": "ROI errors: estimated baseline, assumed full automation, run cost taken from an average",
+   "screen": "S08",
+   "why": "Three named ROI mistakes.",
+   "unit": "D4.6",
+   "score": 0.08,
+   "alt": "F1"
+  },
+  {
+   "id": "M2-052",
+   "module": "M2",
+   "fact": "Example: 1,000 conversations per day means 1,000 Claude calls per day, plus any multi-turn continuation calls",
+   "screen": "S08",
+   "why": "Call count rule for sizing.",
+   "unit": "F1",
+   "score": 0.071,
+   "alt": "D3.4"
+  },
+  {
+   "id": "M2-053",
+   "module": "M2",
+   "fact": "Scoping case: 800 contracts per day, framework agreements up to 300 pages, results needed in under 30 seconds",
+   "screen": "S09",
+   "why": "Numbers for the scoping call case.",
+   "unit": "F1",
+   "score": 0.081,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M2-054",
+   "module": "M2",
+   "fact": "A 1 million token window holds a 300-page contract. A 200k window may need chunking",
+   "screen": "S09",
+   "why": "Context window decision in the case.",
+   "unit": "F1",
+   "score": 0.144,
+   "alt": "D2.4"
+  },
+  {
+   "id": "M2-055",
+   "module": "M2",
+   "fact": "800 requests per day means one request every 108 seconds. Volume is not the limit there",
+   "screen": "S09",
+   "why": "Latency reasoning in the case.",
+   "unit": "F1",
+   "score": 0.11,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M2-056",
+   "module": "M2",
+   "fact": "Gather volume, input size, and latency before a feasibility verdict. Capability is the first step, not the last",
+   "screen": "S09",
+   "why": "Trap: confirm capability first.",
+   "unit": "F1",
+   "score": 0.11,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M2-057",
+   "module": "M2",
+   "fact": "Checkpoint 1 answer B: feasible as scoped. Input is 10 to 40 pages, 50 per week, within 24 hours, $500/month",
+   "screen": "S10",
+   "why": "Answer key.",
+   "unit": "F1",
+   "score": 0.067,
+   "alt": "D3.3"
+  },
+  {
+   "id": "M2-058",
+   "module": "M2",
+   "fact": "Checkpoint 2 answer C: feasible with constraints. Load-bearing constraint is extraction accuracy on a transactional write",
+   "screen": "S10",
+   "why": "Answer key with $1,000/month ceiling and under 10 seconds.",
+   "unit": "F1",
+   "score": 0.052,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-059",
+   "module": "M2",
+   "fact": "Checkpoint 3 answer A: not feasible as described. Under 2 seconds with current market data is a live-state gap",
+   "screen": "S10",
+   "why": "Answer key.",
+   "unit": "F1",
+   "score": 0.061,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-060",
+   "module": "M2",
+   "fact": "Human review is a safeguard, not a feasibility constraint. Name the load-bearing constraint instead",
+   "screen": "S10",
+   "why": "Trap in verdict stems.",
+   "unit": "F1",
+   "score": 0.033,
+   "alt": "F4"
+  },
+  {
+   "id": "M2-061",
+   "module": "M2",
+   "fact": "Compliance decides first. Order: regulation, entry point and route, pattern, then identity, data handling, observability",
+   "screen": "S11",
+   "why": "Partly covered. Old has governance rules out routes first.",
+   "unit": "D3.2",
+   "score": 0.115,
+   "alt": "F4"
+  },
+  {
+   "id": "M2-062",
+   "module": "M2",
+   "fact": "Direct API: full control of requests, responses, and errors. You build retries, streaming, tools, and error handling",
+   "screen": "S11",
+   "why": "Entry point trade-off.",
+   "unit": "F3",
+   "score": 0.144,
+   "alt": "D3.1"
+  },
+  {
+   "id": "M2-063",
+   "module": "M2",
+   "fact": "SDK (Python and TypeScript): convenience layer with less granular control. SDK upgrades can change behavior",
+   "screen": "S11",
+   "why": "Entry point trade-off.",
+   "unit": "D4.4",
+   "score": 0.109,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M2-064",
+   "module": "M2",
+   "fact": "Claude Code: for a developer working on code. Not for multi-user or customer-facing products",
+   "screen": "S11",
+   "why": "Entry point limit.",
+   "unit": "D3.4",
+   "score": 0.092,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-065",
+   "module": "M2",
+   "fact": "Agent SDK: Claude acts across turns inside your product, the SDK runs the loop, and each step has less control",
+   "screen": "S11",
+   "why": "Entry point trade-off.",
+   "unit": "D3.8",
+   "score": 0.137,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-066",
+   "module": "M2",
+   "fact": "MCP: connects Claude to existing tools through a standard. The protocol layer makes tool calls harder to debug",
+   "screen": "S11",
+   "why": "Entry point trade-off.",
+   "unit": "D3.1",
+   "score": 0.157,
+   "alt": "D3.7"
+  },
+  {
+   "id": "M2-067",
+   "module": "M2",
+   "fact": "HIPAA-eligible routes: Claude API with signed BAA, AWS Bedrock, and Google Vertex AI",
+   "screen": "S11",
+   "why": "Old HIPAA readiness cells are n/s for these routes.",
+   "unit": "D3.2",
+   "score": 0.093,
+   "alt": "D3.4"
+  },
+  {
+   "id": "M2-068",
+   "module": "M2",
+   "fact": "FedRAMP paths: Claude for Government, AWS Bedrock GovCloud, and Google Vertex Assured Workloads",
+   "screen": "S11",
+   "why": "Named routes for government workloads.",
+   "unit": "D3.2",
+   "score": 0.09,
+   "alt": "D3.1"
+  },
+  {
+   "id": "M2-069",
+   "module": "M2",
+   "fact": "Claude Enterprise on the direct API is not FedRAMP authorized",
+   "screen": "S11",
+   "why": "Distractor for government stems.",
+   "unit": "D3.2",
+   "score": 0.079,
+   "alt": "D3.4"
+  },
+  {
+   "id": "M2-070",
+   "module": "M2",
+   "fact": "EU residency: use a cloud route (Bedrock or Vertex) or Claude API with inference_geo. inference_geo does not pin EU directly",
+   "screen": "S11",
+   "why": "Partly covered. Old has inference_geo values only.",
+   "unit": "D3.2",
+   "score": 0.092,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M2-071",
+   "module": "M2",
+   "fact": "Microsoft Foundry EU data residency is listed as Coming 2026, with no confirmed timeline at publish",
+   "screen": "S11",
+   "why": "Status note for a residency stem.",
+   "unit": "D5.4",
+   "score": 0.093,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-072",
+   "module": "M2",
+   "fact": "Privilege preservation depends on contract terms, retention settings, and internal policies",
+   "screen": "S11",
+   "why": "Attorney-client privilege route rule.",
+   "unit": "D3.4",
+   "score": 0.083,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-073",
+   "module": "M2",
+   "fact": "Five architecture layers: compliance, identity and SSO, authorization and policy, data handling and PII, observability and audit logging",
+   "screen": "S11",
+   "why": "Layer order for integration design.",
+   "unit": "D3.2",
+   "score": 0.15,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M2-074",
+   "module": "M2",
+   "fact": "Verify identity before the Claude call. Inject the user role into the system prompt from the server",
+   "screen": "S11",
+   "why": "Partly covered. Old has session ID is not identity.",
+   "unit": "D3.2",
+   "score": 0.23,
+   "alt": "F4"
+  },
+  {
+   "id": "M2-075",
+   "module": "M2",
+   "fact": "A role claim typed in the user message is not verified and must not set access",
+   "screen": "S11",
+   "why": "Example: \"As a senior manager\" is not authorization.",
+   "unit": "D3.2",
+   "score": 0.148,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M2-076",
+   "module": "M2",
+   "fact": "Add only needed context, such as department or account ID, not by default",
+   "screen": "S11",
+   "why": "Data minimization rule.",
+   "unit": "D3.2",
+   "score": 0.096,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M2-077",
+   "module": "M2",
+   "fact": "The context window is not a data governance boundary. Reference IDs can route without exposing the full field",
+   "screen": "S11",
+   "why": "Data handling rule.",
+   "unit": "D3.8",
+   "score": 0.101,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-078",
+   "module": "M2",
+   "fact": "Request logs: model version, input token count, prompt identifier, output token count, latency, stop reason",
+   "screen": "S11",
+   "why": "Partly covered. Old has trace spans only.",
+   "unit": "D3.4",
+   "score": 0.139,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-079",
+   "module": "M2",
+   "fact": "Context and outcome logs: user role, session ID, cache applied or not, and whether downstream accepted the output",
+   "screen": "S11",
+   "why": "Four log items named in the source.",
+   "unit": "D3.4",
+   "score": 0.096,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-080",
+   "module": "M2",
+   "fact": "Security teams treat audit trails as the precondition for agents. An unlogged action cannot be allowed",
+   "screen": "S11",
+   "why": "Named rule for agent deployments.",
+   "unit": "D3.2",
+   "score": 0.097,
+   "alt": "D3.4"
+  },
+  {
+   "id": "M2-081",
+   "module": "M2",
+   "fact": "Redact PII before the call. Redacting old logs later is the most expensive fix",
+   "screen": "S11",
+   "why": "Cost and risk rule for data handling.",
+   "unit": "D3.4",
+   "score": 0.099,
+   "alt": "D3.1"
+  },
+  {
+   "id": "M2-082",
+   "module": "M2",
+   "fact": "Separate API keys per tenant give attribution and isolation. A shared key cannot attribute a rate limit breach",
+   "screen": "S11",
+   "why": "Partly covered. Old has workspace scoping.",
+   "unit": "D3.2",
+   "score": 0.194,
+   "alt": "D3.4"
+  },
+  {
+   "id": "M2-083",
+   "module": "M2",
+   "fact": "Least privilege for tools: ask if each tool is essential or only convenient. Remove tools outside scope and record why",
+   "screen": "S11",
+   "why": "Partly covered. Old has remove unneeded tools.",
+   "unit": "D3.1",
+   "score": 0.242,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M2-084",
+   "module": "M2",
+   "fact": "Workload identity federation is authentication, not isolation",
+   "screen": "S13",
+   "why": "Checkpoint trap for multi-tenant design.",
+   "unit": "D3.2",
+   "score": 0.143,
+   "alt": "F4"
+  },
+  {
+   "id": "M2-085",
+   "module": "M2",
+   "fact": "Patient case: name, date of birth, SSN, insurance ID, and chief complaint were sent in the user message",
+   "screen": "S12",
+   "why": "Example for PII in prompt stems.",
+   "unit": "D3.2",
+   "score": 0.041,
+   "alt": "F3"
+  },
+  {
+   "id": "M2-086",
+   "module": "M2",
+   "fact": "SSN and insurance ID were not needed for the summary. They appeared in plain text in request logs",
+   "screen": "S12",
+   "why": "Why data must be minimized.",
+   "unit": "D3.5",
+   "score": 0.065,
+   "alt": "D3.4"
+  },
+  {
+   "id": "M2-087",
+   "module": "M2",
+   "fact": "Fix: server-side redaction before the call, and a retrieval function that supplies only the fields the task needs",
+   "screen": "S12",
+   "why": "Answer key for PII stems.",
+   "unit": "D3.6",
+   "score": 0.079,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-088",
+   "module": "M2",
+   "fact": "Necessity is the filter. If the task does not need a field, do not send it",
+   "screen": "S12",
+   "why": "Key rule.",
+   "unit": "D3.2",
+   "score": 0.076,
+   "alt": "F4"
+  },
+  {
+   "id": "M2-089",
+   "module": "M2",
+   "fact": "Problems in the customer service diagram: shared key, premium claim in message, PII in logs, unlogged CRM write, Claude Code backend",
+   "screen": "S13",
+   "why": "Checkpoint answer key items 1 to 5.",
+   "unit": "D3.2",
+   "score": 0.122,
+   "alt": "F4"
+  },
+  {
+   "id": "M2-090",
+   "module": "M2",
+   "fact": "Sound items: tenant data isolated at storage, and a server-side authentication layer before the API",
+   "screen": "S13",
+   "why": "Checkpoint answer key items 6 and 7.",
+   "unit": "D3.2",
+   "score": 0.124,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M2-091",
+   "module": "M2",
+   "fact": "Claude Code is built for one developer and code tasks. Customer chat uses the Claude API, client SDK, or Agent SDK",
+   "screen": "S13",
+   "why": "Entry point rule.",
+   "unit": "D3.8",
+   "score": 0.115,
+   "alt": "D3.4"
+  },
+  {
+   "id": "M2-092",
+   "module": "M2",
+   "fact": "A/B hypothesis example: raise task success by at least 5% and do not degrade p95 latency",
+   "screen": "S14",
+   "why": "Example of a usable hypothesis.",
+   "unit": "D4.3",
+   "score": 0.121,
+   "alt": "D4.1"
+  },
+  {
+   "id": "M2-093",
+   "module": "M2",
+   "fact": "Sample size depends on minimum detectable effect, baseline, and confidence. LLM variance means a larger sample",
+   "screen": "S14",
+   "why": "Partly covered. Old has estimate sample size only.",
+   "unit": "D4.6",
+   "score": 0.1,
+   "alt": "D4.3"
+  },
+  {
+   "id": "M2-094",
+   "module": "M2",
+   "fact": "Before naming a winner, ask: is the effect large enough to justify upkeep, and did a secondary metric get worse",
+   "screen": "S14",
+   "why": "Two reading questions.",
+   "unit": "D4.1",
+   "score": 0.102,
+   "alt": "D4.3"
+  },
+  {
+   "id": "M2-095",
+   "module": "M2",
+   "fact": "Example: a prompt change that adds 30% cost may not be a net win",
+   "screen": "S14",
+   "why": "Trap: significant is not the same as worth shipping.",
+   "unit": "D4.3",
+   "score": 0.096,
+   "alt": "D4.1"
+  },
+  {
+   "id": "M2-096",
+   "module": "M2",
+   "fact": "Interaction effects: a change can help typical inputs and hurt rare edge cases. Test period and input mix must line up",
+   "screen": "S14",
+   "why": "Stated risk in LLM A/B tests.",
+   "unit": "D4.2",
+   "score": 0.136,
+   "alt": "D4.3"
+  },
+  {
+   "id": "M2-097",
+   "module": "M2",
+   "fact": "Shadow testing runs the new version on copies of live requests. Users get the current answer. Outputs are scored offline",
+   "screen": "S14",
+   "why": "Old sheet has no shadow testing.",
+   "unit": "D4.6",
+   "score": 0.105,
+   "alt": "D4.1"
+  },
+  {
+   "id": "M2-098",
+   "module": "M2",
+   "fact": "Use live A/B only when small bounded exposure is acceptable and traffic is high enough. Otherwise use shadow testing",
+   "screen": "S14",
+   "why": "Deployment choice rule.",
+   "unit": "D4.6",
+   "score": 0.097,
+   "alt": "D4.3"
+  },
+  {
+   "id": "M2-099",
+   "module": "M2",
+   "fact": "Shadow testing is often the only acceptable route for regulated work",
+   "screen": "S14",
+   "why": "Regulated-work rule.",
+   "unit": "D4.6",
+   "score": 0.076,
+   "alt": "D4.1"
+  },
+  {
+   "id": "M2-100",
+   "module": "M2",
+   "fact": "Four observability questions: what is it doing, how well, when did it change, why did it change",
+   "screen": "S14",
+   "why": "Partly covered. Old has trace spans only.",
+   "unit": "D4.6",
+   "score": 0.099,
+   "alt": "D4.3"
+  },
+  {
+   "id": "M2-101",
+   "module": "M2",
+   "fact": "Metric aggregation: cost per request, latency p50 and p95, task success rate, error rate by type",
+   "screen": "S14",
+   "why": "Metrics list for observability.",
+   "unit": "D4.1",
+   "score": 0.224,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M2-102",
+   "module": "M2",
+   "fact": "Anomaly alert example: cost spike above 150% of the 7-day average",
+   "screen": "S14",
+   "why": "Threshold number.",
+   "unit": "D4.1",
+   "score": 0.11,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-103",
+   "module": "M2",
+   "fact": "Three causes of change: model drift (stable inputs changed), data drift (input mix changed), model update effect",
+   "screen": "S14",
+   "why": "Partly covered. Old has behavior shift with the same model ID.",
+   "unit": "D4.6",
+   "score": 0.192,
+   "alt": "D4.3"
+  },
+  {
+   "id": "M2-104",
+   "module": "M2",
+   "fact": "Failure classes: prompt failure (fix prompt), hallucination (ground it), model mismatch (gate swap by eval), orchestrator-workers failure",
+   "screen": "S14",
+   "why": "Partly covered. Old has symptom table only.",
+   "unit": "D4.6",
+   "score": 0.091,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M2-105",
+   "module": "M2",
+   "fact": "Discernment is one of four AI Fluency competencies. Classify each output as acceptable, needs revision, or needs override",
+   "screen": "S14",
+   "why": "Named competency. Old sheet has no AI Fluency competencies.",
+   "unit": "D4.1",
+   "score": 0.088,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-106",
+   "module": "M2",
+   "fact": "Map technical metrics to business KPIs at build time: task success to first-contact resolution, latency to handle time",
+   "screen": "S14",
+   "why": "Translation layer for funders.",
+   "unit": "D4.1",
+   "score": 0.194,
+   "alt": "D3.3"
+  },
+  {
+   "id": "M2-107",
+   "module": "M2",
+   "fact": "Aggregate metrics can look healthy while a few requests burn most of the budget. Log per request",
+   "screen": "S14",
+   "why": "Trap for dashboards.",
+   "unit": "D4.1",
+   "score": 0.134,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M2-108",
+   "module": "M2",
+   "fact": "50-session test: new prompt 68% task success, old 62%. Two weeks later the new version settled at 61%",
+   "screen": "S15",
+   "why": "Numbers for the false-win case.",
+   "unit": "D4.3",
+   "score": 0.134,
+   "alt": "D4.1"
+  },
+  {
+   "id": "M2-109",
+   "module": "M2",
+   "fact": "Three problems in the 50-session test: sample too small, input mix not controlled, primary metric chosen after results",
+   "screen": "S15",
+   "why": "Named causes of a false win.",
+   "unit": "D4.3",
+   "score": 0.163,
+   "alt": "D4.1"
+  },
+  {
+   "id": "M2-110",
+   "module": "M2",
+   "fact": "Zones: z1 small effect and low confidence. z2 small and high. z3 large and high. z4 large and moderate. z5 small and moderate",
+   "screen": "S16",
+   "why": "Zone map for placement.",
+   "unit": "D4.3",
+   "score": 0.035,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M2-111",
+   "module": "M2",
+   "fact": "The large effect with low confidence cell is not used in this exercise",
+   "screen": "S16",
+   "why": "Stated in the exercise.",
+   "unit": "D4.3",
+   "score": 0.03,
+   "alt": "D3.1"
+  },
+  {
+   "id": "M2-112",
+   "module": "M2",
+   "fact": "Answer key: A z1, B z2, C z3, D z4, E z5",
+   "screen": "S16",
+   "why": "Scenarios: FAQ wording, medical intake, 30% routing, Sonnet to Haiku, RAG at 200 per day.",
+   "unit": "D4.3",
+   "score": 0.036,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-113",
+   "module": "M2",
+   "fact": "High stakes raise the confidence needed, even for a small effect",
+   "screen": "S16",
+   "why": "Trap for small-effect scenarios.",
+   "unit": "D4.3",
+   "score": 0.03,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M2-114",
+   "module": "M2",
+   "fact": "Claims brief: respond in a few seconds, stay within per-claim cost, never leak data across claimants, never auto-deny",
+   "screen": "S17",
+   "why": "Requirements for the five-dimension exercise.",
+   "unit": "D4.6",
+   "score": 0.041,
+   "alt": "D3.1"
+  },
+  {
+   "id": "M2-115",
+   "module": "M2",
+   "fact": "Dimension 1 field extraction and dimension 2 latency are code-based evals. Latency uses p95",
+   "screen": "S17",
+   "why": "Answer key.",
+   "unit": "D3.3",
+   "score": 0.108,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M2-116",
+   "module": "M2",
+   "fact": "Dimension 3 safety: code checks the deny action, and an LLM judge checks summary faithfulness",
+   "screen": "S17",
+   "why": "Mixed-method answer key.",
+   "unit": "D3.2",
+   "score": 0.07,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M2-117",
+   "module": "M2",
+   "fact": "Dimension 4 cross-claimant leakage is code-based. Dimension 5 per-claim spend is code-based",
+   "screen": "S17",
+   "why": "Answer key.",
+   "unit": "D6.1",
+   "score": 0.064,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-118",
+   "module": "M2",
+   "fact": "Knowledge assistant brief: 600 staff, 12,000 documents of 5 to 80 pages, 800 requests per day, $3,000/month",
+   "screen": "S18",
+   "why": "Numbers for the cumulative case.",
+   "unit": "D1.6",
+   "score": 0.087,
+   "alt": "F1"
+  },
+  {
+   "id": "M2-119",
+   "module": "M2",
+   "fact": "Knowledge assistant p95 target is under 8 seconds, and the identity system is existing SSO",
+   "screen": "S18",
+   "why": "Numbers for the cumulative case.",
+   "unit": "D3.2",
+   "score": 0.114,
+   "alt": "F4"
+  },
+  {
+   "id": "M2-120",
+   "module": "M2",
+   "fact": "Decision 1 eval: code checks citation schema, judge checks draft relevance, golden set from past RFPs with redacted client names",
+   "screen": "S18",
+   "why": "Answer key.",
+   "unit": "D3.2",
+   "score": 0.109,
+   "alt": "F4"
+  },
+  {
+   "id": "M2-121",
+   "module": "M2",
+   "fact": "Decision 2 volume: 24,000 requests per month, about 5,200 input and 600 output tokens. Fallback from Sonnet to Haiku for spikes",
+   "screen": "S18",
+   "why": "Answer key with volume math.",
+   "unit": "D1.6",
+   "score": 0.133,
+   "alt": "F1"
+  },
+  {
+   "id": "M2-122",
+   "module": "M2",
+   "fact": "Decision 2 key failure: retrieval quality drift as documents are added",
+   "screen": "S18",
+   "why": "Answer key.",
+   "unit": "D3.2",
+   "score": 0.144,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M2-123",
+   "module": "M2",
+   "fact": "Decision 3 verdict: feasible with constraints. Boundary condition is retrieval index coverage and freshness",
+   "screen": "S18",
+   "why": "Answer key.",
+   "unit": "D3.6",
+   "score": 0.163,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-124",
+   "module": "M2",
+   "fact": "Corpus is about 175 million tokens. Average document is about 14,600 tokens. An 80-page document is about 29,000 tokens",
+   "screen": "S18",
+   "why": "Sizing numbers for the case.",
+   "unit": "D1.6",
+   "score": 0.137,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M2-125",
+   "module": "M2",
+   "fact": "Decision 4: Okta token verified on the server, server injects role and document sets, client names anonymized before the context window",
+   "screen": "S18",
+   "why": "Answer key for identity and confidentiality.",
+   "unit": "D3.2",
+   "score": 0.207,
+   "alt": "D3.7"
+  },
+  {
+   "id": "M2-126",
+   "module": "M2",
+   "fact": "Decision 4 logs: model version, input tokens with cache hit or miss, retrieval precision, output tokens, user role, session ID",
+   "screen": "S18",
+   "why": "Answer key.",
+   "unit": "D1.6",
+   "score": 0.122,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-127",
+   "module": "M2",
+   "fact": "Decision 5 hypothesis: consultant acceptance from 70% to at least 75%, p95 at or under 8 seconds, cost up at most 10%",
+   "screen": "S18",
+   "why": "Answer key.",
+   "unit": "D3.2",
+   "score": 0.102,
+   "alt": "F1"
+  },
+  {
+   "id": "M2-128",
+   "module": "M2",
+   "fact": "Decision 5 sample: about 1,500 sessions per group, about 4 days at 800 per day split evenly, 80% power, 5% significance",
+   "screen": "S18",
+   "why": "Answer key with sample math.",
+   "unit": "D3.2",
+   "score": 0.092,
+   "alt": "D3.4"
+  },
+  {
+   "id": "M2-129",
+   "module": "M2",
+   "fact": "Control the input mix by document length and number of retrieved sources, and segment by RFP type",
+   "screen": "S18",
+   "why": "Answer key for input control.",
+   "unit": "D3.5",
+   "score": 0.113,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M2-130",
+   "module": "M2",
+   "fact": "Recap rule: name the primary metric and the sample size before any experiment",
+   "screen": "S19",
+   "why": "Partly covered. Old has one primary metric, with no sample size rule.",
+   "unit": "D4.3",
+   "score": 0.232,
+   "alt": "D4.3"
+  },
+  {
+   "id": "M2-131",
+   "module": "M2",
+   "fact": "BAA: HIPAA contract with a vendor that handles PHI. BAA coverage depends on the exact configuration",
+   "screen": "Glossary",
+   "why": "Needed for PHI route stems.",
+   "unit": "F3",
+   "score": 0.043,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M2-132",
+   "module": "M2",
+   "fact": "PHI is identifiable health information under HIPAA. Third parties that handle it need a BAA",
+   "screen": "Glossary",
+   "why": "Definition.",
+   "unit": "F3",
+   "score": 0.046,
+   "alt": "D4.5"
+  },
+  {
+   "id": "M2-133",
+   "module": "M2",
+   "fact": "DPA: contract that sets how personal data is handled for the controller",
+   "screen": "Glossary",
+   "why": "Definition.",
+   "unit": "D5.4",
+   "score": 0.052,
+   "alt": "F3"
+  },
+  {
+   "id": "M2-134",
+   "module": "M2",
+   "fact": "GDPR fines can reach 4% of global annual turnover",
+   "screen": "Glossary",
+   "why": "Number for GDPR stems.",
+   "unit": "F3",
+   "score": 0.038,
+   "alt": "D4.5"
+  },
+  {
+   "id": "M2-135",
+   "module": "M2",
+   "fact": "Generator-verifier loop: a second check on model output before use, by code or a second model call",
+   "screen": "Glossary",
+   "why": "Partly covered. Old names the pattern only.",
+   "unit": "D1.3",
+   "score": 0.069,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M2-136",
+   "module": "M2",
+   "fact": "Exponential backoff: retry waits grow after each failure, often doubling",
+   "screen": "Glossary",
+   "why": "Retry definition.",
+   "unit": "F3",
+   "score": 0.176,
+   "alt": "D4.5"
+  },
+  {
+   "id": "M3-001",
+   "module": "M3",
+   "fact": "Module has five goals: training versus your layer, guardrail placement, unequal outcomes, review routing, and compliance control mapping",
+   "screen": "S01",
+   "why": "Scope of the module. Old has no goal list.",
+   "unit": "D5.1",
+   "score": 0.054,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M3-002",
+   "module": "M3",
+   "fact": "Anthropic trains Claude against a constitution. The latest published version is from January 2026",
+   "screen": "S02",
+   "why": "Old sheet names no constitution.",
+   "unit": "D5.5",
+   "score": 0.049,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M3-003",
+   "module": "M3",
+   "fact": "Constitution priority order: be broadly safe, be ethical, comply with guidelines, be genuinely helpful",
+   "screen": "S02",
+   "why": "Named list. Weighed together, not applied as a strict sequence.",
+   "unit": "D5.5",
+   "score": 0.048,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M3-004",
+   "module": "M3",
+   "fact": "Trained behavior reduces broad harm for every request. It cannot know partner policy, data rules, or authorization model",
+   "screen": "S02",
+   "why": "Partly covered. Old says prompts are guidance, not a security control.",
+   "unit": "D5.5",
+   "score": 0.105,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-005",
+   "module": "M3",
+   "fact": "System-prompt instruction covers role, tone, and stated constraints. Adversarial input can talk Claude out of it",
+   "screen": "S02",
+   "why": "Prompt is guidance, not enforcement.",
+   "unit": "D5.5",
+   "score": 0.126,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-006",
+   "module": "M3",
+   "fact": "Runtime screening covers disallowed input and output content. It does not govern actions with side effects",
+   "screen": "S02",
+   "why": "Layer blind spot.",
+   "unit": "D5.5",
+   "score": 0.085,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M3-007",
+   "module": "M3",
+   "fact": "Authorization covers whether a side-effect action is allowed for this caller. It does not cover content quality or fairness",
+   "screen": "S02",
+   "why": "Layer blind spot.",
+   "unit": "D5.5",
+   "score": 0.095,
+   "alt": "D5.3"
+  },
+  {
+   "id": "M3-008",
+   "module": "M3",
+   "fact": "Example: partner policy blocked cross-unit records. Claude refused harmful prompts, then answered a normal-looking request for a forbidden record",
+   "screen": "S03",
+   "why": "Trained refusals do not enforce deployment rules.",
+   "unit": "D5.5",
+   "score": 0.082,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-009",
+   "module": "M3",
+   "fact": "Answer key: A (refusing weapon synthesis) and C (declining hateful content) are Claude's trained behavior",
+   "screen": "S04",
+   "why": "Answer key for responsibility sort.",
+   "unit": "D5.5",
+   "score": 0.092,
+   "alt": "F4"
+  },
+  {
+   "id": "M3-010",
+   "module": "M3",
+   "fact": "Answer key: B (no other tenant data), D (blocking off-script advice), and E (refund sign-off) are application layer",
+   "screen": "S04",
+   "why": "Answer key for responsibility sort.",
+   "unit": "D5.5",
+   "score": 0.124,
+   "alt": "F4"
+  },
+  {
+   "id": "M3-011",
+   "module": "M3",
+   "fact": "Five LLM risk categories: direct prompt injection, indirect prompt injection, token budget exhaustion, tool and action abuse, data exposure",
+   "screen": "S05",
+   "why": "Named list. Old sheet has no risk category list.",
+   "unit": "D5.1",
+   "score": 0.103,
+   "alt": "D5.3"
+  },
+  {
+   "id": "M3-012",
+   "module": "M3",
+   "fact": "Five entry points to walk: user input, retrieved content, tool outputs, model output, and logs",
+   "screen": "S05",
+   "why": "Attack path list.",
+   "unit": "D5.1",
+   "score": 0.11,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-013",
+   "module": "M3",
+   "fact": "Risk assessment fields: category, affected component, likelihood and impact judgment, mitigation with owner and evidence artifact",
+   "screen": "S05",
+   "why": "Four fields of the security deliverable.",
+   "unit": "D5.1",
+   "score": 0.072,
+   "alt": "D5.2"
+  },
+  {
+   "id": "M3-014",
+   "module": "M3",
+   "fact": "The reviewer signs off on the risk assessment, which the source calls the security deliverable",
+   "screen": "S05",
+   "why": "Named artifact.",
+   "unit": "D5.1",
+   "score": 0.085,
+   "alt": "D5.2"
+  },
+  {
+   "id": "M3-015",
+   "module": "M3",
+   "fact": "Support agent risks: indirect injection through the knowledge base, refund tool abuse, token exhaustion on large documents, log data exposure",
+   "screen": "S06",
+   "why": "Answer key with four risks.",
+   "unit": "D5.1",
+   "score": 0.099,
+   "alt": "D3.1"
+  },
+  {
+   "id": "M3-016",
+   "module": "M3",
+   "fact": "Mitigation for indirect injection: treat retrieved text as untrusted and screen content inputs, not only user input",
+   "screen": "S06",
+   "why": "Answer key.",
+   "unit": "D5.1",
+   "score": 0.107,
+   "alt": "D3.5"
+  },
+  {
+   "id": "M3-017",
+   "module": "M3",
+   "fact": "Mitigation for refund abuse: run an authorization check before the refund tool, not based on model output",
+   "screen": "S06",
+   "why": "Answer key.",
+   "unit": "D5.1",
+   "score": 0.087,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-018",
+   "module": "M3",
+   "fact": "Mitigation for log exposure: redact sensitive fields on the server before anything is logged",
+   "screen": "S06",
+   "why": "Answer key.",
+   "unit": "D5.1",
+   "score": 0.067,
+   "alt": "F4"
+  },
+  {
+   "id": "M3-019",
+   "module": "M3",
+   "fact": "Mitigation for large documents: chunk them, set input limits, and monitor the budget so work is not cut short silently",
+   "screen": "S06",
+   "why": "Answer key.",
+   "unit": "D5.1",
+   "score": 0.088,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M3-020",
+   "module": "M3",
+   "fact": "Three decision points: input screening (should it reach the model), output screening (safe to return), tool-call authorization (may this action run)",
+   "screen": "S07",
+   "why": "Partly covered. Old lists the three stack layers.",
+   "unit": "D5.1",
+   "score": 0.099,
+   "alt": "D5.3"
+  },
+  {
+   "id": "M3-021",
+   "module": "M3",
+   "fact": "Input screening is model-based for ambiguous intent or injection patterns, and deterministic for blocklists, regex, length, or format",
+   "screen": "S07",
+   "why": "Check type rule.",
+   "unit": "D5.1",
+   "score": 0.086,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-022",
+   "module": "M3",
+   "fact": "Output screening is model-based for toxicity or policy, and deterministic for known strings, forbidden fields, or schema violations",
+   "screen": "S07",
+   "why": "Check type rule.",
+   "unit": "D5.5",
+   "score": 0.098,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M3-023",
+   "module": "M3",
+   "fact": "Tool-call authorization is almost always deterministic, using an allowlist, identity checks, and scope validation",
+   "screen": "S07",
+   "why": "Check type rule.",
+   "unit": "D5.1",
+   "score": 0.107,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M3-024",
+   "module": "M3",
+   "fact": "Authorization must be deterministic so the decision is auditable, provable, and replayable",
+   "screen": "S07",
+   "why": "Reason for the check type.",
+   "unit": "D5.1",
+   "score": 0.108,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-025",
+   "module": "M3",
+   "fact": "Chain controls in series. Name what each control misses, and cover each gap with a different control",
+   "screen": "S07",
+   "why": "Layering rule.",
+   "unit": "D5.1",
+   "score": 0.096,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-026",
+   "module": "M3",
+   "fact": "Retrieved content and tool outputs are a second injection vector. Screen them with the same classifier used for user input",
+   "screen": "S07",
+   "why": "Partly covered. Old has third-party text in tool_result blocks.",
+   "unit": "D5.1",
+   "score": 0.15,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-027",
+   "module": "M3",
+   "fact": "Refusal on the API: stop_reason is \"refusal\", and stop_details carries a policy category and an explanation",
+   "screen": "S07",
+   "why": "Partly covered. Old has stop_details.category only.",
+   "unit": "D5.5",
+   "score": 0.205,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-028",
+   "module": "M3",
+   "fact": "stop_details is available since Claude Opus 4.7. Both fields are null if no named category fits",
+   "screen": "S07",
+   "why": "Version and null rule.",
+   "unit": "D5.5",
+   "score": 0.089,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-029",
+   "module": "M3",
+   "fact": "Refusal categories listed in the source: cyber, bio, frontier_llm, reasoning_extraction. Re-check at publish time",
+   "screen": "S07",
+   "why": "Named category list.",
+   "unit": "D5.5",
+   "score": 0.128,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-030",
+   "module": "M3",
+   "fact": "The handler must tolerate a missing stop_details object and fall back to generic handling",
+   "screen": "S07",
+   "why": "Handler rule.",
+   "unit": "D5.1",
+   "score": 0.075,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-031",
+   "module": "M3",
+   "fact": "After a refusal, reset the conversation context. Remove or rephrase the triggering turn, or clear the history",
+   "screen": "S07",
+   "why": "Old says fallback, not a blind resend. Reset context is not in the old sheet.",
+   "unit": "D5.5",
+   "score": 0.107,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-032",
+   "module": "M3",
+   "fact": "Fail open passes traffic through unscreened. Fail closed blocks until the control is healthy. You choose the direction in advance",
+   "screen": "S07",
+   "why": "Partly covered. Old has fail closed only.",
+   "unit": "D5.1",
+   "score": 0.091,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-033",
+   "module": "M3",
+   "fact": "Anthropic's built-in model safety controls are not operator-configurable and do not fail open",
+   "screen": "S07",
+   "why": "Old sheet does not state this.",
+   "unit": "D5.1",
+   "score": 0.12,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-034",
+   "module": "M3",
+   "fact": "A skill is reusable code plus instructions. It is a supply-chain risk that input filters may not see",
+   "screen": "S07",
+   "why": "Old sheet has no skill supply-chain rule.",
+   "unit": "D5.1",
+   "score": 0.087,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-035",
+   "module": "M3",
+   "fact": "Audit a skill bundle before use. Look for anomalous calls and out-of-scope operations",
+   "screen": "S07",
+   "why": "Audit rule.",
+   "unit": "D5.1",
+   "score": 0.068,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M3-036",
+   "module": "M3",
+   "fact": "Anomalous calls: network requests, shell execution, file-system access, credential reads",
+   "screen": "S07",
+   "why": "Named list.",
+   "unit": "D5.1",
+   "score": 0.131,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-037",
+   "module": "M3",
+   "fact": "Every skill audit ends with one verdict: approve, reject, or remediate",
+   "screen": "S07",
+   "why": "Named verdicts.",
+   "unit": "D5.5",
+   "score": 0.083,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-038",
+   "module": "M3",
+   "fact": "Run skills with least privilege in a sandbox. Use only a vetted internal registry, verified publishers, or signed releases",
+   "screen": "S07",
+   "why": "Supply-chain rule.",
+   "unit": "D5.1",
+   "score": 0.131,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-039",
+   "module": "M3",
+   "fact": "Do not assume the platform screens skills for you. Read what automated vetting actually covers",
+   "screen": "S07",
+   "why": "Trap.",
+   "unit": "D5.1",
+   "score": 0.085,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-040",
+   "module": "M3",
+   "fact": "A judge model on output roughly doubles the model cost for that turn",
+   "screen": "S07",
+   "why": "Cost trade-off of output screening.",
+   "unit": "D5.1",
+   "score": 0.096,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M3-041",
+   "module": "M3",
+   "fact": "Refund example: no input screening, model emits issue_refund, tool runs, refund is issued, then the output filter passes the text",
+   "screen": "S08",
+   "why": "Example for single output filter trap.",
+   "unit": "D5.1",
+   "score": 0.072,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-042",
+   "module": "M3",
+   "fact": "Three places could have stopped the refund: input screening, authorization before the tool, output filtering. The system had only the last",
+   "screen": "S08",
+   "why": "Answer for the trap.",
+   "unit": "D5.1",
+   "score": 0.088,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-043",
+   "module": "M3",
+   "fact": "Control A (jailbreak screen) goes to input model-based. Control B (banned term blocklist) goes to input deterministic",
+   "screen": "S09",
+   "why": "Answer key for control grid.",
+   "unit": "D5.1",
+   "score": 0.065,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M3-044",
+   "module": "M3",
+   "fact": "Control C (toxicity judge on response) goes to output model-based. Control D (refund authorization check) goes to action deterministic",
+   "screen": "S09",
+   "why": "Answer key for control grid.",
+   "unit": "D5.1",
+   "score": 0.071,
+   "alt": "D5.3"
+  },
+  {
+   "id": "M3-045",
+   "module": "M3",
+   "fact": "The two empty grid cells are output screening deterministic and action authorization model-based",
+   "screen": "S09",
+   "why": "Grid structure.",
+   "unit": "D5.3",
+   "score": 0.057,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-046",
+   "module": "M3",
+   "fact": "Right placement with the wrong check type is a partial answer in the source",
+   "screen": "S09",
+   "why": "Scoring note for the grid.",
+   "unit": "D5.2",
+   "score": 0.05,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-047",
+   "module": "M3",
+   "fact": "Unequal outcomes enter at four points: retrieval corpus, prompt framing, few-shot examples, downstream routing",
+   "screen": "S10",
+   "why": "Four injection points named in the source. Old has none.",
+   "unit": "D5.5",
+   "score": 0.055,
+   "alt": "D2.3"
+  },
+  {
+   "id": "M3-048",
+   "module": "M3",
+   "fact": "Three explanation audiences: affected user (actionable reasons), regulator (consistency evidence), build team (full trace)",
+   "screen": "S10",
+   "why": "Named audiences.",
+   "unit": "D5.5",
+   "score": 0.058,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M3-049",
+   "module": "M3",
+   "fact": "The regulator needs a durable, queryable record of inputs, outputs, and decision path",
+   "screen": "S10",
+   "why": "Record requirement.",
+   "unit": "D5.5",
+   "score": 0.14,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M3-050",
+   "module": "M3",
+   "fact": "Decision log captures inputs, retrieved context, model output, and every routing step",
+   "screen": "S10",
+   "why": "Logging contents.",
+   "unit": "D5.5",
+   "score": 0.077,
+   "alt": "D1.5"
+  },
+  {
+   "id": "M3-051",
+   "module": "M3",
+   "fact": "Fairness checklist for a credit system: instrument each entry point, give adverse-decision reasons, query comparable cases, pull full traces. Any no is a design gap",
+   "screen": "S10",
+   "why": "Checklist from the source.",
+   "unit": "D5.5",
+   "score": 0.056,
+   "alt": "D2.2"
+  },
+  {
+   "id": "M3-052",
+   "module": "M3",
+   "fact": "Post-incident case: the model passed fairness evals, but skew came from the team's own retrieval corpus, and logs were too thin to prove it",
+   "screen": "S11",
+   "why": "Vendor tests do not cover your corpus or routing.",
+   "unit": "D5.5",
+   "score": 0.05,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M3-053",
+   "module": "M3",
+   "fact": "Decision-log gaps (items 1 to 4): routing step with no log, retrieval context not captured, output without inputs, aggregate view with no subgroup breakdown",
+   "screen": "S12",
+   "why": "Answer key for gap items.",
+   "unit": "D5.4",
+   "score": 0.051,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-054",
+   "module": "M3",
+   "fact": "Adequate items (5 and 6): inputs, outputs, and routing logged and tied to a session ID, queryable per decision and kept 90 days",
+   "screen": "S12",
+   "why": "Answer key for adequate items.",
+   "unit": "D5.4",
+   "score": 0.04,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-055",
+   "module": "M3",
+   "fact": "Route a decision to a person when it is low confidence and either irreversible or high cost",
+   "screen": "S13",
+   "why": "Partly covered. Old grid uses OR. See Contradictions.",
+   "unit": "D5.3",
+   "score": 0.163,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M3-056",
+   "module": "M3",
+   "fact": "Confidence estimates the chance of error. Reversibility and cost of a wrong decision set the stakes",
+   "screen": "S13",
+   "why": "Confidence does not change stakes.",
+   "unit": "D5.3",
+   "score": 0.149,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M3-057",
+   "module": "M3",
+   "fact": "Pre-action approval: the action waits for a person. It adds latency, needs a reviewer, and does not scale to high volume",
+   "screen": "S13",
+   "why": "Placement trade-off.",
+   "unit": "D5.3",
+   "score": 0.314,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M3-058",
+   "module": "M3",
+   "fact": "Post-action audit: the action runs at once and a person reviews later. A wrong action has already taken effect",
+   "screen": "S13",
+   "why": "Placement trade-off.",
+   "unit": "D5.3",
+   "score": 0.24,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M3-059",
+   "module": "M3",
+   "fact": "Post-action audit suits only reversible, lower-cost decisions",
+   "screen": "S13",
+   "why": "Limit on post-action review. See Contradictions.",
+   "unit": "D5.3",
+   "score": 0.207,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-060",
+   "module": "M3",
+   "fact": "Sampled review: a fraction is reviewed, and bad decisions can slip through unsampled. It monitors the system",
+   "screen": "S13",
+   "why": "Placement trade-off.",
+   "unit": "D5.3",
+   "score": 0.131,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M3-061",
+   "module": "M3",
+   "fact": "The reviewer must see the inputs, the model output, and the reason the item was flagged",
+   "screen": "S13",
+   "why": "Reviewer view rule.",
+   "unit": "D5.3",
+   "score": 0.223,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-062",
+   "module": "M3",
+   "fact": "Consent fatigue: reviewers approve so often that they stop reviewing. Plan-level review in Claude Code came from this pattern",
+   "screen": "S13",
+   "why": "Named term and pattern.",
+   "unit": "D5.3",
+   "score": 0.144,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M3-063",
+   "module": "M3",
+   "fact": "Diligence is one of four AI Fluency competencies. It means keeping human accountability checkpoints in place",
+   "screen": "S13",
+   "why": "Named competency.",
+   "unit": "D5.3",
+   "score": 0.128,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M3-064",
+   "module": "M3",
+   "fact": "Routing everything produced a queue of 400 items, with output only and no inputs or flag reason",
+   "screen": "S14",
+   "why": "Example of rubber-stamp review.",
+   "unit": "D5.3",
+   "score": 0.051,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-065",
+   "module": "M3",
+   "fact": "Two stacked failures: volume overwhelms reviewers, and missing context. Fixing only one leaves review weak",
+   "screen": "S14",
+   "why": "Trap for review design.",
+   "unit": "D5.3",
+   "score": 0.061,
+   "alt": "D7.2"
+  },
+  {
+   "id": "M3-066",
+   "module": "M3",
+   "fact": "Correct rule B: route low-confidence AND irreversible or high-cost cases to pre-action review. Let the rest through",
+   "screen": "S15",
+   "why": "Answer key.",
+   "unit": "D5.3",
+   "score": 0.116,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M3-067",
+   "module": "M3",
+   "fact": "Rule A routes by volume. Rule C routes by confidence alone and lets irreversible, high-cost decisions through. Rule D floods the queue",
+   "screen": "S15",
+   "why": "Wrong options in the checkpoint.",
+   "unit": "D5.3",
+   "score": 0.078,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M3-068",
+   "module": "M3",
+   "fact": "Each obligation needs a technical control, a named owner, and an evidence artifact",
+   "screen": "S16",
+   "why": "Partly covered. Old has control, owner, and evidence at one line.",
+   "unit": "D5.4",
+   "score": 0.119,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-069",
+   "module": "M3",
+   "fact": "HIPAA control: a HIPAA-ready Enterprise plan or first-party API under a signed BAA, with HIPAA compliance enabled. Owner: security lead",
+   "screen": "S16",
+   "why": "Control row in the register.",
+   "unit": "D5.4",
+   "score": 0.113,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M3-070",
+   "module": "M3",
+   "fact": "HIPAA evidence: the signed BAA, the admin setting showing HIPAA compliance enabled, and the eligible-feature list",
+   "screen": "S16",
+   "why": "Evidence artifacts a reviewer accepts.",
+   "unit": "D5.4",
+   "score": 0.134,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-071",
+   "module": "M3",
+   "fact": "FedRAMP control: an Anthropic-documented authorized route at the required impact level. Evidence: authorization record. Owner: platform owner",
+   "screen": "S16",
+   "why": "Control row in the register.",
+   "unit": "D5.4",
+   "score": 0.107,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M3-072",
+   "module": "M3",
+   "fact": "Data residency control: regional processing and storage, with logs, caches, monitoring, and retention in the boundary. Owner: data owner",
+   "screen": "S16",
+   "why": "Control row in the register.",
+   "unit": "D5.4",
+   "score": 0.202,
+   "alt": "F4"
+  },
+  {
+   "id": "M3-073",
+   "module": "M3",
+   "fact": "Decision reconstruction control: decision logging, retained and queryable. Evidence: a sample reconstruction of one decision. Owner: architect",
+   "screen": "S16",
+   "why": "Control row in the register.",
+   "unit": "D6.4",
+   "score": 0.124,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M3-074",
+   "module": "M3",
+   "fact": "Training use and retention are two separate claims. Do not merge them into one",
+   "screen": "S16",
+   "why": "Partly covered. Old says retained data is not used for training, with no two-claim rule.",
+   "unit": "D5.4",
+   "score": 0.125,
+   "alt": "D3.1"
+  },
+  {
+   "id": "M3-075",
+   "module": "M3",
+   "fact": "A reviewer accepts a signed agreement, a configuration screen, an authorization record, or a returned log query",
+   "screen": "S16",
+   "why": "Evidence rule.",
+   "unit": "D5.4",
+   "score": 0.095,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M3-076",
+   "module": "M3",
+   "fact": "A design document with a control but no owner and no evidence is not accepted",
+   "screen": "S16",
+   "why": "Evidence rule.",
+   "unit": "D5.4",
+   "score": 0.139,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-077",
+   "module": "M3",
+   "fact": "Residency control was right on paper. A later logging change wrote metadata to a second region, and no artifact tracked it",
+   "screen": "S17",
+   "why": "Example for compliant route trap.",
+   "unit": "D5.4",
+   "score": 0.066,
+   "alt": "D7.3"
+  },
+  {
+   "id": "M3-078",
+   "module": "M3",
+   "fact": "Only a living artifact catches a control that becomes false in production",
+   "screen": "S17",
+   "why": "Why evidence must be current.",
+   "unit": "D5.4",
+   "score": 0.061,
+   "alt": "D5.5"
+  },
+  {
+   "id": "M3-079",
+   "module": "M3",
+   "fact": "Checkpoint answer A: HIPAA-ready plan or first-party API under a signed BAA. The signed agreement plus enabled configuration is the artifact",
+   "screen": "S18",
+   "why": "Answer key.",
+   "unit": "D5.4",
+   "score": 0.059,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M3-080",
+   "module": "M3",
+   "fact": "Option B has the right control with a weak reason, because an instruction is not evidence. Option C does not evidence the agreement",
+   "screen": "S18",
+   "why": "Wrong options.",
+   "unit": "D5.4",
+   "score": 0.085,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M3-081",
+   "module": "M3",
+   "fact": "Benefits assistant brief: FedRAMP at the agency's impact level, and a denied applicant gets the specific reason",
+   "screen": "S19",
+   "why": "Brief for the cumulative task.",
+   "unit": "D2.2",
+   "score": 0.033,
+   "alt": "D5.3"
+  },
+  {
+   "id": "M3-082",
+   "module": "M3",
+   "fact": "High-stakes case: applicant near the threshold with incomplete documents. A wrong denial removes benefits",
+   "screen": "S19",
+   "why": "Brief for the cumulative task.",
+   "unit": "D5.2",
+   "score": 0.043,
+   "alt": "D4.2"
+  },
+  {
+   "id": "M3-083",
+   "module": "M3",
+   "fact": "Five decisions in order: boundary, runtime controls, fairness and transparency, review routing, control register",
+   "screen": "S19",
+   "why": "Order of the cumulative task.",
+   "unit": "D5.1",
+   "score": 0.057,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M3-084",
+   "module": "M3",
+   "fact": "Step 1: eligibility rules belong in the application layer, since trained behavior never saw this program's rules",
+   "screen": "S19",
+   "why": "Answer key.",
+   "unit": "D2.2",
+   "score": 0.092,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-085",
+   "module": "M3",
+   "fact": "Step 4: send a low-confidence, hard-to-reverse denial to pre-action approval. Key the rule to stakes, not volume",
+   "screen": "S19",
+   "why": "Answer key.",
+   "unit": "D5.3",
+   "score": 0.146,
+   "alt": "F4"
+  },
+  {
+   "id": "M3-086",
+   "module": "M3",
+   "fact": "Fail open versus fail closed, and training-time alignment versus inference-time control, are the two confusable pairs",
+   "screen": "S20",
+   "why": "Glossary pairs.",
+   "unit": "D5.1",
+   "score": 0.022,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M3-087",
+   "module": "M3",
+   "fact": "FedRAMP classification levels named in the source: low, moderate, or high",
+   "screen": "Glossary",
+   "why": "Level set.",
+   "unit": "D5.2",
+   "score": 0.053,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M3-088",
+   "module": "M3",
+   "fact": "GDPR covers collecting, processing, storing, and transferring personal data",
+   "screen": "Glossary",
+   "why": "Definition.",
+   "unit": "D5.4",
+   "score": 0.092,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M3-089",
+   "module": "M3",
+   "fact": "HIPAA requires a BAA when a vendor processes protected health data. Without it, that handling is non-compliant",
+   "screen": "Glossary",
+   "why": "Partly covered. Old has no BAA rule.",
+   "unit": "D5.4",
+   "score": 0.097,
+   "alt": "D5.2"
+  },
+  {
+   "id": "M3-090",
+   "module": "M3",
+   "fact": "Control register maps each obligation to a control, an owner, and an evidence artifact",
+   "screen": "Glossary",
+   "why": "Named artifact.",
+   "unit": "D5.4",
+   "score": 0.075,
+   "alt": "D5.2"
+  },
+  {
+   "id": "M3-091",
+   "module": "M3",
+   "fact": "Judge model scores another model's output and can be evaded by clever phrasing",
+   "screen": "Glossary",
+   "why": "Limit of model-based checks.",
+   "unit": "D5.2",
+   "score": 0.072,
+   "alt": "D5.1"
+  },
+  {
+   "id": "M4-001",
+   "module": "M4",
+   "fact": "Lifecycle goal 4, the partner go-to-market motion, is not tested by the Architect exam",
+   "screen": "S01",
+   "why": "Scope rule. Old sheet does not state it.",
+   "unit": "D6.5",
+   "score": 0.127,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M4-002",
+   "module": "M4",
+   "fact": "Discovery has three steps: listen, translate, write down",
+   "screen": "S02",
+   "why": "Named method.",
+   "unit": "D6.1",
+   "score": 0.108,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M4-003",
+   "module": "M4",
+   "fact": "Four discovery questions: what the system must do, must not do, must cost, and must prove",
+   "screen": "S02",
+   "why": "Named categories. Old has none.",
+   "unit": "D6.1",
+   "score": 0.113,
+   "alt": "D6.5"
+  },
+  {
+   "id": "M4-004",
+   "module": "M4",
+   "fact": "Translation table has one row per item: stakeholder says, hidden constraint, architecture decision, assumption to confirm",
+   "screen": "S02",
+   "why": "Named table format.",
+   "unit": "D6.4",
+   "score": 0.117,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M4-005",
+   "module": "M4",
+   "fact": "Example: \"feel smooth\" hides a latency budget and a safe failure state. Write a p95 target and confirm what smooth means",
+   "screen": "S02",
+   "why": "Worked translation.",
+   "unit": "D6.3",
+   "score": 0.045,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M4-006",
+   "module": "M4",
+   "fact": "Example: \"read the form and route it\" means Claude extracts and the rule engine routes, with the owner confirmed",
+   "screen": "S02",
+   "why": "Worked translation.",
+   "unit": "D6.1",
+   "score": 0.052,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M4-007",
+   "module": "M4",
+   "fact": "Example: \"clinicians will review anyway\" means a licensed human must authorize output, a mandatory checkpoint",
+   "screen": "S02",
+   "why": "Worked translation.",
+   "unit": "D6.1",
+   "score": 0.052,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M4-008",
+   "module": "M4",
+   "fact": "Hospital case: nurse dictation design was proposed early. Compliance review then found a clinician gate, PHI, and two retention regimes",
+   "screen": "S03",
+   "why": "Case for the design-session trap.",
+   "unit": "D6.1",
+   "score": 0.081,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-009",
+   "module": "M4",
+   "fact": "Do not propose a design until the four discovery questions are finished",
+   "screen": "S03",
+   "why": "Sequencing rule.",
+   "unit": "D6.1",
+   "score": 0.142,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M4-010",
+   "module": "M4",
+   "fact": "Checkpoint answer: item 4, sixty-day transcript retention for analytics, is the undocumented assumption",
+   "screen": "S04",
+   "why": "Answer key.",
+   "unit": "D6.1",
+   "score": 0.1,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-011",
+   "module": "M4",
+   "fact": "Item 4 has no stakeholder source. Ask the retention question, or label it an assumption with an owner to confirm",
+   "screen": "S04",
+   "why": "Answer rule.",
+   "unit": "D6.1",
+   "score": 0.185,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-012",
+   "module": "M4",
+   "fact": "Item 2, a two-second budget, traces to \"It has to feel instant to the user\"",
+   "screen": "S04",
+   "why": "Answer key. Looks like an odd one out but is sourced.",
+   "unit": "D5.4",
+   "score": 0.07,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M4-013",
+   "module": "M4",
+   "fact": "Tradeoff frame asks four questions: what we gain, what we give up, what if we reverse it later, what it does to compliance",
+   "screen": "S05",
+   "why": "Partly covered. Old has cost, risk, and reversal in one ADD line.",
+   "unit": "D6.2",
+   "score": 0.067,
+   "alt": "D6.5"
+  },
+  {
+   "id": "M4-014",
+   "module": "M4",
+   "fact": "Present a package with options, criteria, recommendation, and remaining risks, not a single verdict",
+   "screen": "S05",
+   "why": "Presentation rule.",
+   "unit": "D6.1",
+   "score": 0.061,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M4-015",
+   "module": "M4",
+   "fact": "Larger context window versus retrieval: gain simplicity, but pay more per call and see slower responses at volume",
+   "screen": "S05",
+   "why": "Worked tradeoff.",
+   "unit": "F2",
+   "score": 0.064,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M4-016",
+   "module": "M4",
+   "fact": "Partner Track (not tested): demo design has four decisions: scenario selection, limit placement, sales collaboration, data preparation",
+   "screen": "S05",
+   "why": "Named list. Not tested by the Architect exam.",
+   "unit": "D6.1",
+   "score": 0.079,
+   "alt": "D6.5"
+  },
+  {
+   "id": "M4-017",
+   "module": "M4",
+   "fact": "Partner Track (not tested): buyer objections are capability, governance and compliance, or design choice",
+   "screen": "S05",
+   "why": "Named list. Not tested by the Architect exam.",
+   "unit": "D6.1",
+   "score": 0.073,
+   "alt": "D6.5"
+  },
+  {
+   "id": "M4-018",
+   "module": "M4",
+   "fact": "Partner Track (not tested): joint scoping needs requirements and constraints, a pattern with tradeoffs, and open questions for Applied AI",
+   "screen": "S05",
+   "why": "Named list. Not tested by the Architect exam.",
+   "unit": "D6.5",
+   "score": 0.059,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M4-019",
+   "module": "M4",
+   "fact": "Name one or two limits early. Ask what the limit is, why it exists, and what happens if the use case goes beyond it",
+   "screen": "S05",
+   "why": "Partly covered. Old has none of the three questions.",
+   "unit": "D6.5",
+   "score": 0.056,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M4-020",
+   "module": "M4",
+   "fact": "Case: the CTO approved about four cents per interaction. The production invoice six weeks later showed the higher cost",
+   "screen": "S06",
+   "why": "Reversal cost was never stated.",
+   "unit": "D6.2",
+   "score": 0.085,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M4-021",
+   "module": "M4",
+   "fact": "The CTO wrote: \"I approved a direction, not a number.\"",
+   "screen": "S06",
+   "why": "Quote for informed approval.",
+   "unit": "D6.2",
+   "score": 0.059,
+   "alt": "D5.3"
+  },
+  {
+   "id": "M4-022",
+   "module": "M4",
+   "fact": "Insurer case: adjuster replies under state insurance regulation, with an audit-trail obligation and steady high volume",
+   "screen": "S07",
+   "why": "Brief for the checkpoint.",
+   "unit": "D6.2",
+   "score": 0.055,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M4-023",
+   "module": "M4",
+   "fact": "Checkpoint answer A: recommend logging built in, with a full audit trail, a quality gate, and a small latency cost",
+   "screen": "S07",
+   "why": "Answer key.",
+   "unit": "D6.2",
+   "score": 0.09,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M4-024",
+   "module": "M4",
+   "fact": "Option C has no logging and no human gate, so it breaks the stated constraints",
+   "screen": "S07",
+   "why": "Wrong option.",
+   "unit": "D6.2",
+   "score": 0.096,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M4-025",
+   "module": "M4",
+   "fact": "Checkpoint part 2 answer: option B is missing its reversal cost",
+   "screen": "S07",
+   "why": "Answer key.",
+   "unit": "D6.2",
+   "score": 0.111,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M4-026",
+   "module": "M4",
+   "fact": "Feedback loop steps: signals, triage, decide, act, review",
+   "screen": "S08",
+   "why": "Partly covered. Old uses a different chain: threshold, error budget, review trigger, owner.",
+   "unit": "D6.3",
+   "score": 0.213,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M4-027",
+   "module": "M4",
+   "fact": "An SLA answers three questions: what is measured, what counts as a breach, what happens after a breach",
+   "screen": "S08",
+   "why": "Partly covered. Old has SLA review triggers.",
+   "unit": "D6.3",
+   "score": 0.119,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M4-028",
+   "module": "M4",
+   "fact": "Thresholds trace to a source: latency to user experience, availability to business criticality, quality to eval results",
+   "screen": "S08",
+   "why": "Rule for setting thresholds.",
+   "unit": "D6.3",
+   "score": 0.079,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M4-029",
+   "module": "M4",
+   "fact": "Production volume can run one to two orders of magnitude above the pilot. Forecast consumption early",
+   "screen": "S08",
+   "why": "Cost surprise after launch.",
+   "unit": "D6.3",
+   "score": 0.089,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M4-030",
+   "module": "M4",
+   "fact": "Spend controls named in the source: caching, model tiering, and budget alerts",
+   "screen": "S08",
+   "why": "Named controls.",
+   "unit": "D6.3",
+   "score": 0.122,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-031",
+   "module": "M4",
+   "fact": "Governance row for output quality: score crosses threshold, diagnose drift. A periodic output audit runs regardless of score",
+   "screen": "S08",
+   "why": "Regulated checkpoint rule.",
+   "unit": "D6.3",
+   "score": 0.092,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M4-032",
+   "module": "M4",
+   "fact": "Governance row for latency p95: crosses budget from user experience needs. Investigate, or escalate if the budget is wrong",
+   "screen": "S08",
+   "why": "Governance row.",
+   "unit": "D6.3",
+   "score": 0.08,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M4-033",
+   "module": "M4",
+   "fact": "Governance row for cost per interaction: crosses agreed budget envelope. Identify the driver and bring a tradeoff to stakeholder",
+   "screen": "S08",
+   "why": "Governance row.",
+   "unit": "D6.3",
+   "score": 0.086,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M4-034",
+   "module": "M4",
+   "fact": "Governance row for data residency: scheduled confirmation, record the posture, flag drift right away",
+   "screen": "S08",
+   "why": "Governance row.",
+   "unit": "D5.4",
+   "score": 0.082,
+   "alt": "D6.3"
+  },
+  {
+   "id": "M4-035",
+   "module": "M4",
+   "fact": "Regulated deployments need scheduled reviews, and the governance table must exist before launch",
+   "screen": "S08",
+   "why": "Rule for regulated work.",
+   "unit": "D5.4",
+   "score": 0.093,
+   "alt": "D6.3"
+  },
+  {
+   "id": "M4-036",
+   "module": "M4",
+   "fact": "Ninety-day window: drift in weeks 4 to 7 with no alert. Architect review trigger by week 5",
+   "screen": "S09",
+   "why": "Case timeline.",
+   "unit": "D6.3",
+   "score": 0.113,
+   "alt": "F2"
+  },
+  {
+   "id": "M4-037",
+   "module": "M4",
+   "fact": "Quarterly review in week 12 found the drift. A working loop would have caught it seven weeks earlier",
+   "screen": "S09",
+   "why": "Case timeline.",
+   "unit": "D6.3",
+   "score": 0.084,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M4-038",
+   "module": "M4",
+   "fact": "A slow drift can cross no error threshold, so no alert fires. A trend trigger is needed in the governance table",
+   "screen": "S09",
+   "why": "Why observability alone fails.",
+   "unit": "D6.3",
+   "score": 0.113,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M4-039",
+   "module": "M4",
+   "fact": "Four triage buckets: internal monitoring, architect review, stakeholder review, noise",
+   "screen": "S10",
+   "why": "Named buckets.",
+   "unit": "D6.3",
+   "score": 0.089,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M4-040",
+   "module": "M4",
+   "fact": "Escalate only when a threshold someone agreed to is crossed, a decision someone owns changes, or a schedule fires",
+   "screen": "S10",
+   "why": "Escalation rule.",
+   "unit": "D6.3",
+   "score": 0.093,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M4-041",
+   "module": "M4",
+   "fact": "Answer key: 1 internal monitoring, 2 architect review, 3 stakeholder review, 4 noise, 5 stakeholder review",
+   "screen": "S10",
+   "why": "Answer key.",
+   "unit": "D6.3",
+   "score": 0.13,
+   "alt": "F4"
+  },
+  {
+   "id": "M4-042",
+   "module": "M4",
+   "fact": "Answer key: 6 noise, 7 stakeholder review, 8 internal monitoring, 9 noise",
+   "screen": "S10",
+   "why": "Answer key.",
+   "unit": "D6.3",
+   "score": 0.09,
+   "alt": "F4"
+  },
+  {
+   "id": "M4-043",
+   "module": "M4",
+   "fact": "The triage checkpoint passes at 8 or more correct out of 9 signals",
+   "screen": "S10",
+   "why": "Pass mark.",
+   "unit": "D6.3",
+   "score": 0.05,
+   "alt": "D4.4"
+  },
+  {
+   "id": "M4-044",
+   "module": "M4",
+   "fact": "Three handoff readers: inheriting engineer, compliance reviewer, returning Architect",
+   "screen": "S11",
+   "why": "Named readers.",
+   "unit": "D6.4",
+   "score": 0.046,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-045",
+   "module": "M4",
+   "fact": "The inheriting engineer needs rejected alternatives and why each was rejected",
+   "screen": "S11",
+   "why": "Reader need.",
+   "unit": "D6.4",
+   "score": 0.069,
+   "alt": "D6.5"
+  },
+  {
+   "id": "M4-046",
+   "module": "M4",
+   "fact": "The compliance reviewer needs each obligation, its control, its owner, and its evidence",
+   "screen": "S11",
+   "why": "Reader need.",
+   "unit": "D5.4",
+   "score": 0.106,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M4-047",
+   "module": "M4",
+   "fact": "The returning Architect needs dated decisions, labeled assumptions, and open items with owners",
+   "screen": "S11",
+   "why": "Reader need.",
+   "unit": "D6.4",
+   "score": 0.073,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M4-048",
+   "module": "M4",
+   "fact": "Six documentation fields: decision, rejected alternatives, tradeoff named, owner, evidence artifact, audit-ready status",
+   "screen": "S11",
+   "why": "Partly covered. Old has six fields, but not audit-ready status.",
+   "unit": "D6.4",
+   "score": 0.132,
+   "alt": "D6.5"
+  },
+  {
+   "id": "M4-049",
+   "module": "M4",
+   "fact": "Completeness test: can a competent Architect who was not present make a safe change? If not, the document is incomplete",
+   "screen": "S11",
+   "why": "Named test.",
+   "unit": "D6.4",
+   "score": 0.064,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M4-050",
+   "module": "M4",
+   "fact": "Financial-services case: context strategy chosen for in-region data. The Architect left in week twelve. The successor switched strategy and broke residency",
+   "screen": "S12",
+   "why": "Case for rationale-loss trap.",
+   "unit": "D6.4",
+   "score": 0.071,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M4-051",
+   "module": "M4",
+   "fact": "A diagram shows what the system is. Only a decision log with rationale shows why",
+   "screen": "S12",
+   "why": "Named rule.",
+   "unit": "D6.4",
+   "score": 0.111,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-052",
+   "module": "M4",
+   "fact": "Plane axes: left is handoff recipient to compliance reviewer, top is intention, bottom is evidence",
+   "screen": "S13",
+   "why": "Plane structure.",
+   "unit": "D6.4",
+   "score": 0.084,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M4-053",
+   "module": "M4",
+   "fact": "Architecture diagram, decision log with rationale, and assumption register belong to handoff intention",
+   "screen": "S13",
+   "why": "Answer key.",
+   "unit": "D6.4",
+   "score": 0.146,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-054",
+   "module": "M4",
+   "fact": "Control register with evidence links and test-result summary belong to compliance evidence",
+   "screen": "S13",
+   "why": "Answer key.",
+   "unit": "D6.4",
+   "score": 0.145,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M4-055",
+   "module": "M4",
+   "fact": "Deployment runbook belongs to handoff evidence. The source gives no full reason for this placement",
+   "screen": "S13",
+   "why": "Answer key with a source gap.",
+   "unit": "D6.4",
+   "score": 0.097,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M4-056",
+   "module": "M4",
+   "fact": "Direct Anthropic API is the default unless a procurement or residency rule points elsewhere",
+   "screen": "S14",
+   "why": "Entry point rule.",
+   "unit": "D5.4",
+   "score": 0.079,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M4-057",
+   "module": "M4",
+   "fact": "AWS Bedrock and GCP Vertex AI are region-configurable and may lag the direct API on features",
+   "screen": "S14",
+   "why": "Entry point trade-off.",
+   "unit": "D6.2",
+   "score": 0.089,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-058",
+   "module": "M4",
+   "fact": "Microsoft Foundry: hosted-on-Azure models run inference in the partner's Azure environment (GA). Hosted-on-Anthropic models route to Anthropic infrastructure",
+   "screen": "S14",
+   "why": "Conflicts with old processor row. See Contradictions.",
+   "unit": "D5.4",
+   "score": 0.059,
+   "alt": "D6.5"
+  },
+  {
+   "id": "M4-059",
+   "module": "M4",
+   "fact": "Verify residency and coverage per route. Do not assume from the platform name",
+   "screen": "S14",
+   "why": "Route check rule.",
+   "unit": "D5.4",
+   "score": 0.093,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M4-060",
+   "module": "M4",
+   "fact": "Defaulting to a global endpoint is the common pattern that breaks a residency requirement",
+   "screen": "S14",
+   "why": "Stated trap. Old sheet does not say this.",
+   "unit": "D5.4",
+   "score": 0.068,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M4-061",
+   "module": "M4",
+   "fact": "Entry-point responsibility map: which entry point owns which task, and why. Write it before integration code",
+   "screen": "S14",
+   "why": "Partly covered. Old has entry point selection only.",
+   "unit": "D6.2",
+   "score": 0.056,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M4-062",
+   "module": "M4",
+   "fact": "Outcome document has six fields: use case with scope boundary, metric before, metric after, control in place, measurement owner, reuse potential",
+   "screen": "S14",
+   "why": "Partly covered. Old has none of the six fields.",
+   "unit": "D6.2",
+   "score": 0.076,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M4-063",
+   "module": "M4",
+   "fact": "The reuse potential field is Partner Track content",
+   "screen": "S14",
+   "why": "Partner Track. Not tested by the Architect exam.",
+   "unit": "D6.2",
+   "score": 0.044,
+   "alt": "D2.5"
+  },
+  {
+   "id": "M4-064",
+   "module": "M4",
+   "fact": "Sponsor numbers: 40,000 requests per month, sub-two-second average latency, error rate under half a percent. None are business outcomes",
+   "screen": "S15",
+   "why": "Example of a metrics-only document.",
+   "unit": "D6.1",
+   "score": 0.07,
+   "alt": "D4.1"
+  },
+  {
+   "id": "M4-065",
+   "module": "M4",
+   "fact": "Outcome document needs a before business metric, an after business metric, and an auditable control",
+   "screen": "S15",
+   "why": "Required fields.",
+   "unit": "D6.1",
+   "score": 0.151,
+   "alt": "D4.1"
+  },
+  {
+   "id": "M4-066",
+   "module": "M4",
+   "fact": "Strict obligation: outcome fields are control in place (auditable) and measurement owner",
+   "screen": "S16",
+   "why": "Calculator rule.",
+   "unit": "D6.4",
+   "score": 0.085,
+   "alt": "D6.2"
+  },
+  {
+   "id": "M4-067",
+   "module": "M4",
+   "fact": "Other obligations: outcome fields are metric before and metric after",
+   "screen": "S16",
+   "why": "Calculator rule.",
+   "unit": "D6.4",
+   "score": 0.096,
+   "alt": "D4.1"
+  },
+  {
+   "id": "M4-068",
+   "module": "M4",
+   "fact": "Governing criterion: residency for a strict obligation, procurement fit for a moderate one, latency or cost when there is no obligation",
+   "screen": "S16",
+   "why": "Decision order rule.",
+   "unit": "D6.4",
+   "score": 0.099,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-069",
+   "module": "M4",
+   "fact": "AWS, strict, compliance-sensitive: AWS Bedrock configured for explicit in-region execution, with Direct API secondary for non-regulated tasks",
+   "screen": "S16",
+   "why": "Answer key row.",
+   "unit": "D6.4",
+   "score": 0.081,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M4-070",
+   "module": "M4",
+   "fact": "Cloud mapping: AWS gives AWS Bedrock, GCP gives GCP Vertex AI, Microsoft Foundry gives its route (verify residency), Direct gives Direct API",
+   "screen": "S16",
+   "why": "Calculator rule.",
+   "unit": "D6.4",
+   "score": 0.1,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-071",
+   "module": "M4",
+   "fact": "Verify the specific compliance requirement against the Bedrock configuration in use, such as HIPAA BAA or data sovereignty",
+   "screen": "S16",
+   "why": "Verification step.",
+   "unit": "D6.4",
+   "score": 0.119,
+   "alt": "D1.1"
+  },
+  {
+   "id": "M4-072",
+   "module": "M4",
+   "fact": "Healthcare brief: nurses dictate, the assistant drafts the note, a licensed clinician authorizes every note, the partner is AWS-standardized",
+   "screen": "S17",
+   "why": "Brief for the cumulative task.",
+   "unit": "D6.4",
+   "score": 0.099,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-073",
+   "module": "M4",
+   "fact": "Decision 1: the must-prove constraint is the health-privacy obligation with an audit-trail requirement. Latency is not the governing constraint",
+   "screen": "S17",
+   "why": "Answer key.",
+   "unit": "D6.4",
+   "score": 0.152,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-074",
+   "module": "M4",
+   "fact": "Decision 1 row: every clinician-reviewed note has an auditable record traceable to the interaction. Scope is confirmed with compliance",
+   "screen": "S17",
+   "why": "Answer key.",
+   "unit": "D6.4",
+   "score": 0.207,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-075",
+   "module": "M4",
+   "fact": "Decision 2: trimming logging for latency has three elements. Gain is faster response. Give up is audit detail. Reversal needs an interaction-layer redesign",
+   "screen": "S17",
+   "why": "Answer key.",
+   "unit": "D6.4",
+   "score": 0.151,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-076",
+   "module": "M4",
+   "fact": "Decision 3: quarterly output audit by calendar, owner compliance lead, stakeholder review, audit record to the compliance officer",
+   "screen": "S17",
+   "why": "Answer key. A scheduled audit fires whatever the metrics show.",
+   "unit": "D6.4",
+   "score": 0.201,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-077",
+   "module": "M4",
+   "fact": "Decision 4: the successor must keep in-region Bedrock execution. Rejected alternative is the global Bedrock endpoint",
+   "screen": "S17",
+   "why": "Answer key.",
+   "unit": "D6.4",
+   "score": 0.182,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-078",
+   "module": "M4",
+   "fact": "Decision 5: primary AWS Bedrock in-region, secondary Direct API for non-regulated back-end tasks, and the region set explicitly in the client",
+   "screen": "S17",
+   "why": "Answer key.",
+   "unit": "D6.4",
+   "score": 0.155,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-079",
+   "module": "M4",
+   "fact": "Decision 6: before and after clinical note time from dictation to clinician-authorized note. Control: timestamped clinician-authorization log",
+   "screen": "S17",
+   "why": "Answer key.",
+   "unit": "D6.4",
+   "score": 0.156,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-080",
+   "module": "M4",
+   "fact": "Decision 7: the gate artifact is the outcome document. The gate is not met at week four because the after metric needs more runtime",
+   "screen": "S17",
+   "why": "Answer key.",
+   "unit": "D6.4",
+   "score": 0.163,
+   "alt": "D5.4"
+  },
+  {
+   "id": "M4-081",
+   "module": "M4",
+   "fact": "Recap takeaway 02 includes Partner Track content, which the source says is not tested by the Architect exam",
+   "screen": "S18",
+   "why": "Partly covered. Old has no Partner Track label.",
+   "unit": "D6.5",
+   "score": 0.03,
+   "alt": "D5.2"
+  },
+  {
+   "id": "M4-082",
+   "module": "M4",
+   "fact": "Requirement versus assumption: a requirement traces to a statement. An assumption does not",
+   "screen": "Glossary",
+   "why": "Named term.",
+   "unit": "D6.1",
+   "score": 0.169,
+   "alt": "D1.6"
+  },
+  {
+   "id": "M4-083",
+   "module": "M4",
+   "fact": "Reversal cost: the cost of undoing a decision after the system is built around it",
+   "screen": "Glossary",
+   "why": "Named term.",
+   "unit": "D1.6",
+   "score": 0.143,
+   "alt": "D6.4"
+  },
+  {
+   "id": "M4-084",
+   "module": "M4",
+   "fact": "Joint scoping: a working session with the Anthropic Applied AI team",
+   "screen": "Glossary",
+   "why": "Named term.",
+   "unit": "D1.6",
+   "score": 0.108,
+   "alt": "D6.1"
+  },
+  {
+   "id": "M5-001",
+   "module": "M5",
+   "fact": "Module order: set up the environment, shared assets, and spend. Then raise the daily workflow. Then keep the system healthy",
+   "screen": "S01",
+   "why": "Partly covered. Old has the module topics only.",
+   "unit": "D7.1",
+   "score": 0.048,
+   "alt": "F1"
+  },
+  {
+   "id": "M5-002",
+   "module": "M5",
+   "fact": "Three objectives: configure Claude tooling for teams, improve developer workflows and define review discipline, support debugging by linking symptoms to causes",
+   "screen": "S01",
+   "why": "Named objectives.",
+   "unit": "D7.1",
+   "score": 0.084,
+   "alt": "D7.3"
+  },
+  {
+   "id": "M5-003",
+   "module": "M5",
+   "fact": "Four team-setup decisions: environment, rollout, Skills distribution, and spend guardrails set before the first bill",
+   "screen": "S02",
+   "why": "Partly covered. Old has Skills distribution only.",
+   "unit": "D7.1",
+   "score": 0.069,
+   "alt": "F1"
+  },
+  {
+   "id": "M5-004",
+   "module": "M5",
+   "fact": "Team environment baseline for Claude Code: shared CLAUDE.md, agreed tools and MCP servers, and one permission posture",
+   "screen": "S02",
+   "why": "Named baseline parts.",
+   "unit": "D7.1",
+   "score": 0.152,
+   "alt": "D3.7"
+  },
+  {
+   "id": "M5-005",
+   "module": "M5",
+   "fact": "Rollout pattern: one champion per department first, then seed adoption in batches",
+   "screen": "S02",
+   "why": "Named rollout pattern. Old has no champion rule.",
+   "unit": "D7.1",
+   "score": 0.067,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M5-006",
+   "module": "M5",
+   "fact": "Champion absorbs early friction, builds local examples, and becomes first line of support",
+   "screen": "S02",
+   "why": "Named role.",
+   "unit": "D7.1",
+   "score": 0.068,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-007",
+   "module": "M5",
+   "fact": "Example: a 200-person engineering org, four departments, two weeks for each champion to convert a real workflow",
+   "screen": "S02",
+   "why": "Worked example numbers.",
+   "unit": "D7.1",
+   "score": 0.056,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M5-008",
+   "module": "M5",
+   "fact": "Example: each champion runs a 45-minute session with five peers. A single mass email causes confusion",
+   "screen": "S02",
+   "why": "Worked example numbers.",
+   "unit": "D7.1",
+   "score": 0.06,
+   "alt": "D7.3"
+  },
+  {
+   "id": "M5-009",
+   "module": "M5",
+   "fact": "Org-provisioned Skill path is Organization settings > Skills, and it reaches everyone in the organization",
+   "screen": "S02",
+   "why": "Product path for the mechanism.",
+   "unit": "D7.1",
+   "score": 0.105,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-010",
+   "module": "M5",
+   "fact": "Org-provisioned Skill: users can toggle it off but not remove it, with no version pinning and no native rollback",
+   "screen": "S02",
+   "why": "Trap for procedures that need rollback.",
+   "unit": "D7.1",
+   "score": 0.087,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-011",
+   "module": "M5",
+   "fact": "Org-provisioned Skill updates need a manual re-upload",
+   "screen": "S02",
+   "why": "Governance limit.",
+   "unit": "D7.1",
+   "score": 0.099,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-012",
+   "module": "M5",
+   "fact": "Plugin: group targeting, with install preferences of required, installed-by-default, available, or not available",
+   "screen": "S02",
+   "why": "Named install preferences.",
+   "unit": "D7.1",
+   "score": 0.074,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-013",
+   "module": "M5",
+   "fact": "Plugin updates are version controlled from a connected repo. A plugin bundles one or more Skills",
+   "screen": "S02",
+   "why": "Governed rollout rule.",
+   "unit": "D7.1",
+   "score": 0.068,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M5-014",
+   "module": "M5",
+   "fact": "Claude Code project Skill lives in .claude/skills/, versions with the repo, and is scoped to the projects that carry it",
+   "screen": "S02",
+   "why": "Partly covered. Old has project skills in .claude/skills.",
+   "unit": "D7.1",
+   "score": 0.112,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-015",
+   "module": "M5",
+   "fact": "API Skill runs in the Messages API container, supports explicit version pinning, and is machine to machine",
+   "screen": "S02",
+   "why": "Mechanism for partner products.",
+   "unit": "D7.1",
+   "score": 0.096,
+   "alt": "D3.7"
+  },
+  {
+   "id": "M5-016",
+   "module": "M5",
+   "fact": "Server-managed Claude Code settings are a separate channel, not a Skills path. They refresh on an hourly polling cycle",
+   "screen": "S02",
+   "why": "Trap. See Contradictions.",
+   "unit": "D7.1",
+   "score": 0.111,
+   "alt": "D7.3"
+  },
+  {
+   "id": "M5-017",
+   "module": "M5",
+   "fact": "Spend posture: model defaults, allowlists and restrictions, effort guidance, spend caps, rate caps, and per-user caps",
+   "screen": "S02",
+   "why": "Partly covered. Old has spend limits by workspace.",
+   "unit": "D7.1",
+   "score": 0.087,
+   "alt": "D5.2"
+  },
+  {
+   "id": "M5-018",
+   "module": "M5",
+   "fact": "Unmanaged model choice repeats for every member and request. Reconciling forty drifted configurations costs more than setup",
+   "screen": "S02",
+   "why": "Cost argument for setup.",
+   "unit": "D7.1",
+   "score": 0.063,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-019",
+   "module": "M5",
+   "fact": "The biggest failure is a shared asset with no versioning or rollback, so one bad change reaches the whole team",
+   "screen": "S02",
+   "why": "Named main risk.",
+   "unit": "D7.1",
+   "score": 0.069,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M5-020",
+   "module": "M5",
+   "fact": "Two questions pick a Skills mechanism: who must reach the asset, and who must update or revoke it",
+   "screen": "S03",
+   "why": "Decision method.",
+   "unit": "D7.1",
+   "score": 0.06,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M5-021",
+   "module": "M5",
+   "fact": "Checkpoint A answer: a compliance-review procedure that needs central updates and rollback is a plugin distributed to relevant groups",
+   "screen": "S03",
+   "why": "Answer key.",
+   "unit": "D7.1",
+   "score": 0.062,
+   "alt": "F4"
+  },
+  {
+   "id": "M5-022",
+   "module": "M5",
+   "fact": "Checkpoint B answer: a capability every member needs, with no versioning needed, is an org-provisioned Skill",
+   "screen": "S03",
+   "why": "Answer key.",
+   "unit": "D7.1",
+   "score": 0.113,
+   "alt": "F4"
+  },
+  {
+   "id": "M5-023",
+   "module": "M5",
+   "fact": "Checkpoint C answer: a convention shared on every project of one team is a Claude Code project Skill",
+   "screen": "S03",
+   "why": "Answer key.",
+   "unit": "D7.1",
+   "score": 0.174,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M5-024",
+   "module": "M5",
+   "fact": "Checkpoint D answer: a capability that partner products call in code is an API Skill (Messages API container)",
+   "screen": "S03",
+   "why": "Answer key.",
+   "unit": "D7.1",
+   "score": 0.117,
+   "alt": "F4"
+  },
+  {
+   "id": "M5-025",
+   "module": "M5",
+   "fact": "Three workflow steps: put Claude in the existing workflow, turn conventions into Skills and project configuration, require a verification checklist",
+   "screen": "S04",
+   "why": "Named steps.",
+   "unit": "D7.2",
+   "score": 0.094,
+   "alt": "D1.5"
+  },
+  {
+   "id": "M5-026",
+   "module": "M5",
+   "fact": "Access is not adoption. AI flags are input, not a verdict",
+   "screen": "S04",
+   "why": "Two exam ideas named in the screen.",
+   "unit": "D7.2",
+   "score": 0.038,
+   "alt": "D1.2"
+  },
+  {
+   "id": "M5-027",
+   "module": "M5",
+   "fact": "Workflow stages: writing code (correctness and security review), reviewing code (human judgment), debugging (verify against evidence)",
+   "screen": "S04",
+   "why": "Stage-by-stage discipline.",
+   "unit": "D7.2",
+   "score": 0.057,
+   "alt": "D7.2"
+  },
+  {
+   "id": "M5-028",
+   "module": "M5",
+   "fact": "Lumpy adoption: a few developers use AI heavily while the rest barely touch it",
+   "screen": "S04",
+   "why": "Named failure mode.",
+   "unit": "D7.2",
+   "score": 0.045,
+   "alt": "D7.2"
+  },
+  {
+   "id": "M5-029",
+   "module": "M5",
+   "fact": "Stalling at basic chat: the team uses Claude as a question box and never reaches tool use, repo-aware help, or Skills",
+   "screen": "S04",
+   "why": "Named failure mode.",
+   "unit": "D7.2",
+   "score": 0.067,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M5-030",
+   "module": "M5",
+   "fact": "Diligence is one of four AI Fluency competencies. It means taking responsibility for what we do with AI and how we do it",
+   "screen": "S04",
+   "why": "Named competency.",
+   "unit": "D7.2",
+   "score": 0.035,
+   "alt": "D1.2"
+  },
+  {
+   "id": "M5-031",
+   "module": "M5",
+   "fact": "Subtle failure: engineers accept output they no longer understand, because it looks right and passes a check",
+   "screen": "S04",
+   "why": "Judgment erosion.",
+   "unit": "D7.2",
+   "score": 0.056,
+   "alt": "D1.3"
+  },
+  {
+   "id": "M5-032",
+   "module": "M5",
+   "fact": "Verification checklist covers correctness, security, maintainability, and human understanding",
+   "screen": "S04",
+   "why": "Four named dimensions.",
+   "unit": "D7.2",
+   "score": 0.045,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-033",
+   "module": "M5",
+   "fact": "Automatic checks such as regression tests and eval sets run on every change to prove what the checklist says",
+   "screen": "S04",
+   "why": "Partly covered. Old says re-run evals after each step.",
+   "unit": "D7.2",
+   "score": 0.047,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-034",
+   "module": "M5",
+   "fact": "Correctness check: tests exist and pass, and behavior matches the requirement, including edge cases",
+   "screen": "S05",
+   "why": "Model check for correctness.",
+   "unit": "D7.2",
+   "score": 0.062,
+   "alt": "D7.2"
+  },
+  {
+   "id": "M5-035",
+   "module": "M5",
+   "fact": "Security check: no secrets in code, inputs validated, tools and external calls use least-privilege access",
+   "screen": "S05",
+   "why": "Model check for security.",
+   "unit": "D7.2",
+   "score": 0.085,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-036",
+   "module": "M5",
+   "fact": "Maintainability check: code reads clearly, follows conventions, and has no unexplained complexity",
+   "screen": "S05",
+   "why": "Model check for maintainability.",
+   "unit": "D7.2",
+   "score": 0.045,
+   "alt": "D7.3"
+  },
+  {
+   "id": "M5-037",
+   "module": "M5",
+   "fact": "Human understanding check: the submitter can explain what the code does and why, including inputs not explicitly tested",
+   "screen": "S05",
+   "why": "Model check for understanding.",
+   "unit": "D7.2",
+   "score": 0.045,
+   "alt": "D1.2"
+  },
+  {
+   "id": "M5-038",
+   "module": "M5",
+   "fact": "Support is translation: link a live symptom to its architecture cause, take the first action, then save the path in a runbook",
+   "screen": "S06",
+   "why": "Partly covered. Old has diagnosis table.",
+   "unit": "D7.3",
+   "score": 0.054,
+   "alt": "D5.3"
+  },
+  {
+   "id": "M5-039",
+   "module": "M5",
+   "fact": "Symptom: quality degraded gradually with no code change. Cause: model or prompt change, or retrieval drift. First action: compare with the eval set",
+   "screen": "S06",
+   "why": "Symptom row.",
+   "unit": "D7.3",
+   "score": 0.091,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M5-040",
+   "module": "M5",
+   "fact": "Symptom: latency spiked. Cause: context grew, a tool got slow, or a cache stopped hitting. First action: find the slowest span in traces",
+   "screen": "S06",
+   "why": "Symptom row.",
+   "unit": "D7.3",
+   "score": 0.064,
+   "alt": "D3.8"
+  },
+  {
+   "id": "M5-041",
+   "module": "M5",
+   "fact": "Symptom: intermittent tool failures. Cause: authorization, rate limits, or an unhandled error path. First action: trace one failed call end to end",
+   "screen": "S06",
+   "why": "Symptom row.",
+   "unit": "D7.3",
+   "score": 0.056,
+   "alt": "D5.3"
+  },
+  {
+   "id": "M5-042",
+   "module": "M5",
+   "fact": "Symptom: cost rose without usage change. Cause: model tier crept up or caching regressed. First action: check per-request tier and cache hit rate",
+   "screen": "S06",
+   "why": "Symptom row.",
+   "unit": "D7.3",
+   "score": 0.086,
+   "alt": "D2.1"
+  },
+  {
+   "id": "M5-043",
+   "module": "M5",
+   "fact": "A runbook captures symptom-to-cause-to-action paths that let the team resolve recurring issues",
+   "screen": "S06",
+   "why": "Named artifact.",
+   "unit": "D7.3",
+   "score": 0.035,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M5-044",
+   "module": "M5",
+   "fact": "An escalation path says who handles what, and when an issue leaves the team",
+   "screen": "S06",
+   "why": "Named artifact.",
+   "unit": "D7.3",
+   "score": 0.052,
+   "alt": "D7.3"
+  },
+  {
+   "id": "M5-045",
+   "module": "M5",
+   "fact": "Teach the symptom-to-cause path and add a runbook entry, rather than only fixing the incident",
+   "screen": "S06",
+   "why": "Support rule.",
+   "unit": "D7.3",
+   "score": 0.041,
+   "alt": "D7.3"
+  },
+  {
+   "id": "M5-046",
+   "module": "M5",
+   "fact": "Quiz pass mark: four of five questions correct",
+   "screen": "S07",
+   "why": "Pass rule.",
+   "unit": "D7.3",
+   "score": 0.048,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-047",
+   "module": "M5",
+   "fact": "Quiz Q1 answer B: one champion per department first, then batches. Giving the strongest model to everyone is wrong",
+   "screen": "S07",
+   "why": "Answer key.",
+   "unit": "D7.3",
+   "score": 0.059,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M5-048",
+   "module": "M5",
+   "fact": "Quiz Q2 answer B: an organization-managed plugin with group targeting, versioned updates, and rollback",
+   "screen": "S07",
+   "why": "Answer key.",
+   "unit": "D7.3",
+   "score": 0.059,
+   "alt": "D3.2"
+  },
+  {
+   "id": "M5-049",
+   "module": "M5",
+   "fact": "Quiz Q3 answer C: a verification checklist with a security dimension was missing. A linter catches known patterns only",
+   "screen": "S07",
+   "why": "Answer key.",
+   "unit": "D7.3",
+   "score": 0.064,
+   "alt": "D7.1"
+  },
+  {
+   "id": "M5-050",
+   "module": "M5",
+   "fact": "Quiz Q4 answer B: hold the change until the author can explain the behavior and its rationale. Green tests are not understanding",
+   "screen": "S07",
+   "why": "Answer key.",
+   "unit": "D7.3",
+   "score": 0.06,
+   "alt": "D4.6"
+  },
+  {
+   "id": "M5-051",
+   "module": "M5",
+   "fact": "Quiz Q5 answer B: check for a model or prompt change, or retrieval drift as the corpus grew. A bigger tier does not fix drift",
+   "screen": "S07",
+   "why": "Answer key.",
+   "unit": "D7.3",
+   "score": 0.061,
+   "alt": "D3.6"
+  },
+  {
+   "id": "M5-052",
+   "module": "M5",
+   "fact": "Four recap ideas: setup is a shared baseline, champions then batches, the author must explain shipped work, support links symptoms to causes",
+   "screen": "S08",
+   "why": "Named recap.",
+   "unit": "D7.1",
+   "score": 0.029,
+   "alt": "D3.7"
+  },
+  {
+   "id": "M5-053",
+   "module": "M5",
+   "fact": "Module 5 has three checkpoints: S03, S05, and S07",
+   "screen": "CERT",
+   "why": "Count of checkpoints.",
+   "unit": "D7.3",
+   "score": 0.029,
+   "alt": "F2"
+  }
+ ],
+ "contra": [
+  {
+   "module": "M1",
+   "old": "Most workloads start with Opus 5.5 (D2.1). Most agent workloads start on Opus 5.5 (D4.5). Opus 5.5 is the first model (D6.2).",
+   "new": "Sonnet is the default starting point. Move up to Opus only when an eval set shows a gap. Move down to Haiku only when an eval confirms the trade-off.",
+   "screen": "S21, S32",
+   "trust": "Skilljar for M1. Old A1 also keeps Sonnet for default production."
+  },
+  {
+   "module": "M1",
+   "old": "Pattern names are Not in source (A13). Official names unknown.",
+   "new": "Augmented LLM, workflow, and agent are named and defined.",
+   "screen": "S11",
+   "trust": "Skilljar. The names are on the screen."
+  },
+  {
+   "module": "M1",
+   "old": "Foundry data processor is Anthropic (A12, platform matrix).",
+   "new": "Azure-hosted Foundry models run inference in the partner's Azure environment. Other models route to Anthropic infrastructure.",
+   "screen": "S28",
+   "trust": "Skilljar for hosting forms. Processor detail is not on the screen. Verify."
+  },
+  {
+   "module": "M1",
+   "old": "Old A1: a new agent workload needs the Opus 5.5 quality bar. Opus is the start for agent workloads.",
+   "new": "Sonnet is the default starting tier. Opus only when an eval shows a gap. Skilljar does not single out agents.",
+   "screen": "S21",
+   "trust": "Skilljar for M1. Old wording goes further than the screen."
+  },
+  {
+   "module": "M1",
+   "old": "Model labels are Sonnet 5.5 and Fable 5.1 (D2.1, D2.3, A4).",
+   "new": "Model labels are Sonnet 5 and Fable 5 in the thinking rules.",
+   "screen": "S21",
+   "trust": "Labels are not reconciled in the source. Check platform docs before the exam."
+  },
+  {
+   "module": "M1",
+   "old": "budget_tokens returns a 400 error on Claude Haiku 5.5 (D2.3, D2.1).",
+   "new": "budget_tokens is removed on Claude Sonnet 5, where it returns a 400 error. It is deprecated on the 4.6 generation.",
+   "screen": "S21",
+   "trust": "Partial. Both can hold. The model named differs."
+  },
+  {
+   "module": "",
+   "old": "Low confidence or irreversible or costly: person before action. High confidence and reversible: sample after action.",
+   "new": "Route to a person only when low confidence AND (irreversible or high-cost). Confident, reversible, low-cost decisions go through.",
+   "screen": "M3 S13, S15",
+   "trust": "Skilljar. The old row is marked inf. It uses OR where the course uses AND."
+  },
+  {
+   "module": "",
+   "old": "Low confidence or high cost of error, reversible: review after, with tested undo (review grid)",
+   "new": "Post-action audit suits only reversible, lower-cost decisions. High-cost reversible cases are not covered by post-action review alone.",
+   "screen": "M3 S13",
+   "trust": "Skilljar. The grid row is marked inf. Re-check the grid."
+  },
+  {
+   "module": "",
+   "old": "Circuit breaker: Not in source (inf added)",
+   "new": "Circuit breaker trips when the error rate on a dependency exceeds a threshold, then fails fast during cooldown.",
+   "screen": "M2 S05, Glossary",
+   "trust": "Skilljar. It defines the term explicitly."
+  },
+  {
+   "module": "",
+   "old": "Skills distribution in source: commit .claude/skills/ or deploy managed files",
+   "new": "Server-managed Claude Code settings are a separate channel and not a Skills distribution path.",
+   "screen": "M5 S02",
+   "trust": "Skilljar. The phrase managed files in the old sheet is ambiguous."
+  },
+  {
+   "module": "",
+   "old": "Inference data processor for Microsoft Foundry is Anthropic",
+   "new": "Hosted-on-Azure models run inference in the partner's Azure environment (GA). Hosted-on-Anthropic models route to Anthropic infrastructure.",
+   "screen": "M4 S14",
+   "trust": "Unresolved. The sources conflict. Check Microsoft Foundry docs before relying on either."
+  },
+  {
+   "module": "",
+   "old": "Cache read rate for Sonnet 5.5 is 0.05x the base input price",
+   "new": "Cache reads are charged at 10% of the standard input rate in the source example. The example names no model.",
+   "screen": "M2 S05",
+   "trust": "Old sheet, from the pricing table. Verify the Sonnet 5.5 rate on the pricing page."
+  },
+  {
+   "module": "",
+   "old": "The docs state that Claude is inherently resilient to prompt injection",
+   "new": "Retrieved content and tool outputs are a second injection vector. Screen them and gate tools in code.",
+   "screen": "M3 S07",
+   "trust": "Tension, not a direct conflict. Use the Skilljar design rule. Do not rely on model resilience."
+  }
+ ]
+}
