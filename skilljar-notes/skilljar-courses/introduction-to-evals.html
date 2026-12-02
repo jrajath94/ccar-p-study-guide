@@ -74,4 +74,21 @@ svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
 <div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Launch day score is not a life score. No re-run plan means no real eval program.</p></div>
 </section>
 <section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: your cases, your number, your call.</li><li>CCAR-P links: D4 at full weight. Gold set first, score per segment.</li><li>CCDV-P links: P4 evaluation engineering.</li><li>Trap pair: code grade for set shape, judge grade for open text.</li><li>Trap pair: batch for bulk offline runs, live API for rush runs.</li></ul></div></section>
+
+<!-- ATOMIC-DEEPENING-V1 -->
+<h2>Atomic deepening. Every lesson topic in depth</h2>
+<p>These sections treat each lesson topic of the source course by name, in the same four layer form. They are original synthesis, written for standalone study.</p>
+<section class="d4"><h2>Atomic deepening. Iterate the prompt before you upgrade the model</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Iterate the prompt before you upgrade the model: fix the ask first. A prompt fix is fast and cheap. A model upgrade costs more on each call and can change all answers at once.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ F[Eval shows a fail type] --&gt; P[Iterate the prompt: one change]
+ P --&gt; R[Run the eval again]
+ R --&gt;|score holds| K[Keep the model]
+ R --&gt;|fails stay| U[Upgrade the model and retest]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Read the eval fails by type. Group fails: shape fails, fact fails, tone fails.</li><li>Shape fails and rule fails are prompt faults. Add the rule or an example. Retest.</li><li>Fact fails can be data faults. Add the fetch step or fix the source before any model change.</li><li>Only when clean prompts still fail on hard reason tasks does a model upgrade earn its cost.</li><li>After any upgrade, run the full eval set again. A new model can fix one fail type and break a new one.</li></ul>
+<p>This order is a cost rule and a debug rule at once. Prompt first, data second, model last. The CCAR-P D4 diagnosis objective tests the same order.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a model swap as the first fix for a format fail. The new model costs more and the format fail stays, since the ask never named the format.</p></div>
+</section>
 </main></body></html>
