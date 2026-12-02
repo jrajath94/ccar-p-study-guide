@@ -1,0 +1,1319 @@
+{
+  "project": "Skilljar study system: CCAR-P, CCDV-P, Claude FDE",
+  "build_date": "2026-12-02",
+  "exam_date_claim_from_user": "2026-12-04",
+  "sources": [
+    "SOURCE-LEDGER.md",
+    "COVERAGE-MAP.md",
+    "BUILD-PLAN.md",
+    "EXISTING-CCAR-AUDIT.md",
+    "local CCAR-P course at ~/workspace/your_files/ccar-p-cert/"
+  ],
+  "honesty_rule": "Lesson level detail from a signed in Skilljar read has no entry here. Each such item has status pending-extraction.",
+  "academy_courses_verified_public": [
+    {
+      "id": 1,
+      "title": "Claude 101",
+      "lessons": 13,
+      "time": "2.5 hr",
+      "url": "https://academy.claude.com/courses/claude-101",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D2 part"
+        ],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "Claude chat basics",
+        "prompts for daily work",
+        "files and projects in Claude"
+      ],
+      "notes_status": "phase3-notes-built",
+      "notes_file": "skilljar-courses/claude-101.html"
+    },
+    {
+      "id": 2,
+      "title": "Claude Code 101",
+      "lessons": 12,
+      "time": "1.5 hr",
+      "url": "https://academy.claude.com/courses/claude-code-101",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D7 strong"
+        ],
+        "claude_fde": [
+          "build block"
+        ],
+        "ccdv_p": [
+          "P7 part"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "Claude Code setup",
+        "team configuration layers",
+        "AI help in a code task"
+      ],
+      "notes_status": "phase3-notes-built",
+      "notes_file": "skilljar-courses/claude-code-101.html"
+    },
+    {
+      "id": 3,
+      "title": "Introduction to Claude Cowork",
+      "lessons": 14,
+      "time": "2.5 hr",
+      "url": "https://academy.claude.com/courses/introduction-to-claude-cowork",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D1 part",
+          "D6 part"
+        ],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "multi step file tasks",
+        "human check points in a task"
+      ],
+      "notes_status": "phase3-notes-built",
+      "notes_file": "skilljar-courses/claude-cowork.html"
+    },
+    {
+      "id": 4,
+      "title": "Introduction to Claude Tag",
+      "lessons": 11,
+      "time": "2.5 hr",
+      "url": "https://academy.claude.com/courses/introduction-to-claude-tag",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D6 part"
+        ],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "team use of Claude in chat channels"
+      ],
+      "notes_status": "phase3-notes-built",
+      "notes_file": "skilljar-courses/claude-tag.html"
+    },
+    {
+      "id": 5,
+      "title": "Claude Platform 101",
+      "lessons": 13,
+      "time": "1.5 hr",
+      "url": "https://academy.claude.com/courses/claude-platform-101",
+      "status": "verified-public",
+      "lesson_detail_status": "section list verified; notes are original synthesis; depth marks on page",
+      "tracks": {
+        "ccar_p": [
+          "D2 part",
+          "D3 part"
+        ],
+        "claude_fde": [
+          "build block"
+        ],
+        "ccdv_p": [
+          "P1 part"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "first API call",
+        "Claude platform parts",
+        "model access basics"
+      ],
+      "notes_status": "phase2-notes-built",
+      "notes_file": "skilljar-courses/claude-platform-101.html"
+    },
+    {
+      "id": 6,
+      "title": "Claude Code in action",
+      "lessons": 9,
+      "time": "1 hr",
+      "url": "https://academy.claude.com/courses/claude-code-in-action",
+      "status": "verified-public",
+      "lesson_detail_status": "section list verified; notes are original synthesis; depth marks on page",
+      "tracks": {
+        "ccar_p": [
+          "D7 strong"
+        ],
+        "claude_fde": [
+          "build block"
+        ],
+        "ccdv_p": [
+          "P7 part"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "Claude Code in real work",
+        "debug help with Claude Code"
+      ],
+      "notes_status": "phase2-notes-built",
+      "notes_file": "skilljar-courses/claude-code-in-action.html"
+    },
+    {
+      "id": 7,
+      "title": "Introduction to Model Context Protocol",
+      "lessons": 10,
+      "time": "1 hr",
+      "url": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D3 strong"
+        ],
+        "claude_fde": [
+          "build block"
+        ],
+        "ccdv_p": [
+          "P1 part",
+          "P2 part"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "MCP server and client",
+        "tools, resources, prompts in MCP",
+        "connect Claude to a data source"
+      ],
+      "notes_status": "phase3-notes-built",
+      "notes_file": "skilljar-courses/mcp-intro.html"
+    },
+    {
+      "id": 8,
+      "title": "Model Context Protocol: Advanced topics",
+      "lessons": 11,
+      "time": "1.5 hr",
+      "url": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
+      "status": "verified-public",
+      "lesson_detail_status": "section list verified; notes are original synthesis; depth marks on page",
+      "tracks": {
+        "ccar_p": [
+          "D3 strong"
+        ],
+        "claude_fde": [],
+        "ccdv_p": [
+          "P1 part",
+          "P2 part"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "MCP transports",
+        "MCP auth and security",
+        "MCP at scale"
+      ],
+      "notes_status": "phase2-notes-built",
+      "notes_file": "skilljar-courses/mcp-advanced-topics.html"
+    },
+    {
+      "id": 9,
+      "title": "Introduction to subagents",
+      "lessons": 4,
+      "time": "45 min",
+      "url": "https://academy.claude.com/courses/introduction-to-subagents",
+      "status": "verified-public",
+      "lesson_detail_status": "section list verified; notes are original synthesis; depth marks on page",
+      "tracks": {
+        "ccar_p": [
+          "D1 part",
+          "D3 part"
+        ],
+        "claude_fde": [
+          "part, per some reports"
+        ],
+        "ccdv_p": [
+          "P2 strong"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "one main agent and helper agents",
+        "context split per agent",
+        "task hand off"
+      ],
+      "notes_status": "phase2-notes-built",
+      "notes_file": "skilljar-courses/introduction-to-subagents.html"
+    },
+    {
+      "id": 10,
+      "title": "Introduction to agent skills",
+      "lessons": 6,
+      "time": "1 hr",
+      "url": "https://academy.claude.com/courses/introduction-to-agent-skills",
+      "status": "verified-public",
+      "lesson_detail_status": "section list verified; notes are original synthesis; depth marks on page",
+      "tracks": {
+        "ccar_p": [
+          "D2 part",
+          "D7 part"
+        ],
+        "claude_fde": [
+          "build block"
+        ],
+        "ccdv_p": [
+          "P2 part",
+          "P7 part"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "skill as a reusable prompt pack",
+        "modular prompts",
+        "share a skill with a team"
+      ],
+      "notes_status": "phase2-notes-built",
+      "notes_file": "skilljar-courses/introduction-to-agent-skills.html"
+    },
+    {
+      "id": 11,
+      "title": "The AI-native SDLC playbook",
+      "lessons": 14,
+      "time": "1.5 hr",
+      "url": "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D6 part",
+          "D7 part"
+        ],
+        "claude_fde": [],
+        "ccdv_p": [
+          "P7 strong"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "AI in each software life cycle step",
+        "human gates in delivery"
+      ],
+      "notes_status": "phase3-notes-built",
+      "notes_file": "skilljar-courses/ai-native-sdlc-playbook.html"
+    },
+    {
+      "id": 12,
+      "title": "Deploying Claude Enterprise with confidence",
+      "lessons": 14,
+      "time": "2.5 hr",
+      "url": "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D5 part",
+          "D6 strong"
+        ],
+        "claude_fde": [
+          "part, adoption theme"
+        ],
+        "ccdv_p": [
+          "P5 part"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "five rollout decisions per ledger subtitle",
+        "enterprise governance choices"
+      ],
+      "notes_status": "phase3-notes-built",
+      "notes_file": "skilljar-courses/deploying-claude-enterprise.html"
+    },
+    {
+      "id": 13,
+      "title": "AI Fluency: Framework and foundations",
+      "lessons": 14,
+      "time": "4 hr",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D1 part"
+        ],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "4D framework: Delegation, Description, Discernment, Diligence per ledger source notes",
+        "safe AI work habits"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/ai-fluency-family.html"
+    },
+    {
+      "id": 14,
+      "title": "AI capabilities and limitations",
+      "lessons": 13,
+      "time": "3.5 hr",
+      "url": "https://academy.claude.com/courses/ai-capabilities-and-limitations",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D1 part",
+          "D5 part"
+        ],
+        "claude_fde": [
+          "core block"
+        ],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "what a large language model can do",
+        "where a model fails",
+        "hallucination risk"
+      ],
+      "notes_status": "phase3-notes-built",
+      "notes_file": "skilljar-courses/ai-capabilities-and-limitations.html"
+    },
+    {
+      "id": 15,
+      "title": "Building effective human-agent teams (beta)",
+      "lessons": 5,
+      "time": "45 min",
+      "url": "https://academy.claude.com/courses/building-effective-human-agent-teams",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D1 part",
+          "D6 part"
+        ],
+        "claude_fde": [],
+        "ccdv_p": [
+          "P2 part"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "task split: human work and agent work",
+        "team design with agents"
+      ],
+      "notes_status": "phase3-notes-built",
+      "notes_file": "skilljar-courses/human-agent-teams.html"
+    },
+    {
+      "id": 16,
+      "title": "AI Fluency for builders",
+      "lessons": 9,
+      "time": "3 hr",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-builders",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D1 part"
+        ],
+        "claude_fde": [
+          "core block"
+        ],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "4D framework for builders",
+        "build habits with AI"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/ai-fluency-family.html"
+    },
+    {
+      "id": 17,
+      "title": "AI Fluency for creative work",
+      "lessons": 8,
+      "time": "5 hr",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-creative-work",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "AI help in creative work"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/ai-fluency-family.html"
+    },
+    {
+      "id": 18,
+      "title": "AI Fluency for educators",
+      "lessons": 4,
+      "time": "1.5 hr",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-educators",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "AI fluency in class work"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/ai-fluency-family.html"
+    },
+    {
+      "id": 19,
+      "title": "AI Fluency for K-12 educators",
+      "lessons": 10,
+      "time": "3 hr",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "AI fluency for school teachers"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/ai-fluency-family.html"
+    },
+    {
+      "id": 20,
+      "title": "AI Fluency for pK-12 Train the Trainer",
+      "lessons": 4,
+      "time": "45 min",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-pk-12-train-the-trainer",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "train other trainers in AI fluency"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/ai-fluency-family.html"
+    },
+    {
+      "id": 21,
+      "title": "Teaching AI Fluency (for facilitators)",
+      "lessons": 7,
+      "time": "Not in primary list snippet",
+      "url": "https://academy.claude.com/courses/teaching-ai-fluency",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "teach the AI fluency framework to a group"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/ai-fluency-family.html"
+    },
+    {
+      "id": 22,
+      "title": "AI Fluency for nonprofits",
+      "lessons": 9,
+      "time": "4 hr",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-nonprofits",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "AI use in a nonprofit team"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/ai-fluency-family.html"
+    },
+    {
+      "id": 23,
+      "title": "AI Fluency for small businesses",
+      "lessons": 8,
+      "time": "3.5 hr",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-small-businesses",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D6 part"
+        ],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "AI use in a small business"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/ai-fluency-family.html"
+    },
+    {
+      "id": 24,
+      "title": "AI Fluency for students",
+      "lessons": 5,
+      "time": "3 hr",
+      "url": "https://academy.claude.com/courses/ai-fluency-for-students",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [],
+        "claude_fde": [],
+        "ccdv_p": [],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "AI use in study work"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/ai-fluency-family.html"
+    },
+    {
+      "id": 25,
+      "title": "Building with the Claude API",
+      "lessons": 67,
+      "time": "9 hr",
+      "url": "https://academy.claude.com/courses/building-with-the-claude-api",
+      "status": "verified-public",
+      "lesson_detail_status": "section list verified; notes are original synthesis; depth marks on page",
+      "tracks": {
+        "ccar_p": [
+          "D2 strong",
+          "D3 strong",
+          "D4 part"
+        ],
+        "claude_fde": [
+          "part, deep extra"
+        ],
+        "ccdv_p": [
+          "P1 strong",
+          "P2 strong"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "Messages API",
+        "model choice",
+        "multimodal prompts",
+        "streaming",
+        "tool use",
+        "prompt evaluation"
+      ],
+      "notes_status": "phase2-notes-built",
+      "notes_file": "skilljar-courses/building-with-claude-api.html"
+    },
+    {
+      "id": 26,
+      "title": "Tool use with the Messages API",
+      "lessons": 9,
+      "time": "1.5 hr",
+      "url": "https://academy.claude.com/courses/tool-use-with-the-messages-api",
+      "status": "verified-public",
+      "lesson_detail_status": "section list verified; notes are original synthesis; depth marks on page",
+      "tracks": {
+        "ccar_p": [
+          "D3 strong"
+        ],
+        "claude_fde": [
+          "part"
+        ],
+        "ccdv_p": [
+          "P1 strong"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "tool schema",
+        "tool loop: model asks, code runs, result returns",
+        "tool choice control"
+      ],
+      "notes_status": "phase2-notes-built",
+      "notes_file": "skilljar-courses/tool-use-messages-api.html"
+    },
+    {
+      "id": 27,
+      "title": "Introduction to evals",
+      "lessons": 4,
+      "time": "1 hr",
+      "url": "https://academy.claude.com/courses/introduction-to-evals",
+      "status": "verified-public",
+      "lesson_detail_status": "section list verified; notes are original synthesis; depth marks on page",
+      "tracks": {
+        "ccar_p": [
+          "D4 strong"
+        ],
+        "claude_fde": [],
+        "ccdv_p": [
+          "P4 strong"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "small eval set",
+        "score a model answer",
+        "prompt test loop"
+      ],
+      "notes_status": "phase2-notes-built",
+      "notes_file": "skilljar-courses/introduction-to-evals.html"
+    },
+    {
+      "id": 28,
+      "title": "Claude with Amazon Bedrock",
+      "lessons": 65,
+      "time": "8 hr",
+      "url": "https://academy.claude.com/courses/claude-with-amazon-bedrock",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D3 part",
+          "D5 part"
+        ],
+        "claude_fde": [],
+        "ccdv_p": [
+          "P1 part",
+          "P8 part"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "Claude on AWS Bedrock",
+        "cloud access and cost basics"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/cloud-platforms-bedrock-google.html"
+    },
+    {
+      "id": 29,
+      "title": "Claude on Google Cloud",
+      "lessons": 66,
+      "time": "8.5 hr",
+      "url": "https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai",
+      "status": "verified-public",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "ccar_p": [
+          "D3 part",
+          "D5 part"
+        ],
+        "claude_fde": [],
+        "ccdv_p": [
+          "P1 part",
+          "P8 part"
+        ],
+        "standalone_notes": true
+      },
+      "atomic_concepts": [
+        "Claude on Google Vertex AI",
+        "cloud access and cost basics"
+      ],
+      "notes_status": "phase2-combined-notes-built",
+      "notes_file": "skilljar-courses/cloud-platforms-bedrock-google.html"
+    }
+  ],
+  "partner_only_items": [
+    {
+      "title": "Claude Platform and Model Foundations",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-fde",
+      "status": "partner-gated",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "claude_fde": [
+          "core block"
+        ]
+      },
+      "atomic_concepts": [
+        "Claude platform parts",
+        "model family basics"
+      ],
+      "time_claim": "About 60 min, third party report, UNVERIFIED"
+    },
+    {
+      "title": "Choosing the right Claude model",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-fde",
+      "status": "partner-gated",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "claude_fde": [
+          "core block"
+        ]
+      },
+      "atomic_concepts": [
+        "model choice by task, cost, and speed"
+      ],
+      "time_claim": "About 10 min, third party report, UNVERIFIED"
+    },
+    {
+      "title": "Delivery Methodology",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-fde",
+      "status": "partner-gated",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "claude_fde": [
+          "delivery block"
+        ]
+      },
+      "atomic_concepts": [
+        "pilot delivery steps",
+        "customer work plan"
+      ],
+      "time_claim": "About 40 min, third party report, UNVERIFIED"
+    },
+    {
+      "title": "Driving enterprise adoption of Claude",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-fde",
+      "status": "partner-gated",
+      "lesson_detail_status": "pending-extraction",
+      "tracks": {
+        "claude_fde": [
+          "delivery block"
+        ]
+      },
+      "atomic_concepts": [
+        "user wave plan",
+        "adoption support"
+      ],
+      "time_claim": "About 60 min, third party report, UNVERIFIED"
+    }
+  ],
+  "counts": {
+    "academy_courses": 29,
+    "partner_only_items": 4,
+    "status_breakdown": {
+      "verified-public": 29,
+      "partner-gated": 4,
+      "pending-extraction_lesson_detail": 33
+    }
+  },
+  "repo_inventory_ccar_p": [
+    {
+      "file": "index.html",
+      "role": "home and study order",
+      "domain": "all"
+    },
+    {
+      "file": "prereq-claude-fundamentals.html",
+      "role": "prerequisite: Claude basics, Messages API, tool use, caching, MCP, rate limits",
+      "domain": "prereq"
+    },
+    {
+      "file": "01-solution-design-architecture.html",
+      "role": "D1 volume, 6 units",
+      "domain": "D1"
+    },
+    {
+      "file": "02-models-prompting-context.html",
+      "role": "D2 volume, 8 units",
+      "domain": "D2"
+    },
+    {
+      "file": "03-integration.html",
+      "role": "D3 volume",
+      "domain": "D3"
+    },
+    {
+      "file": "04-evaluation-testing-optimization.html",
+      "role": "D4 volume, 9 sections",
+      "domain": "D4"
+    },
+    {
+      "file": "05-governance-safety-risk.html",
+      "role": "D5 volume, 8 sections",
+      "domain": "D5"
+    },
+    {
+      "file": "06-stakeholder-communication-lifecycle.html",
+      "role": "D6 volume, 6 units",
+      "domain": "D6"
+    },
+    {
+      "file": "07-developer-productivity-enablement.html",
+      "role": "D7 volume, 8 sections",
+      "domain": "D7"
+    },
+    {
+      "file": "08-question-bank.html",
+      "role": "v1 practice bank, 106 items per audit",
+      "domain": "practice"
+    },
+    {
+      "file": "09-system-design-guide.html",
+      "role": "8 reference designs",
+      "domain": "reference"
+    },
+    {
+      "file": "crash-course.html",
+      "role": "v2 crash course, all 7 domains, all 38 objectives",
+      "domain": "all"
+    },
+    {
+      "file": "question-bank.html",
+      "role": "v2 bank, 477 questions, drills, 4 mocks per audit",
+      "domain": "practice"
+    },
+    {
+      "file": "crash-course.pdf",
+      "role": "print form of v2 crash course, 243 pages per build log",
+      "domain": "print"
+    },
+    {
+      "file": "question-bank.pdf",
+      "role": "print form of v2 bank, 356 pages per build log",
+      "domain": "print"
+    }
+  ],
+  "repo_assets": [
+    "img/ SVG figure set",
+    "img-v2/ SVG figure set",
+    "archive/ 2026-10-06 v1 build",
+    "v2-build/ fragments"
+  ],
+  "pending_extraction": [
+    "Slides and course images for all 29 Academy courses",
+    "FDE path page: exact 11 course list and order on anthropic-partners.skilljar.com",
+    "Delivery Methodology: full lesson content (partner-gated)",
+    "Driving enterprise adoption of Claude: full lesson content (partner-gated)",
+    "Claude Platform and Model Foundations: full lesson content (partner-gated)",
+    "Choosing the right Claude model: full lesson content (partner-gated)",
+    "CCDV-P official exam guide PDF (partner-gated)",
+    "CCAR-P revision sections that need Skilljar lesson detail: D2 model facts, D3 MCP detail, D4 eval detail",
+    "CCDV-P revision: all 8 domains at lesson detail level",
+    "FDE revision: delivery method steps and adoption steps at lesson detail level",
+    "Title level lesson lists for 15 non priority Academy courses (section level lists now on record for 14)",
+    "Lesson body text for all courses: notes are original synthesis, body text not claimed",
+    "DEPTH-PENDING items as marked on pages: API course extended features and prompt caching groups; evals lesson 4 workflow file; Platform 101 error topic; MCP Advanced auth topic; cloud quota topic; Claude Code 101 stand alone page",
+    "PARTNER-TEXT-PENDING: Claude Platform and Model Foundations; Choosing the right Claude model; Delivery Methodology; Driving enterprise adoption of Claude"
+  ],
+  "exam_facts": {
+    "ccar_p": {
+      "status": "verified in local EXAM-BLUEPRINT.md",
+      "items": 63,
+      "minutes": 120,
+      "pass_scaled": 720,
+      "scale": "100 to 1000",
+      "fee_usd": 175,
+      "guide": "v1.0, effective July 2026",
+      "validity_months": 12,
+      "delivery": "Pearson VUE"
+    },
+    "ccdv_p": {
+      "status": "UNVERIFIED, third party reports of guide v1.0 November 2026",
+      "items": 70,
+      "scored_items": 60,
+      "minutes": 120,
+      "pass_scaled": 720,
+      "fee_usd": 175,
+      "domains": 8
+    },
+    "claude_fde": {
+      "status": "UNVERIFIED at primary level, third party reports",
+      "path_courses": 11,
+      "path_minutes_claim": 575,
+      "access": "partner members only per reports"
+    }
+  },
+  "fde_path": {
+    "url": "https://anthropic-partners.skilljar.com/path/claude-fde",
+    "status": "verified from browser read with Raj Skilljar login, 2026-12-02",
+    "total_time_claim": "about 9.5 hours",
+    "blocks": {
+      "Core": [
+        "AI Capabilities and Limitations",
+        "AI Fluency for Builders",
+        "Claude Platform and Model Foundations",
+        "Choosing the right Claude model"
+      ],
+      "Building": [
+        "Claude Platform 101",
+        "Claude Code 101",
+        "Claude Code in action",
+        "Introduction to MCP",
+        "Introduction to agent skills"
+      ],
+      "Delivering": [
+        "Delivery Methodology",
+        "Driving enterprise adoption of Claude"
+      ]
+    },
+    "course_count": 11,
+    "partner_only_courses": [
+      "Claude Platform and Model Foundations",
+      "Choosing the right Claude model",
+      "Delivery Methodology",
+      "Driving enterprise adoption of Claude"
+    ],
+    "partner_only_status": "PARTNER-TEXT-PENDING: lesson text not read; notes built from path descriptions",
+    "next_step_after_path": "Claude Certified Developer Foundations prep path, about 13 hours, per path page read",
+    "notes_file": "claude-fde/fde-full-course.html"
+  },
+  "raj_prep_paths": [
+    {
+      "name": "CCAR-P Prep Course path",
+      "progress_claim": "5 of 5 courses",
+      "source": "Raj Skilljar profile, browser read 2026-12-02"
+    },
+    {
+      "name": "Claude Certified Associate Foundations Prep path",
+      "progress_claim": "1 of 8",
+      "source": "Raj Skilljar profile, browser read 2026-12-02"
+    },
+    {
+      "name": "Claude FDE path",
+      "progress_claim": "4 of 10",
+      "source": "Raj Skilljar profile, browser read 2026-12-02",
+      "note": "Profile count says 10; path page lists 11 courses. Conflict on record, no silent merge."
+    }
+  ],
+  "count_conflicts": [
+    {
+      "course": "Building with the Claude API",
+      "skilljar_lessons": 75,
+      "academy_lessons": 67,
+      "status": "conflict on record, both stand"
+    },
+    {
+      "course": "Claude with Amazon Bedrock",
+      "skilljar_lessons": 73,
+      "academy_lessons": 65,
+      "status": "conflict on record, both stand"
+    },
+    {
+      "course": "Claude on Google Cloud",
+      "skilljar_lessons": 75,
+      "academy_lessons": 66,
+      "status": "conflict on record, both stand"
+    },
+    {
+      "course": "Claude FDE path",
+      "profile_count": 10,
+      "path_page_count": 11,
+      "status": "conflict on record, both stand"
+    }
+  ],
+  "lesson_lists_academy_sections": {
+    "Building with the Claude API": {
+      "sections": [
+        [
+          "Accessing Claude with the API",
+          9
+        ],
+        [
+          "Prompt engineering techniques",
+          6
+        ],
+        [
+          "Tool use with Claude",
+          13
+        ],
+        [
+          "RAG and agentic search",
+          7
+        ],
+        [
+          "Model Context Protocol",
+          11
+        ],
+        [
+          "Anthropic apps: Claude Code and computer use",
+          4
+        ],
+        [
+          "Agents and workflows",
+          8
+        ]
+      ],
+      "note": "Academy page lists 7 named groups, sum 58 plus quizzes and feature lessons in the 67 count. Brief and Skilljar name 9 groups. Extended features and prompt caching taught as own groups in notes."
+    },
+    "Tool use with the Messages API": {
+      "sections": [
+        [
+          "Main problem lessons",
+          8
+        ],
+        [
+          "Graded quiz",
+          1
+        ]
+      ],
+      "note": "Course page: 8 main lessons, one problem per lesson, case firm Meridian."
+    },
+    "Introduction to evals": {
+      "sections": [
+        [
+          "Main lessons",
+          4
+        ],
+        [
+          "Graded quiz",
+          1
+        ]
+      ],
+      "note": "Named lessons on course page: Build a minimum viable eval; Evals in production."
+    },
+    "Claude Platform 101": {
+      "sections": [
+        [
+          "Lessons",
+          13
+        ],
+        [
+          "Graded quiz",
+          1
+        ]
+      ],
+      "note": "Named lessons on course page: Your first API call; What is tool use; Building with Claude Code."
+    },
+    "Claude Code in action": {
+      "sections": [
+        [
+          "Steer the work",
+          null
+        ],
+        [
+          "Configure Claude",
+          null
+        ],
+        [
+          "Automate repeat work",
+          null
+        ],
+        [
+          "Verify and share",
+          null
+        ]
+      ],
+      "note": "9 lessons in 4 learn blocks per course page learn list."
+    },
+    "Model Context Protocol: Advanced topics": {
+      "sections": [
+        [
+          "Core MCP features",
+          6
+        ],
+        [
+          "Transports and communication",
+          5
+        ]
+      ]
+    },
+    "Introduction to Model Context Protocol": {
+      "sections": [
+        [
+          "Introduction",
+          2
+        ],
+        [
+          "Hands-on with MCP servers",
+          2
+        ],
+        [
+          "Connecting with MCP clients",
+          5
+        ]
+      ],
+      "note": "9 group lessons plus quiz in the 10 Academy count."
+    },
+    "Introduction to subagents": {
+      "sections": [
+        [
+          "Lessons",
+          4
+        ]
+      ]
+    },
+    "Introduction to agent skills": {
+      "sections": [
+        [
+          "Lessons",
+          6
+        ]
+      ]
+    },
+    "Claude Code 101": {
+      "sections": [
+        [
+          "What is Claude Code",
+          2
+        ],
+        [
+          "Your first prompt",
+          2
+        ],
+        [
+          "Daily workflows",
+          3
+        ],
+        [
+          "Customizing Claude Code",
+          5
+        ]
+      ]
+    },
+    "AI capabilities and limitations": {
+      "sections": [
+        [
+          "Getting started",
+          3
+        ],
+        [
+          "Next Token Prediction",
+          2
+        ],
+        [
+          "Knowledge",
+          2
+        ],
+        [
+          "Working Memory",
+          2
+        ],
+        [
+          "Steerability",
+          2
+        ],
+        [
+          "Putting it all together and next steps",
+          3
+        ]
+      ],
+      "note": "Section sum 14 with quiz items in the 13 lesson Academy count; count note on record."
+    },
+    "AI Fluency for builders": {
+      "sections": [
+        [
+          "Introduction and AI Fluency framework",
+          2
+        ],
+        [
+          "How AI works",
+          1
+        ],
+        [
+          "The 4D framework for builders",
+          2
+        ],
+        [
+          "Discernment for builders",
+          2
+        ],
+        [
+          "Tying it all together",
+          1
+        ],
+        [
+          "Wrapping up",
+          2
+        ]
+      ],
+      "note": "Section sum 10 with quiz in the 9 lesson Academy count; count note on record."
+    },
+    "Claude with Amazon Bedrock": {
+      "sections": [
+        [
+          "Course introduction",
+          1
+        ],
+        [
+          "Working with the API",
+          9
+        ],
+        [
+          "Prompt engineering",
+          6
+        ],
+        [
+          "Tool use",
+          13
+        ],
+        [
+          "Retrieval Augmented Generation",
+          10
+        ],
+        [
+          "Model Context Protocol",
+          12
+        ],
+        [
+          "Agents",
+          7
+        ]
+      ],
+      "note": "Group sum 58 plus quizzes in the 65 count."
+    },
+    "Claude on Google Cloud": {
+      "sections": [
+        [
+          "Accessing Claude with the API",
+          10
+        ],
+        [
+          "Prompt engineering techniques",
+          6
+        ],
+        [
+          "Tool use with Claude",
+          14
+        ],
+        [
+          "Retrieval Augmented Generation",
+          10
+        ],
+        [
+          "Model Context Protocol",
+          12
+        ],
+        [
+          "Agents and workflows",
+          8
+        ]
+      ],
+      "note": "Group sum 60 plus quizzes in the 66 count."
+    }
+  },
+  "lesson_list_status": "Section level lists verified for 14 courses from Academy course pages fetched 2026-12-02. Title level lists for the other 15 courses: pending. No lesson body text claimed for any course.",
+  "platform_note_phase2": "Skilljar legacy site closes in early December 2026 per browser read. Academy at academy.claude.com stays as the source.",
+  "phase2": {
+    "date": "2026-12-02",
+    "scope": "8 exam priority course pages, AI Fluency combined page, Bedrock plus Google combined page, FDE full course page",
+    "rule": "No 100 percent coverage claim for lesson body text."
+  },
+  "phase3": {
+    "date": "2026-12-02",
+    "scope": "9 remaining per-course pages built; index updated; PDFs, final bundle, audit, push in Phase 3 and 4 run",
+    "rule": "No 100 percent coverage claim for lesson body text."
+  },
+  "phase4": {
+    "date": "2026-12-02",
+    "scope": "final bundle assembled, FINAL-MANIFEST.md written, AUDIT-REPORT.md written, PDFs rendered, push to jrajath94/ccar-p-study-guide skilljar-notes/",
+    "audit": "29/29 course homes; 0 broken refs; 0 STE prose hard fails"
+  }
+}

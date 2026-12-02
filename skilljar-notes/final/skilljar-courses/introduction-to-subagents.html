@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Subagents. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Introduction to Subagents. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Introduction to subagents, Claude Academy, https://academy.claude.com/courses/introduction-to-subagents . Academy count: 4 lessons, 45 min. Host tool: Claude Code.</p>
+<p class="small">Coverage statement: lesson list verified from the Academy course page on 2026-12-02. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>A long session fills its window with search bulk and drafts. Subagents move that bulk out. The main thread keeps the goal and the end results. Four lesson bases, in course learn order.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Lessons</td><td>4 lessons</td></tr><tr><td>Time</td><td>45 min</td></tr><tr><td>Focus</td><td>Delegate work to agents with own context windows</td></tr></table>
+
+<section class="d1"><h2>Lesson base 1. What a subagent is</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A subagent is a helper run with its own clean context window.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ M[Main session holds the goal] --&gt; T[Task brief goes out]
+ T --&gt; S[Subagent works in its own window]
+ S --&gt; B[Short summary comes back]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>The main agent sends a brief: task, facts, and the shape of the reply.</li><li>The subagent works in a fresh window. Its search and draft bulk stay in that window.</li><li>The subagent sends back a summary or a set result, not its full work log.</li><li>The main window stays lean. Long tasks stop crowding the main thread.</li><li>Inputs flow in by the brief. Results flow back by the return text. Nothing else crosses.</li></ul>
+<p>Brief quality is result quality. State the goal, the facts, the limits, and the exact return shape in each brief.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A subagent shares no live memory with the main run. A fact left out of the brief does not exist for the subagent.</p></div>
+</section><section class="d7"><h2>Lesson base 2. Make a custom subagent</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A custom subagent is a saved role: name, job text, and a tool set.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ A[Ask Claude to draft the agent file] --&gt; R[Review the job text]
+ R --&gt; L[Limit the tool list]
+ L --&gt; U[Use it on a repeat task]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Name the role by task, such as code review or docs draft.</li><li>Write the job text as orders: steps, checks, and the return shape.</li><li>Ask Claude Code to draft the file, then read and fix the draft by hand.</li><li>Save the file in the agent folder for the project or the user scope.</li><li>Test the agent on one known task before team use.</li></ul>
+<p>Good first agents: code review with a set check list, docs draft from a code change, test fail triage with a fixed report shape.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A custom agent with a vague job text gives vague work at speed. The job text is the product.</p></div>
+</section><section class="d5"><h2>Lesson base 3. Design for trust. Shape, blocks, and tool limits</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Trust comes from shape: fixed output form, block reports, and few tools.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ S[Set output shape] --&gt; O[Block report rule]
+ O --&gt; T[Tool list cut to the task]
+ T --&gt; V[Main agent can check fast]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Set a fixed output shape: fields in a set order, so the main agent can scan and merge fast.</li><li>Order the subagent to report blocks at once: what blocks it, what it tried, what it needs.</li><li>Cut the tool list to the task. A review agent needs read tools, not write tools.</li><li>Ban side effects by scope: a research agent returns text, it does not send or buy.</li><li>Cap turns per run. A stuck agent must end and report, not spin.</li></ul>
+<p>Obstacle reports are gold. A subagent that hides a block burns the main run time. The report rule turns a fail into a fast fix.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Full tool rights for a narrow task is the trap. Least tools is the rule, same as least reach in MCP roots.</p></div>
+</section><section class="d1"><h2>Lesson base 4. When subagents help, and when they harm</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Subagents help on split work with bulk in the middle and a short end result.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ Q{Task shape?} --&gt;|wide search, short answer| Y[Subagent fits]
+ Q --&gt;|tight back and forth| N[Keep in main thread]
+ Q --&gt;|steps share each result| N</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Fit: wide search over many files, with a short fact list as the end result.</li><li>Fit: two or three split tasks that run at once and merge at the end.</li><li>No fit: a task with tight back and forth talk at each step.</li><li>No fit: steps where each step needs the full text of the step before.</li><li>Cost rule: each subagent pays its own window. Split work must earn that cost.</li></ul>
+<p>Anti-pattern list from the course learn goals: vague briefs, full tool rights, no output shape, and split work with heavy cross talk. Name all four in design reviews.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A subagent for a one line fact is waste. A subagent for a 50 file sweep is a win.</p></div>
+</section>
+<section class="d1"><h2>Deep dive. The brief template that works</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A good brief has five parts: goal, facts, limits, steps, and return shape.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ G[Goal in one line] --&gt; F[Facts the agent needs]
+ F --&gt; L[Limits: tools, turns, no side effects]
+ L --&gt; S[Steps in order]
+ S --&gt; R[Return shape: fields in order]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Goal in one line. If the goal needs three lines, split the task.</li><li>Facts: paste or point to the exact files and data. No fact by hope.</li><li>Limits: name tools, turn cap, and ban list, such as no sends and no buys.</li><li>Steps in order, one act per line. The agent runs the list as a plan.</li><li>Return shape: set fields, such as verdict, proof, blocks, next step.</li></ul>
+<p>Save good briefs as files. A brief library is a team asset, same class as a skill library.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A brief with no return shape gets a diary back. Shape the return, get a tool back.</p></div>
+</section><section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: brief out, bulk stays, summary back.</li><li>CCAR-P links: D1 agent patterns, D3 context control.</li><li>CCDV-P links: P2 agent architecture at strong weight.</li><li>Trap pair: own window means no shared memory. The brief is all it knows.</li><li>Trap pair: parallel split wins on bulk. Back and forth work stays home.</li></ul></div></section>
+</main></body></html>

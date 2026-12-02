@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Building Effective Human-Agent Teams. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Building Effective Human-Agent Teams. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Building effective human-agent teams (beta), Claude Academy, https://academy.claude.com/courses/building-effective-human-agent-teams . Academy count: 5 lessons, 45 min. Beta course: facts can shift as the course grows.</p>
+<p class="small">Coverage statement: lesson titles at title level rest on the Academy catalog and third party course reports. Status: title level list on record, lesson body text PENDING-EXTRACTION. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>This short course sets rules for work split across humans and agents. The core: give agents clear tasks with checks, keep calls and risk with humans, and close the loop with notes.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Lessons</td><td>5 lessons</td></tr><tr><td>Time</td><td>45 min</td></tr><tr><td>Focus</td><td>Task split, trust, check points, and feedback loops for mixed teams</td></tr></table>
+<section class="d1"><h2>Part 1. Team shapes. Who does what</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A mixed team splits work by strength: agents do bulk and draft work, humans do calls and risk work.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ T[Task comes in] --&gt; S{Split by type}
+ S --&gt;|bulk, draft, search| A[Agent works]
+ S --&gt;|call, risk, final word| H[Human works]
+ A --&gt; H</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Bulk work fits agents: search, sort, sum, and first drafts.</li><li>Call work fits humans: picks, trade offs, and final sign off.</li><li>Risk work fits humans: money, legal, and client acts.</li><li>Each task names an owner before work starts. Owner means the human who answers for it.</li><li>Agent output joins the team flow as draft, not as final word.</li></ul>
+<p>Shape rule first, tool pick next. Most team faults are split faults, not model faults.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> An agent task with no named human owner is a fault at design time, not at run time.</p></div>
+</section><section class="d1"><h2>Part 2. Task split rules that hold</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Split by cost of fault: low fault cost can run wide, high fault cost runs tight with checks.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ F{Fault cost?} --&gt;|low| W[Wide run, spot check]
+ F --&gt;|mid| C[Run with a check point]
+ F --&gt;|high| T[Tight scope, human at each step]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Rate each task type by fault cost before you set the run form.</li><li>Low cost: sums and drafts with a spot check at the end.</li><li>Mid cost: multi step work with a check point at the plan and at the draft.</li><li>High cost: tight scope, small steps, human OK at each state change.</li><li>Re-rate task types from fault logs. Rates are live facts, not set lore.</li></ul>
+<p>This is the same fault cost logic as Cowork check points and SDLC gates, in team form.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> One run form for all task types is the trap. Form follows fault cost.</p></div>
+</section><section class="d5"><h2>Part 3. Trust and check points</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Trust in an agent is a log fact: past runs, fault rate, and check catch rate.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ R[Runs with checks] --&gt; L[Log: faults and catches]
+ L --&gt; T{Trust call}
+ T --&gt;|fault rate low| W[Widen scope a step]
+ T --&gt;|fault rate high| N[Narrow scope, add checks]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Start each new agent task type at tight scope. Earn width with clean runs.</li><li>Log faults and catches per task type. Memory and tales do not scale.</li><li>Widen one step at a time: more files, more steps, or less check depth. One at a time.</li><li>A fault at wide scope cuts scope back at once. Re-earn the width.</li><li>Show the team the log. Open trust facts build real trust.</li></ul>
+<p>Trust as a log fact is eval craft in team form: CCAR-P D4 with people in the loop.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trust by feel is the trap. Feel has no rate, no log, and no cut rule.</p></div>
+</section><section class="d4"><h2>Part 4. Feedback loops and team learn craft</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Each run ends with notes: what the brief missed, what the check caught, what rule changes.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ R[Run ends] --&gt; N[Notes: miss, catch, fix]
+ N --&gt; U[Update briefs and rules]
+ U --&gt; R2[Next run starts stronger]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Hold a short note step at run end. Five lines beat no lines.</li><li>Sort notes by type: brief miss, check catch, scope fault, tool fault.</li><li>Fix briefs first. Brief fixes help all future runs of that task type.</li><li>Share top notes with the team on a set cycle. Learn craft is a team act.</li><li>Drop rules that logs show as dead weight. Rule bulk has a cost too.</li></ul>
+<p>The loop is the product. A team with the loop gains skill each week. A team with no loop repeats week one.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Notes with no rule change step are a diary, not a loop. Each note batch must change one rule or brief.</p></div>
+</section>
+<section class="d1"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: split by fault cost, trust from logs, notes change rules.</li><li>CCAR-P links: D1 agent patterns, D4 eval and trust, D6 team work.</li><li>FDE links: adoption and team enablement part.</li><li>Trap pair: trust is a log fact. An agent task needs a named human owner.</li></ul></div></section>
+</main></body></html>

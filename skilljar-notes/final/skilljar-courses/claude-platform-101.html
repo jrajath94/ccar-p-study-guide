@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude Platform 101. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Claude Platform 101. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Claude Platform 101, Claude Academy, https://academy.claude.com/courses/claude-platform-101 . Academy count: 13 lessons plus 1 quiz, 1.5 hr. Named lessons on the course page: Your first API call, What is tool use, and Building with Claude Code (course page spells the last title as Building with Claude Code in the prerequisites text).</p>
+<p class="small">Coverage statement: lesson list verified from the Academy course page on 2026-12-02. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>This course is the bridge from chat use to product build. It starts at first principles: what a request holds, what the loop is, where cost and limits live. Read it before the API deep course if the loop feels new.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Lessons</td><td>13 lessons</td></tr><tr><td>Quiz</td><td>1 graded quiz, not part of these notes</td></tr><tr><td>SDKs in demos</td><td>Python main, TypeScript in 3 lessons</td></tr></table>
+
+<section class="d3"><h2>Part 1. From chat to platform. What a request holds</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Chat is one box. The platform is a pipe your code owns end to end.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ K[API key] --&gt; Q[Request: model, system, messages, tools]
+ Q --&gt; M[Model run]
+ M --&gt; R[Response: blocks, stop reason, usage]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>A chat thread ends with the tab. An app sends requests on a loop for many users.</li><li>Each request is self contained: model, system prompt, message list, tool list, and caps.</li><li>The response tells you text, tool asks, stop reason, and token usage.</li><li>Your code owns state, storage, and all side effects between requests.</li><li>Send your first call early in the course. Read each field of the response by eye.</li></ul>
+<p>TypeScript and Python SDKs both wrap the same wire format. The course uses Python for most demos and TypeScript for the first call, tool use intro, and Claude Code lessons, per the course page.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> The API has no memory of your last call. Items that blame the API for a lost thread miss the stateless rule.</p></div>
+</section><section class="d2"><h2>Part 2. Model choice. Fable, Opus, Sonnet, Haiku</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Pick the most low cost model that passes your test set for the task.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ T{Task type} --&gt;|hard reason, high stakes| O[Opus class]
+ T --&gt;|daily build work| S[Sonnet class]
+ T --&gt;|high volume, short task| H[Haiku class]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Top tier models reason deep and cost most per token. Use them for hard, high stakes work.</li><li>Mid tier models balance skill, speed, and cost. They carry most production work.</li><li>Small fast models win on volume tasks: sort, tag, short extract, first pass.</li><li>Test each task type on your own eval set. The winner can change per task type.</li><li>Route by task: send hard cases up a tier, keep easy cases low.</li></ul>
+<p>The course names Fable, Opus, Sonnet, and Haiku in the model choice lesson. Treat tier roles as the stable fact. Exact model ids change over time, so read ids from the live docs at build time.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> One model for all tasks is a cost trap and a quality trap at once.</p></div>
+</section><section class="d1"><h2>Part 3. The agent loop, by hand first</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> An agent loop is act, look, choose, in a ring, with a stop rule.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ A[Claude picks an act] --&gt; R[Your code runs the tool]
+ R --&gt; O[Claude reads the result]
+ O --&gt; D{Task done?}
+ D --&gt;|no| A
+ D --&gt;|yes| F[Final answer]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Write the loop by hand once: send, read tool ask, run tool, send result, repeat.</li><li>The loop ends on a stop reason with no tool ask, or on your turn cap.</li><li>Log each turn: tool name, input size, result size, and cost.</li><li>Set caps before the first run: max turns, max cost, max time.</li><li>Once the hand loop is clear, the SDK Tool Runner can run the same ring for you.</li></ul>
+<p>The hand loop is the same ring as the tool use loop in the API course. Platform 101 adds the production frame: caps, logs, and the choice of who runs the loop.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Tool Runner first, with no hand loop base, leaves you blind at the first fault. The course order is hand first, tool second. Exam items test that order.</p></div>
+</section><section class="d3"><h2>Part 4. Reach: built-in tools, Skills, and MCP connections</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Three ways give Claude reach past your code: server tools, skill packs, and MCP servers.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<svg width='100%' height='130' viewBox='0 0 640 130' role='img' aria-label='Three reach paths'><rect x='5' y='40' width='140' height='55' fill='#e0f2fe' stroke='#0891b2'/><text x='18' y='72' font-size='13'>Server tools</text><rect x='250' y='40' width='140' height='55' fill='#ede9fe' stroke='#7c3aed'/><text x='263' y='72' font-size='13'>Agent Skills</text><rect x='495' y='40' width='140' height='55' fill='#dcfce7' stroke='#059669'/><text x='508' y='72' font-size='13'>MCP servers</text><rect x='105' y='52' width='145' height='8' fill='#94a3b8'/><rect x='390' y='52' width='105' height='8' fill='#94a3b8'/><text x='270' y='30' font-size='13'>Claude in the middle</text></svg>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Server tools run on Anthropic hosts: web search, web fetch, code execution. No run code on your side.</li><li>Skills pack a procedure as files. Claude loads a skill when the task fits the skill description.</li><li>MCP servers connect third party tools with no schema work per tool in your app.</li><li>Extended thinking sits in this reach set too: give hard problems a thinking budget.</li><li>Check host support. Bedrock and Google managed hosts lack some of these features, per the course page.</li></ul>
+<p>Pick reach by owner. Your procedure, your skill. A vendor system, their MCP server. A web fact need, the server search tool.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Skill versus MCP is a classic test split. A skill teaches a procedure. MCP gives tool reach. A task can need both.</p></div>
+</section><section class="d2"><h2>Part 5. Context care past turn ten</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Long runs fill the window. Plan the fill, or the run dies slow and dear.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ T1[Turns 1 to 5: full detail] --&gt; T2[Turns 6 to 10: results grow]
+ T2 --&gt; C[Compact: sum up old turns]
+ C --&gt; T3[Work goes on in a clean window]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Watch input tokens per turn. A steady climb means raw results pile up.</li><li>Compact on a plan: sum up done work, keep open facts, drop raw bulk.</li><li>Clear tool results that the task no longer needs.</li><li>Store long facts out of band: files or a database, with a short pointer in context.</li><li>Split side quests to subagents so the main thread stays lean.</li></ul>
+<p>Context care is a budget act. Each kept token is paid on each later turn. Keep what earns its place.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A fresh big window as the only fix is a cost trap. Manage the text first.</p></div>
+</section><section class="d1"><h2>Part 6. Hand off: your loop or a managed agent</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> You can run the loop, or Anthropic can run a sandboxed agent for you.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ D{Who runs the loop?} --&gt;|your code| Y[Full control, full duty]
+ D --&gt;|managed agent| M[Sandbox run, event stream back]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Run your own loop when you need custom tools, tight data control, or odd step rules.</li><li>Use a managed agent when the task fits a sandbox and you want less loop code to own.</li><li>A managed run sends an event stream back. Your app reads events and shows progress.</li><li>Build one managed agent end to end in the course to feel the trade.</li><li>Last course part: use Claude Code to build API apps, and learn to review agent code with a firm eye.</li></ul>
+<p>Decision rule: control need high, own loop. Ops load high and task shape standard, managed agent. State the rule in design docs for exam style items.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Managed does not mean no duty. You still own task design, caps, and result checks.</p></div>
+</section>
+<section class="d5"><h2>Deep dive. Errors, rate limits, and retries</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Calls fail. A good app sorts the fail kind and acts per kind.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ E[Error back] --&gt; K{Kind?}
+ K --&gt;|rate limit| W[Wait and retry with backoff]
+ K --&gt;|bad request| F[Fix the request, no blind retry]
+ K --&gt;|server fault| R[Retry few times, then report]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Rate limit errors mean slow down. Wait, then retry with a grow wait, the name is backoff.</li><li>Bad request errors mean your input is wrong. A retry with same input fails same way.</li><li>Overload errors mean the host is full. Retry with backoff and a cap.</li><li>Read token and request caps per tier in the console. Design queues under the caps.</li><li>Log error kind counts per day. A top kind is a design task.</li></ul>
+<p>This deep dive rests on public Anthropic API docs and standard practice. DEPTH-PENDING: no Platform 101 lesson text read for this topic in this run.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Blind retry on all errors is a storm risk. Kind first, act second.</p></div>
+</section><section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: request, loop, reach, care, hand off. Five beats in course order.</li><li>FDE path: this course sits in the Building block of the FDE path.</li><li>CCDV-P links: P1 and P2 base facts.</li><li>Trap pair: stateless API, your code owns memory.</li><li>Trap pair: hand loop first, Tool Runner second.</li></ul></div></section>
+</main></body></html>

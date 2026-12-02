@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Claude Cowork. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Introduction to Claude Cowork. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Introduction to Claude Cowork, Claude Academy, https://academy.claude.com/courses/introduction-to-claude-cowork . Academy count: 14 lessons, 2.5 hr.</p>
+<p class="small">Coverage statement: lesson titles at title level rest on the Academy catalog and third party course reports. Status: title level list on record, lesson body text PENDING-EXTRACTION. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>Cowork gives Claude a set of your files and a multi step task. Claude plans, works in steps, and stops at check points you set. The skill is task design: clear goal, right files, set check points.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Lessons</td><td>14 lessons</td></tr><tr><td>Time</td><td>2.5 hr</td></tr><tr><td>Focus</td><td>Multi step file tasks with human check points</td></tr></table>
+<section class="d1"><h2>Part 1. What Cowork is</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Cowork is Claude at work on your files: a task with many steps, done in one run, with you as the check.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ G[Goal and files from you] --&gt; P[Claude plans steps]
+ P --&gt; W[Claude works step by step]
+ W --&gt; C[Check point: you review]
+ C --&gt; F[Final files back to you]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>You give a goal and a file set, not one small prompt.</li><li>Claude makes a plan and shows it before deep work starts.</li><li>Work runs across files: read, sort, draft, and build steps in one task.</li><li>Check points pause the run for your read and steer.</li><li>Final files land in your set, with a sum of what changed.</li></ul>
+<p>Chat is one reply at a time. Cowork is a task run. That is the split to hold.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Cowork is not a free run with no checks. The check points are part of the design, not a lack of trust.</p></div>
+</section><section class="d1"><h2>Part 2. Give a good Cowork task</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A good task brief names the goal, the files, the steps you expect, and the form of the end files.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ G[Goal in one line] --&gt; F[Files: in scope and off limits]
+ F --&gt; S[Steps you expect]
+ S --&gt; O[Output form: names and shape]
+ O --&gt; C[Check points you set]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Goal in one line. If the goal needs three lines, split the task in two.</li><li>Name in scope files and off limit files in plain words.</li><li>List the steps you expect. Claude can add steps, but the spine is yours.</li><li>Name end files: names, form, and where they land.</li><li>Set check points at high cost steps: sends, deletes, big writes.</li></ul>
+<p>Brief craft here is the same craft as subagent briefs and API task design. One skill, three homes.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A brief with no off limit list gives the run full reach by default. Default reach is the trap.</p></div>
+</section><section class="d6"><h2>Part 3. Check points and review craft</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A check point is a pause with a job: read the plan or the draft, steer, then let the run go on.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ P[Pause at check point] --&gt; R[Read: plan, draft, or file list]
+ R --&gt; Q{Good?}
+ Q --&gt;|yes| G[Run goes on]
+ Q --&gt;|no| S[Steer: one clear fix]
+ S --&gt; R</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Read the plan check point with care. Plan faults cost the most if they run.</li><li>At a draft check point, read for facts and form, in that order.</li><li>Steer with one clear fix per turn. Vague steer text gives vague fixes.</li><li>Check the file list before any bulk write or delete step.</li><li>Log your steer calls. The log is your audit trail for the run.</li></ul>
+<p>Review speed grows with fixed forms. Ask for the same check form each time: goal, steps done, files touched, risks.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A check point you click past with no read is a check in name only. The exam tests this split.</p></div>
+</section><section class="d5"><h2>Part 4. File safety and scope</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> File reach is the risk core of Cowork. Scope first, work next.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ S[Scope: one folder or file set] --&gt; W[Work in scope]
+ B[Backup of key files] --&gt; W
+ W --&gt; D[Diff or sum of changes]
+ D --&gt; A[You accept or roll back]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Work on a copy for high value files. Keep the source set safe.</li><li>One task, one scope. Wide scope plus a vague goal is the worst pair.</li><li>Ask for a change sum at the end: files made, files changed, files cut.</li><li>Roll back beats repair when a run goes wrong early. Stop, reset, re-brief.</li><li>Keep secrets and client files out of scope unless rules allow the share.</li></ul>
+<p>Scope rules here mirror MCP roots and subagent tool lists. Least reach is one rule in many forms.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> The run can only harm what it can reach. Scope is the strongest safety tool you hold.</p></div>
+</section><section class="d6"><h2>Part 5. Team use patterns</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Teams win with shared briefs, shared check forms, and a shared file scope rule.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ B[Brief library] --&gt; R[Runs by team members]
+ C[One check form] --&gt; R
+ R --&gt; N[Notes: what works, what fails]
+ N --&gt; B</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Save briefs that work in a team library, with the task type as the name.</li><li>Use one check form for all runs, so reviews stay fast and even.</li><li>Post run notes: what the brief missed, what the check caught.</li><li>Fix the brief library from run notes. The library is a live asset.</li><li>New team members start on low risk tasks with tight scope.</li></ul>
+<p>This is enablement craft: CCAR-P D6 and D7 in work form.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A team with no brief library pays the same learn cost on each run.</p></div>
+</section>
+<section class="d1"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: goal, files, steps, check points. Four parts in each Cowork task.</li><li>CCAR-P links: D1 agent patterns part, D6 stakeholder and lifecycle part.</li><li>Trap pair: a check point with no read is no check.</li><li>Trap pair: scope is safety. Wide scope plus vague goal is the worst pair.</li></ul></div></section>
+</main></body></html>
