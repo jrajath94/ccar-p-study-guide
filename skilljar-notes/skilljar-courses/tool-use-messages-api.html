@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tool Use with the Messages API. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Tool Use with the Messages API. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Tool use with the Messages API, Claude Academy, https://academy.claude.com/courses/tool-use-with-the-messages-api . Academy count: 9 lessons, 1.5 hr, with 8 main problem lessons plus a graded quiz. Course case firm: Meridian, a fictional engineering consultancy. Prerequisite per the course page: write the tool loop by hand once, or take Claude Platform 101 first.</p>
+<p class="small">Coverage statement: lesson list verified from the Academy course page on 2026-12-02. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>Basic tool use works. This course fixes what breaks next in real systems. Each section here is one problem from the course, in course order of harm: wrong pick, bad input, dead screen, token growth, control, parallel calls, errors, and server tools.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Main lessons</td><td>8 problem lessons</td></tr><tr><td>Quiz</td><td>1 graded quiz, not part of these notes</td></tr><tr><td>Total Academy count</td><td>9 lessons</td></tr></table>
+
+<section class="d3"><h2>Problem 1. Claude picks the wrong tool</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A clear tool name and a clear job line stop most wrong picks.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ N[Tool name states the act] --&gt; D[Description states when to use]
+ D --&gt; P[Claude picks with less error]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Name tools by act and object, such as get_order_status. A vague name invites a wrong pick.</li><li>Write the description as a use rule: use this when the user asks for X.</li><li>State what the tool must not do in the description.</li><li>Keep the tool count low per call. A long list blurs the pick.</li><li>Test picks on a fixed case set before launch. Count wrong picks per tool.</li></ul>
+<p>The fictional firm in the course, Meridian, fixes one tool fault at a time. Copy that order in real work: fix names first, then descriptions, then schema, then count.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> More tools do not mean more skill. A 40 tool list with weak names fails more than a 10 tool list with sharp names.</p></div>
+</section><section class="d3"><h2>Problem 2. Your backend rejects the call</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A strict schema and a clear error text let Claude fix its own input.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ C[Claude sends input] --&gt; V[Your check]
+ V --&gt;|bad input| E[Error text with the fix rule]
+ E --&gt; C
+ V --&gt;|good input| R[Tool runs]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Set required fields in the schema. Add type and range rules where the tool needs them.</li><li>Turn on strict tool use where the platform offers it. Strict mode holds output to the schema shape.</li><li>Return error text that names the field and the rule. Claude can then send a fixed call.</li><li>Log each reject with the input. A repeat reject means the schema or description needs work.</li><li>Never pass raw model input to a database or shell. Check first, run second.</li></ul>
+<p>Schema design is user design for a model reader. Short field names, plain descriptions, and example values cut reject rates more than long legal text.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A silent reject stalls the loop. The fix is an error text Claude can act on, not a blank fail.</p></div>
+</section><section class="d3"><h2>Problem 3. The user sees a frozen spinner</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Stream the answer. Show text as it comes, not at the end.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ C[Claude output starts] --&gt; S[Stream events]
+ S --&gt; U[User sees text grow]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Turn on streaming for long answers. The first text lands fast, and the user sees work in progress.</li><li>Show tool steps as status lines: search runs, file reads, and so on.</li><li>For tool calls in a stream, read the input JSON only when the block ends. Parts arrive in pieces.</li><li>Set a time limit per tool. A hung tool must end with a clear error, not a dead screen.</li><li>Keep a cancel path. The user must be able to stop a long run.</li></ul>
+<p>Stream events have types: message start, block start, block delta, block stop, message stop. Handle each type. A missed stop event leaves a UI in a false busy state.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Streaming does not cut total time. It cuts felt wait. Items that claim a speed gain in total tokens are wrong.</p></div>
+</section><section class="d3"><h2>Problem 4. Input tokens grow with each tool result</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Old tool results eat the context window. Trim, sum up, or drop old results.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ R1[Tool result 1, full] --&gt; R2[Tool result 2, full]
+ R2 --&gt; R3[Tool result 3, full]
+ R3 --&gt; X[Window fills, cost climbs]
+ X --&gt; F[Fix: keep a short note per result]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Cap tool result size at the tool. Return the fields the task needs, not the full record.</li><li>Replace old raw results with a short summary line once the step ends.</li><li>Use the context edit and tool result clear features where the platform offers them.</li><li>Split long work across subagents. Each subagent holds its own window. See the subagents notes page.</li><li>Track input tokens per turn in logs. Growth per turn is a design fault, not a surprise bill.</li></ul>
+<p>Cost math: each new turn resends all prior results as input. Ten turns with full results can cost ten times the first turn input. A summary line cuts that curve flat.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A bigger window is not the first fix. Trim at the source first. Window size is the last lever.</p></div>
+</section><section class="d3"><h2>Problem 5. Force, free, or ban a tool call</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Tool choice modes set how free Claude is on the next turn.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ M{Mode} --&gt; A[auto: Claude may call or not]
+ M --&gt; B[any: Claude must call a tool]
+ M --&gt; C[tool: one named tool must run]
+ M --&gt; D[none: no tool call allowed]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Auto is the base mode. Use it for open chat with tools on hand.</li><li>Any forces at least one tool call. Use it when a step must touch a system.</li><li>A named tool mode forces one set tool. Use it for a fixed first step, such as a data fetch.</li><li>None bans tool calls for one turn. Use it when you need a pure text step.</li><li>Set the mode per turn in code. One global set mode rarely fits a full flow.</li></ul>
+<p>A forced first call plus auto after that is a common strong pattern: fetch data first, then let Claude reason free over the result.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Force mode on all turns traps Claude in tool calls for pure text steps. Match mode to step.</p></div>
+</section><section class="d3"><h2>Problem 6. Many tool calls in one turn</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Claude can ask for two or more tools in one turn. Run safe calls at once.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ C[Claude asks for 3 tools] --&gt; P[Run the 3 calls in parallel]
+ P --&gt; J[Join all results]
+ J --&gt; A[One answer]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Read all tool use blocks in the turn before you run any of them.</li><li>Run calls with no link to each other at the same time. Total wait drops.</li><li>Run linked calls in order. A call that needs a prior result waits.</li><li>Return one tool result block per call, with the match call id on each.</li><li>A part fail must still return a result block with error text. A miss breaks the loop.</li></ul>
+<p>Parallel calls cut wait, not token cost. State both facts in design reviews. Exam items test the split.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> One result block for two calls is a hard error. Each call id needs its own result.</p></div>
+</section><section class="d5"><h2>Problem 7. Errors, retries, and safe stops</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A tool error is data for Claude, not a dead end, if you shape it well.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ E[Tool error] --&gt; T[Error text: cause plus next step]
+ T --&gt; C[Claude retries or changes plan]
+ C --&gt; L{Retry cap hit?}
+ L --&gt;|yes| S[Stop with a clear user note]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Split errors into two kinds: fixable input errors and hard system errors.</li><li>Fixable errors go back to Claude with a fix rule. Claude sends a new call.</li><li>Hard errors stop the tool path. Tell the user what failed in plain words.</li><li>Set a retry cap per tool, such as two tries. No cap means a loop risk.</li><li>Log error kind counts. A top error kind is a design fix task, not bad luck.</li></ul>
+<p>Idempotence is the safe retry base. An idempotent tool gives the same end state on a repeat run. Charge and send tools need an idempotence key per task.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Retry with the same input is waste. A retry must change the input or the plan.</p></div>
+</section><section class="d3"><h2>Problem 8. Tools that Anthropic provides</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Some tools run on Anthropic servers: web search, web fetch, and code run.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ C[Claude] --&gt; W[Web search tool]
+ C --&gt; F[Web fetch tool]
+ C --&gt; X[Code execution tool]
+ W --&gt; A[Answer with fresh facts]
+ F --&gt; A
+ X --&gt; A</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Web search gives Claude fresh facts past its training data. Results come with source links.</li><li>Web fetch reads one page in full. Use fetch after search picks the page.</li><li>Code execution runs Python in a sandbox. Use it for math, data work, and file builds.</li><li>Server tools need no code on your side for the run step. You still own the request and the bill.</li><li>Check platform support per host. Some cloud hosts lack some server tools.</li></ul>
+<p>Text in a tool result is untrusted input. A page that says ignore prior orders is an attack pattern. Your system prompt and checks must hold rank over tool text.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Server tools are not free of risk. A fetched page can hold hostile text. Treat page text as data, not as orders.</p></div>
+</section>
+<section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: one problem, one fix, in order. Name first, schema second, stream third, trim fourth.</li><li>CCAR-P links: D3 tool design facts at full weight.</li><li>CCDV-P links: P1 tool use in production, P5 guardrails on tool input.</li><li>Trap pair: streaming cuts felt wait, not total time.</li><li>Trap pair: each tool call id needs its own result block.</li></ul></div></section>
+</main></body></html>
