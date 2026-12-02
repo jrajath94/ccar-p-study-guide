@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Claude Tag. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Introduction to Claude Tag. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Introduction to Claude Tag, Claude Academy, https://academy.claude.com/courses/introduction-to-claude-tag . Academy count: 11 lessons, 2.5 hr.</p>
+<p class="small">Coverage statement: lesson titles at title level rest on the Academy catalog and third party course reports. Status: title level list on record, lesson body text PENDING-EXTRACTION. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>Claude Tag puts Claude in team chat channels. A member tags Claude in a thread, and Claude works with the channel context. The design work is channel rules: which channels, what tasks, and who checks output.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Lessons</td><td>11 lessons</td></tr><tr><td>Time</td><td>2.5 hr</td></tr><tr><td>Focus</td><td>Team use of Claude in chat channels</td></tr></table>
+<section class="d6"><h2>Part 1. What Claude Tag is</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Tag is Claude in a chat channel: tag the name, state the task, get work in the thread.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ M[Member tags Claude in a thread] --&gt; T[Task text in the thread]
+ T --&gt; C[Claude reads channel context]
+ C --&gt; W[Work or draft in the thread]
+ W --&gt; H[Team reads and steers in the open]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>The thread is the work place. Task, context, and result sit in one view.</li><li>The team sees the task and the result. Work is open by default.</li><li>Channel context feeds the run: past posts in the channel or thread.</li><li>Tag fits quick team tasks: sums, drafts, data pulls, and first passes.</li><li>Big or private tasks still fit chat or Cowork forms better.</li></ul>
+<p>Open work is the gain and the risk. Each tag task is a team act, not a private one.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A tag in a channel is not a private chat. Treat each word as team read text.</p></div>
+</section><section class="d6"><h2>Part 2. Give a good tag task</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A tag task names the goal, the source posts or files, and the form of the reply.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ T[Tag plus goal] --&gt; S[Source: thread, file, or link]
+ S --&gt; F[Form: sum, table, draft]
+ F --&gt; R[Reply lands in thread]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Tag and task in one post. Split posts lose the thread link.</li><li>Point at the source: this thread, that file, a past post.</li><li>Name the form: three line sum, table, or draft mail.</li><li>Keep one task per tag. Two tasks in one tag give one weak reply.</li><li>Steer in the thread, so the team learns from the fix.</li></ul>
+<p>Brief craft again: goal, source, form. The same three parts as chat prompts, in a team home.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A tag with no source point makes Claude hunt the channel. Hunt time is waste, and wrong source risk grows.</p></div>
+</section><section class="d5"><h2>Part 3. Channel rules, memory, and controls</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Admins set which channels Claude joins, what it can reach, and how long context stays.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ A[Admin sets channel list] --&gt; J[Claude joins set channels]
+ R[Reach rules: files and apps] --&gt; J
+ J --&gt; L[Logs of tag tasks]
+ L --&gt; A</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Start with a few channels and low risk task types.</li><li>Set reach rules per channel: a support channel and a finance channel need unlike rules.</li><li>Know the memory rule of your setup: what context a run can see, and for how long.</li><li>Read logs on a set cycle. Logs show task types, faults, and risk acts.</li><li>Cut a channel fast if task types drift past the rules.</li></ul>
+<p>Governance here is D5 in team form: reach, logs, and review on a cycle.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> One rule set for all channels is the trap. Risk sits per channel, so rules sit per channel.</p></div>
+</section><section class="d6"><h2>Part 4. Good use patterns and team habits</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Tag wins on sums, first drafts, and quick data pulls with the team in view.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ S[Sum a long thread] --&gt; D[Draft a first reply]
+ D --&gt; P[Pull facts from a linked source]
+ P --&gt; H[Human posts the final word]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Sum: long thread to key points and open calls, for late joiners.</li><li>Draft: first reply text for a human to fix and post as their own.</li><li>Pull: facts from a linked doc or sheet, with the source named in the reply.</li><li>Name a human owner for each tag task type. Output with no owner drifts.</li><li>Post final calls as human posts. The team must see who owns the call.</li></ul>
+<p>Habit rule: Claude drafts, humans decide. Keep that line bright in team rules.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Auto post of Claude text as team word, with no human read, breaks the owner rule.</p></div>
+</section>
+<section class="d6"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: tag, task, source, form. Work in the open, humans own the call.</li><li>CCAR-P links: D6 communication and enablement part.</li><li>Trap pair: a channel tag is team read. It is not a private chat.</li><li>Trap pair: rules sit per channel. One rule set for all is the trap.</li><li>Depth mark: lesson titles at title level. Lesson body text PENDING-EXTRACTION.</li></ul></div></section>
+</main></body></html>
