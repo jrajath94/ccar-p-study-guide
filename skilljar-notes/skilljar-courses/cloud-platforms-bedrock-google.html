@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude on Amazon Bedrock and Google Cloud. Combined Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Claude on Amazon Bedrock and Google Cloud. Combined Deep Notes</h1>
+<div class="card fact"><p class="small">Source courses: Claude with Amazon Bedrock, https://academy.claude.com/courses/claude-with-amazon-bedrock , 65 lessons, 8 hr. Claude on Google Cloud, https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai , 66 lessons, 8.5 hr. Skilljar counts: 73 and 75 lessons. Count conflicts on record. Both counts stand.</p>
+<p class="small">Coverage statement: lesson list verified from the Academy course page on 2026-12-02. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>Two clouds, one model, one skill spine. This page teaches the shared core once, in full, then sets the delta in one table. Read the core, then the table, then the core once more.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Bedrock groups</td><td>Intro 1, API 9, Prompt 6, Tools 13, RAG 10, MCP 12, Agents 7, plus quizzes in the 65 count</td></tr><tr><td>Google groups</td><td>API 10, Prompt 6, Tools 14, RAG 10, MCP 12, Agents and workflows 8, plus quizzes in the 66 count</td></tr></table>
+
+<section class="d3"><h2>Shared core 1. Same Claude, new front door</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Bedrock and Google Cloud sell Claude inside their cloud. The model skill set is the same.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ Y[Your app] --&gt; D{Front door}
+ D --&gt;|AWS| B[Amazon Bedrock API]
+ D --&gt;|Google| G[Google Cloud Agent Platform]
+ B --&gt; C[Claude model]
+ G --&gt; C</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>The request shape stays near the base API shape: model, system, messages, tools, caps.</li><li>Auth changes: cloud identity and access rules replace the plain API key flow.</li><li>Billing changes: the cloud bill holds the model cost, in the cloud account.</li><li>Data rules change: region, retention, and compliance terms come from the cloud deal.</li><li>Both courses teach the same skill spine: API use, prompt craft, tools, RAG, MCP, agents.</li></ul>
+<p>Course size facts: Bedrock course, 65 Academy lessons in 7 groups. Google course, 66 Academy lessons in 6 groups. Skilljar counts: 73 and 75. Count conflicts stand on record in the manifest.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A new door does not mean a new model. Items that claim a Bedrock only Claude model are false.</p></div>
+</section><section class="d2"><h2>Shared core 2. Prompt craft, tools, and RAG on both clouds</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> The mid course spine is one spine on both hosts, with host names on the doors.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ P[Prompt craft plus eval loop] --&gt; T[Tool use with JSON Schema]
+ T --&gt; R[RAG: chunk, embed, hybrid search]
+ R --&gt; M[MCP servers and clients]
+ M --&gt; A[Agents and workflows]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Prompt craft: tags, examples, output shape, and an eval set to score change. Same rules as the base API course.</li><li>Tool use: JSON Schema inputs, batch tool calls, and built-in style tools per host support.</li><li>RAG: chunk, embed, word plus vector search, rerank, and contextual retrieval for hard sets.</li><li>MCP: same protocol. The server and client code ports across hosts with small host edits.</li><li>Agents: chain, parallel, route patterns, plus Claude Code and computer use on the Bedrock path.</li></ul>
+<p>Contextual retrieval adds a context line per chunk before index. Both cloud courses teach it in the RAG group. Test gain on your set before you pay the index cost.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Rerank is a second sort pass on search results. It lifts top result quality at a small cost per query.</p></div>
+</section><section class="d5"><h2>Shared core 3. Features, limits, and host checks</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Each host lacks some base features. Check the support list before you design.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ F[Feature wish list] --&gt; C{Host support list}
+ C --&gt;|yes| B[Build on host]
+ C --&gt;|no| R[Redesign or base API]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Extended thinking, vision, PDF, and prompt caching sit in both courses as core skills.</li><li>Batch API support lacks on Amazon Bedrock for the evals course flow, per the evals course page.</li><li>Some Agent Skills, code execution, and MCP connector features lack on Bedrock and Google managed hosts, per the Platform 101 page.</li><li>Model ids and names differ per host. Read ids from host docs at build time.</li><li>Region choice sets data law facts. Pick region by law first, cost second.</li></ul>
+<p>Keep a feature matrix per project: rows are features, cols are hosts, cells are yes or no with a doc date. The matrix is a top FDE and CCAR-P D3 work product.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Design first, host check last is the trap order. Host check comes at design start.</p></div>
+</section><section class="d3"><h2>Delta table. Bedrock versus Google Cloud</h2>
+<table><tr><th>Topic</th><th>Amazon Bedrock</th><th>Google Cloud</th></tr>
+<tr><td>Access path</td><td>AWS account with Bedrock access</td><td>Google Cloud account with Agent Platform access</td></tr>
+<tr><td>Course groups</td><td>7 groups: intro, API, prompt, tools, RAG, MCP, agents</td><td>6 groups: API, prompt, tools, RAG, MCP, agents and workflows</td></tr>
+<tr><td>Lesson counts</td><td>65 Academy, 73 Skilljar, conflict on record</td><td>66 Academy, 75 Skilljar, conflict on record</td></tr>
+<tr><td>RAG group size</td><td>10 lessons</td><td>10 lessons</td></tr>
+<tr><td>Tool group size</td><td>13 lessons</td><td>14 lessons</td></tr>
+<tr><td>MCP group size</td><td>12 lessons</td><td>12 lessons</td></tr>
+<tr><td>Special note</td><td>Agents group centers on Claude Code and computer use</td><td>MCP project calls the Claude API direct, so an API key is a course need</td></tr>
+</table></section>
+<section class="d5"><h2>Deep dive. Cost, region, and quota plan for cloud hosts</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Cloud Claude cost sits in the cloud bill. Plan region, quota, and caps at design time.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ R[Region pick by law] --&gt; Q[Quota ask per model]
+ Q --&gt; C[Caps and alerts in the cloud bill]
+ C --&gt; L[Logs per team and task]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Pick region by data law first. A cheap region that breaks law is no pick at all.</li><li>Ask for model quota early. A pilot that hits a quota wall in demo week loses trust.</li><li>Set bill alerts per account or project. A silent bill is a design fault.</li><li>Tag calls by team and task in logs. Cost per task feeds the model route rules.</li><li>Test the same eval set on the host. Host facts can shift small score and cost facts.</li></ul>
+<p>DEPTH-PENDING: this deep dive rests on standard cloud practice and the course group lists. No lesson level read for quota steps in this run.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Quota is a design input, not an ops surprise. Ask in week one.</p></div>
+</section><section class="d4"><h2>Platform delta table and memory hooks</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Delta: auth. Bedrock uses AWS identity rules. Google uses Google Cloud identity rules.</li><li>Delta: home. Bedrock lives in an AWS account. Google Claude lives in a Google Cloud project.</li><li>Delta: course shape. Bedrock has a course intro group and an Agents group with Claude Code and computer use. Google has an Agents and workflows group.</li><li>Delta: counts. Bedrock 65 Academy, 73 Skilljar. Google 66 Academy, 75 Skilljar. Conflicts on record.</li><li>Hook: same model, same spine, new door, new rules.</li></ul></div></section>
+</main></body></html>
