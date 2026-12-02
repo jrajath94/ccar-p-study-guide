@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Fluency Family. Combined Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>AI Fluency Family. Combined Deep Notes</h1>
+<div class="card fact"><p class="small">Source courses: AI Fluency: Framework and foundations (14 lessons, 4 hr), AI capabilities and limitations (13 lessons, 3.5 hr), AI Fluency for builders (9 lessons, 3 hr), and the audience variant courses, all on Claude Academy. URLs sit in the lesson table. Framework authors per the course page: Rick Dakan and Joseph Feller, with Anthropic.</p>
+<p class="small">Coverage statement: lesson list verified from the Academy course page on 2026-12-02. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>One frame, many rooms. The Fluency family teaches one work frame and one machine model, then runs both on the work of each group. This page holds the shared core in full and maps each variant. Read the core once, well.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>AI Fluency: Framework and foundations</td><td>14 lessons, 4 hr, the core frame</td></tr><tr><td>AI capabilities and limitations</td><td>13 lessons, 3.5 hr, the machine side</td></tr><tr><td>AI Fluency for builders</td><td>9 lessons, 3 hr, FDE Core block</td></tr><tr><td>AI Fluency for creative work</td><td>8 lessons, 5 hr</td></tr><tr><td>AI Fluency for educators</td><td>4 lessons, 1.5 hr</td></tr><tr><td>AI Fluency for K-12 educators</td><td>10 lessons, 3 hr</td></tr><tr><td>AI Fluency for pK-12 Train the Trainer</td><td>4 lessons, 45 min</td></tr><tr><td>Teaching AI Fluency, for facilitators</td><td>7 lessons</td></tr><tr><td>AI Fluency for nonprofits</td><td>9 lessons, 4 hr</td></tr><tr><td>AI Fluency for small businesses</td><td>8 lessons, 3.5 hr</td></tr><tr><td>AI Fluency for students</td><td>5 lessons, 3 hr</td></tr></table>
+
+<section class="d6"><h2>The 4D frame. One frame for all Fluency courses</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Work with AI in four acts: hand off, describe, judge, and own.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ D1[Delegation: pick what AI does] --&gt; D2[Description: say the task clear]
+ D2 --&gt; D3[Discernment: judge the output]
+ D3 --&gt; D4[Diligence: own what ships]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Delegation: split the work. AI takes draft and bulk. You keep judgment calls.</li><li>Description: state goal, facts, limits, and output shape in plain words.</li><li>Discernment: check output for fact, fit, and tone before use.</li><li>Diligence: you own the end result. Your name on it means your check on it.</li><li>The frame comes from Dakan and Feller, built with Anthropic, per the course page. License on the core course: CC BY-NC-SA 4.0.</li></ul>
+<p>Each audience course in the family runs the same four acts on its own work type. Learn the frame once here. The variant table at the end of this page maps each course.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> AI wrote it is no shield. Diligence puts the duty on the human who ships the work.</p></div>
+</section><section class="d5"><h2>Property 1 and 2. Next token prediction and knowledge</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Claude builds text one token at a time, from patterns in training data.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ T1[Token] --&gt; T2[Next token pick]
+ T2 --&gt; T3[Next token pick]
+ T3 --&gt; A[Full answer text]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>A token is a text piece, near a word part. The model picks the next token by pattern fit.</li><li>Well worn paths give strong output: summary, format change, common code shapes.</li><li>New or rare facts give weak output. The pick still sounds smooth. Smooth is not true.</li><li>Knowledge is what training data held: strong on common, recent in bulk, and much repeated facts.</li><li>Weak spots: rare facts, fresh facts, niche facts, and facts with dispute. Bring your own source for those.</li></ul>
+<p>Fix for a knowledge gap: give the source in the prompt, or use search tools. Fix for a prediction gap: give examples and a set shape so the path is well worn.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A sure tone is a style, not a proof. Fluency in an answer tells you zero about truth.</p></div>
+</section><section class="d5"><h2>Property 3 and 4. Working memory and steerability</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> The context window is all the model can see now. Orders steer, but steer force has limits.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ W[Context window: all input now] --&gt; A[Attention spreads thin on long input]
+ S[Short concrete order] --&gt; G[Strong steer]
+ L[Long abstract order] --&gt; B[Weak steer]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Working memory is the context window. Text out of the window does not exist for the model.</li><li>A fresh session starts blank. No memory of past sessions lives in the model.</li><li>Attention is not even. Mid text in a long input gets less weight. Put key facts at the start or the end.</li><li>Short, concrete, checkable orders steer best: as a table, under 100 words, cite the source.</li><li>Long chains of vague asks steer worst. Split them into steps with a check per step.</li></ul>
+<p>Diagnostic from the course: on an odd output, name the property at fault, place the task on the weak to strong scale, then apply the fit fix. No blind retry.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> It forgot is often it never saw it in this window. Check the window before you blame the model.</p></div>
+</section><section class="d6"><h2>For builders. The 4D frame on product work</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Builders add two tools: acceptance tests first, and a ship or stop call at the end.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ B[Brief with values and limits] --&gt; AT[Acceptance test: define done]
+ AT --&gt; W[AI builds]
+ W --&gt; J[Judge code on five lenses]
+ J --&gt; C{Ship, fix, or stop}</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Write a reusable brief: product values, user facts, and hard limits in one page.</li><li>Define done before code: acceptance tests state what pass means.</li><li>The Description Chain runs from a messy user need to a sharp task text, step by step.</li><li>Judge AI code on more than it runs: fit, risk, clarity, cost, and user effect.</li><li>Own the ship call. Feedback loops and tests are the safety net for that call.</li></ul>
+<p>Course facts: the builders course is a joint work of Anthropic and CodePath, per its page. Inner loop is the fast build cycle. Outer loop is the product judgment cycle. Keep both loops in view.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> It works is too low a bar for shipped code. The builders course sets taste and judgment as the bar.</p></div>
+</section><section class="d6"><h2>Audience variants. Same frame, new work type</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Each variant course runs the 4D frame on one group and its daily work.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ F[4D core frame] --&gt; S[Students: study work]
+ F --&gt; E[Educators: class work]
+ F --&gt; N[Nonprofits: mission work]
+ F --&gt; B[Small business: shop work]
+ F --&gt; C[Creative work: art and media]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Students: AI help for study with honest work rules and skill growth kept in view.</li><li>Educators and K-12 educators: lesson plans, feedback drafts, and class safe use rules.</li><li>Train the Trainer and Teaching AI Fluency: how to teach the frame to a group.</li><li>Nonprofits: mission work with tight staff and funds, with care on donor and client data.</li><li>Small businesses: daily ops help, with owner judgment on money and customer acts.</li><li>Creative work: draft range from AI, with human taste as the pick and polish step.</li></ul>
+<p>FDE link: AI Fluency for Builders sits in the FDE Core block. The core frame course feeds the FDE adoption work: users learn the frame, then use spreads.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> The frame does not change per group. The examples and risks change. An exam item that swaps the frame per group is wrong.</p></div>
+</section>
+<section class="d4"><h2>Exam links and memory hooks for the Fluency family</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: hand off, describe, judge, own. Four D words in order.</li><li>Hook: token, knowledge, memory, steer. Four machine properties in order.</li><li>CCAR-P links: D1 solution fit, D5 risk habits, D6 stakeholder work.</li><li>FDE path: Framework and foundations feeds Core. Builders sits in Core.</li><li>Trap pair: smooth text is style. Proof needs a source check.</li></ul></div></section>
+</main></body></html>
