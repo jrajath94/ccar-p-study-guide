@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Building with the Claude API. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Building with the Claude API. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Building with the Claude API, Claude Academy, https://academy.claude.com/courses/building-with-the-claude-api . Academy count: 67 lessons, 9 hr. Skilljar count: 75 lessons. Count conflict on record. Both counts stand. No silent merge.</p>
+<p class="small">Coverage statement: lesson list verified from the Academy course page on 2026-12-02. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>This is the core developer course. It runs from a first API call to full agent systems. Read it in order. Each section here maps to one course section. Terms get a plain meaning at first use.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Accessing Claude with the API</td><td>9 lessons</td></tr><tr><td>Prompt engineering techniques</td><td>6 lessons</td></tr><tr><td>Tool use with Claude</td><td>13 lessons</td></tr><tr><td>RAG and agentic search</td><td>7 lessons</td></tr><tr><td>Extended features and prompt caching</td><td>part of the 67 lesson Academy count</td></tr><tr><td>Model Context Protocol</td><td>11 lessons</td></tr><tr><td>Anthropic apps: Claude Code and computer use</td><td>4 lessons</td></tr><tr><td>Agents and workflows</td><td>8 lessons</td></tr><tr><td>Section count note</td><td>Academy page lists 7 named groups. Task brief and Skilljar list name 9 groups. This page uses 9 groups and marks the split.</td></tr></table>
+<p class="small">DEPTH-PENDING: two groups, extended features and prompt caching, rest on the Academy learn list and public Anthropic docs. A lesson level read of those two groups has no entry in this run.</p>
+<section class="d3"><h2>Section 1. Access with the API. First call, key, and request shape</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Your code sends a text request. Claude sends a text answer back.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ A[Your code] --&gt; B[API request with key]
+ B --&gt; C[Claude model]
+ C --&gt; D[Response with text and usage]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Make an API key in the Claude Console. Keep the key in a secret store, not in code.</li><li>A request holds a model name, a max token count, and a list of messages.</li><li>Each message has a role, user or assistant, and content blocks.</li><li>The response holds content blocks, a stop reason, and token usage counts.</li><li>Read usage on each call. Usage is the base for cost control later.</li></ul>
+<p>The Messages API is stateless. Stateless means the server keeps no chat memory for you. Your code sends the full history on each turn. This one fact drives context cost, caching, and session design in later sections.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A key in source code is a leak. An exam item with a key in code wants the secret store answer.</p></div>
+</section><section class="d2"><h2>Section 2. System prompt, temperature, and stop control</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> The system prompt is a standing order. It sets role and rules for all turns.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ S[System prompt: role and rules] --&gt; M1[User turn 1]
+ M1 --&gt; R1[Answer 1]
+ R1 --&gt; M2[User turn 2]
+ M2 --&gt; R2[Answer 2]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Put stable rules in the system prompt. Put task data in user turns.</li><li>Temperature sets answer spread. Low values give steady answers. High values give varied answers.</li><li>Max tokens sets the answer length cap. A hit cap ends the answer mid text.</li><li>Stop sequences end output at a marker you choose.</li><li>Watch the stop reason field. It tells you why output ended.</li></ul>
+<p>For data extraction, use a low temperature and a strict output shape. For draft ideas, a mid temperature gives range. Match the dial to the risk of the task, not to habit.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Temperature does not add facts. A high temperature answer can sound sure and still hold a false fact.</p></div>
+</section><section class="d2"><h2>Section 3. Prompt craft. Clear task, XML tags, and examples</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A good prompt says the task, the data, and the output shape in plain parts.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ T[Task line] --&gt; X[XML tags split the parts]
+ X --&gt; E[One or two examples]
+ E --&gt; O[Answer in the set shape]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>State the task in one short line at the top.</li><li>Wrap data in XML tags, one tag pair per part. Tags stop data and orders from a mix up.</li><li>Add examples of the exact output shape you want. One example often beats ten rule lines.</li><li>Name the output shape: fields, order, and length.</li><li>Tell the model what to do with a gap: say not found, do not invent.</li></ul>
+<p>Prompt craft is a test loop, not a one shot art. Change one part at a time. Score the change on a fixed test set. Section 6 of this course and the evals course give the full loop.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A long rule list with no example is weak. Exam items rank a prompt with examples and tags above a prompt with rules alone.</p></div>
+</section><section class="d3"><h2>Section 4. Tool use with Claude. The four step loop</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Claude can ask your code to run a tool. Your code runs it and sends the result back.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ U[User ask] --&gt; C[Claude picks a tool]
+ C --&gt; R[Your code runs the tool]
+ R --&gt; B[Tool result goes back]
+ B --&gt; A[Claude writes the answer]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Define each tool with a name, a plain description, and an input schema in JSON Schema form.</li><li>Claude reads the ask and the tool list. Claude emits a tool use block with input values.</li><li>Your code checks the input, runs the tool, and returns a tool result block.</li><li>Claude reads the result and writes the final answer, or asks for one more tool.</li><li>Your code owns all side effects. Claude never runs code on its own in this loop.</li></ul>
+<p>Tool choice control has three main modes. Auto lets Claude pick. Any forces a tool call. A named mode forces one set tool. Use a forced mode for fixed pipelines. Use auto for open chat.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> The model does not run the tool. Items that say Claude calls your database direct are false. Your code is the hand.</p></div>
+</section><section class="d3"><h2>Section 5. Search over your own data. Chunk, embed, and rank</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Search finds the right text first. Claude then answers from that text only.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ D[Your documents] --&gt; K[Cut into chunks]
+ K --&gt; V[Vector index plus word index]
+ Q[User question] --&gt; V
+ V --&gt; T[Top chunks]
+ T --&gt; C[Claude answer with sources]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Cut long documents into chunks. A chunk is a small text part, often a few hundred tokens.</li><li>Turn each chunk into a vector, a list of numbers that holds meaning. Store vectors in an index.</li><li>Add a word search index too. BM25 is a word match rank method. Word match wins on exact names and codes.</li><li>Merge both result lists. This mix has the name hybrid search.</li><li>Send top chunks to Claude with an order: answer from these parts, name the source.</li></ul>
+<p>Contextual retrieval adds a short context line to each chunk before the index step. The line names the parent document and the place of the chunk. Match quality rises on large sets. Cost rises too, so test it on your set first.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Big chunks waste tokens and blur the match. One chunk size for all data types is a trap answer.</p></div>
+</section><section class="d2"><h2>Section 6. Extra features. Thinking, vision, PDF, and citations</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Claude can show work steps, read images and PDF files, and point to sources.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<svg width='100%' height='120' viewBox='0 0 640 120' role='img' aria-label='Four feature boxes'><rect x='5' y='30' width='145' height='60' fill='#ede9fe' stroke='#7c3aed'/><text x='20' y='65' font-size='14'>Thinking</text><rect x='165' y='30' width='145' height='60' fill='#e0f2fe' stroke='#0891b2'/><text x='180' y='65' font-size='14'>Vision</text><rect x='325' y='30' width='145' height='60' fill='#dcfce7' stroke='#059669'/><text x='340' y='65' font-size='14'>PDF read</text><rect x='485' y='30' width='150' height='60' fill='#fef3c7' stroke='#d97706'/><text x='500' y='65' font-size='14'>Citations</text></svg>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Extended thinking gives the model room to plan before the final answer. It costs tokens and time.</li><li>Vision input sends an image as a content block next to text. Claude reads charts, screens, and photos.</li><li>PDF input sends a full document. Claude reads text and page images.</li><li>Citations link answer claims back to source spans in the input documents.</li><li>Turn each feature on per task. Each feature adds cost, so each needs a task reason.</li></ul>
+<p>Match feature to proof need. A legal summary needs citations. A chart read needs vision. A plan task needs thinking. An exam item names the need first, then the feature.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Thinking mode is not free speed. Hard math gains from thinking. A short label task gains near zero and pays full cost.</p></div>
+</section><section class="d3"><h2>Section 7. Prompt caching and cost control</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A cache stores a prompt part once. Later calls read the stored part at a low rate.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ P1[Call 1: long stable prompt] --&gt; W[Cache write]
+ W --&gt; P2[Call 2 reads cache]
+ P2 --&gt; S[Low cost and low wait]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Mark a stable prompt part with a cache control block. Good parts: system prompt, tool list, long source text.</li><li>Keep the stable part byte for byte same across calls. One byte change breaks the match.</li><li>Put changeable data after the cache point. User input goes last.</li><li>Cache reads cost far less than fresh input tokens. Cache writes cost a bit more than base input.</li><li>A cache entry has a set life span. Warm the cache at peak start if the flow needs it.</li></ul>
+<p>Order in the request sets the cache reach. Tools, system, then messages. A change high in the order kills all cache parts below it. Freeze tool lists and system text in production.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A cache on a prompt that changes each call saves zero. Items with a new system prompt per call want a cache fix last, not first.</p></div>
+</section><section class="d3"><h2>Section 8. Model Context Protocol in the API course</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> MCP is one plug shape for tools and data. One server serves many apps.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ A[Your app] --&gt; C[MCP client]
+ C --&gt; S1[MCP server: files]
+ C --&gt; S2[MCP server: database]
+ C --&gt; S3[MCP server: web tools]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>An MCP server offers tools, resources, and prompts in one standard form.</li><li>Tools are actions the model can ask for. Resources are data the app can read in. Prompts are preset task texts the user can pick.</li><li>Your app holds an MCP client per server. The client finds the tool list at connect time.</li><li>The same server works in Claude apps, in your code, and in agent tools. No rewrite per host.</li><li>Deep protocol detail sits in the two MCP courses in this set. Read those next.</li></ul>
+<p>Use MCP when a tool set must serve more than one host, or when a team owns the tool set apart from the app team. For one app and one tool, a plain function tool has less cost.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> MCP is not a model feature. MCP is a wire rule set between apps and servers. Items that place MCP inside the model are wrong.</p></div>
+</section><section class="d1"><h2>Section 9. Agents and workflows. Chain, split, and route</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A workflow is a fixed path you set. An agent is a loop where Claude picks the next step.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ Q[Task] --&gt; R{Route by type}
+ R --&gt; C1[Chain: step by step]
+ R --&gt; P1[Split: parts in parallel]
+ R --&gt; A1[Agent loop for open tasks]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Chain pattern: output of step one feeds step two. Use for fixed tasks with clear stages.</li><li>Parallel pattern: split a task into parts, run parts at once, merge the results.</li><li>Route pattern: a first call sorts the task type, then sends the task to a fit path.</li><li>Agent loop: Claude acts, reads the result, and picks the next act. Cap turns and cost per run.</li><li>Add a check step at the end of each pattern. A second call can grade the first output.</li></ul>
+<p>Start with a workflow. Move to an agent loop only when the task path can not be set in advance. Keep a turn cap, a cost cap, and a stop rule on each agent run.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> An agent for a fixed form task is waste. Exam items pay for the most simple pattern that meets the goal.</p></div>
+</section>
+<section class="d2"><h2>Deep dive A. Streaming and structured output</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Streaming sends text in parts. Structured output forces a set shape.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ S[Stream events flow in] --&gt; U[UI shows text live]
+ J[JSON schema set] --&gt; O[Output in exact fields]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Stream when the answer is long or the user waits on screen. Read event types in order.</li><li>Use structured output when code must read the answer: set a schema, get fields, no parse hunt.</li><li>A schema with required fields stops half form answers.</li><li>Pair both: stream a long draft for a human, use structured output for machine steps.</li><li>Log the stop reason on stream end. A max token stop means a cut answer, not a done answer.</li></ul>
+<p>Structured output and strict tools share one idea: the schema is a contract. Contracts cut error fix loops in all later steps.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Free text for a machine step is a parse fault farm. Shape first for code readers.</p></div>
+</section><section class="d3"><h2>Deep dive B. Batch runs and file inputs</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Batch runs many calls at a low rate with no rush. Files turn big inputs into reusable parts.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ J[Job list of calls] --&gt; B[Batch queue]
+ B --&gt; R[Results land later]
+ F[Big file upload] --&gt; U[Use in many calls]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Use the Message Batches API for bulk work: eval runs, tag sweeps, nightly jobs.</li><li>Batch has a wait window. Rush work stays on the live API.</li><li>Upload a file once and cite it in many calls where the platform offers a files API.</li><li>PDF and image inputs ride as content blocks in the same message shape.</li><li>Track batch job ids and result files in your job log. A lost id is a lost job.</li></ul>
+<p>Cost rule: batch plus cache plus right tier model is the full low cost stack. Exam items often test the stack as one design.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Batch for a live chat answer is a wait trap. Match job type to time need.</p></div>
+</section><section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: code sends, Claude answers. Your code owns keys, tools, and memory.</li><li>CCAR-P links: D2 model and prompt facts, D3 tool and MCP facts, D4 eval base.</li><li>CCDV-P links: P1 production API use, P2 agent patterns.</li><li>Trap pair: workflow is a set path. Agent is a free loop with caps.</li><li>Trap pair: cache needs a stable prefix. Change kills the cache.</li></ul></div></section>
+</main></body></html>
