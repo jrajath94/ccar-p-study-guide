@@ -31,3 +31,29 @@
 
 - No page claims lesson body text. PENDING-EXTRACTION, DEPTH-PENDING, and PARTNER-TEXT-PENDING marks stand on pages and in the manifest.
 - No quiz was taken or built in Phase 3 and 4.
+
+## Deep review pass, added scope run, 2026-12-02
+
+Method: script split each page into sections and check Layer 1, Layer 2, Layer 3, Layer 4 markers in order per section. Pages in scope: all course pages, revision pages, FDE full course, decision rules pages, memory aids pages. Cheat sheets and the index hold no sections by design.
+
+Results:
+- Course pages in skilljar-courses: all teach sections hold the full 4 layer order. The closer section on each page (Exam links and memory hooks) is a hook card by design, not a teach section.
+- Revision pages: all domain sections hold the full 4 layer order. Closer sections (trap list, pilot plan template) are reference form by design.
+- FDE full course: GAP FOUND. All 11 course sections held Layer 1, 3, and 4 but no Layer 2 visual. FIX: a Layer 2 Mermaid visual model was added to each of the 11 course sections. Re-run shows 11 of 11 course sections in full 4 layer order. The PDF was rebuilt (14 pages). The pilot timeline and hooks closer sections are reference form by design.
+- Decision rules pages: lead section holds the full 4 layer order. Domain sections use the set form for this page type: a rule atom line plus an if-then table with a trap column per row. Layer 2 and Layer 3 sit in the lead section for the page as a whole. Recorded as a form variant per the page spec, not a content gap.
+- Memory aids pages: lead section holds the full 4 layer order. Anchor and hook sections are tables by design.
+- Cloud platforms page: the delta table sections are table form by design. Teach sections hold the full order.
+- STE prose on the 6 new pages and the rebuilt FDE page: 0 hard fails each.
+
+## Added scope deliverables
+
+- Decision rules pages: ccar-p/ccar-p-decision-rules.html, cc-developer-pro/ccdv-p-decision-rules.html, claude-fde/fde-decision-rules.html. CCDV-P and FDE rows hold visible UNVERIFIED tags. PDFs built for all three.
+- Memory aids pages: one per track, HTML plus PDF, copied into final/.
+- FINAL-MANIFEST.md updated with both sets. Zip rebuilt with both sets.
+
+## Push and visibility record
+
+- Push 1: 79 files to skilljar-notes/ plus skilljar-exam-sprint-final.zip at repo root. DONE ok=79 failed=0, zip ok=1 failed=0.
+- SHA proof, push 1: remote blob SHA MATCH on skilljar-notes/skilljar-courses/index.html, skilljar-notes/skilljar-courses/claude-101.html, skilljar-notes/claude-fde/fde-full-course.html, and skilljar-exam-sprint-final.zip. Remote count under skilljar-notes/: 79 blobs.
+- Push 2 (added scope): new and updated files only. No remote path was deleted in any push. push-dir adds and updates only.
+- Visibility: PATCH visibility public returned 200. Read back: private = false, visibility = public. Repo was already public at first read in this run; the PATCH and read back stand as proof of the set state.
