@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Author</title>
+<style>
+@font-face{font-family:'Anthropic Sans';font-weight:400;src:url('fonts/AnthropicSans-Regular.ttf') format('truetype');}
+@font-face{font-family:'Anthropic Sans';font-weight:700;src:url('fonts/AnthropicSans-Bold.ttf') format('truetype');}
+@font-face{font-family:'Anthropic Sans';font-weight:400;font-style:italic;src:url('fonts/AnthropicSans-Italic.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:400;src:url('fonts/Poppins-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:500;src:url('fonts/Poppins-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:600;src:url('fonts/Poppins-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-weight:700;src:url('fonts/Poppins-700-normal.woff2') format('woff2');}
+@page{size:8.5in 11in;margin:0.5in 0.55in 0.55in 0.55in;}
+:root{--ink:#1d1d1b;--mute:#5b5a55;--rule:#cfccc2;--do:#2e6b3a;--trap:#b0281c;--cue:#1d5a9e;--num:#a8551a;--add:#6b3fa0;}
+html,body{background:#fff;color:var(--ink);margin:0;}
+body{font-family:'Anthropic Sans',Poppins,Arial,sans-serif;font-size:9.3pt;line-height:1.55;}
+p,li{text-align:justify;hyphens:auto;}
+h1{font-size:17pt;margin:0 0 2pt;font-weight:700;letter-spacing:-0.01em;}
+h2{font-size:12pt;margin:12pt 0 4pt;font-weight:700;border-bottom:1.2pt solid var(--ink);padding-bottom:2pt;break-after:avoid;}
+h3{font-size:10pt;margin:8pt 0 2pt;font-weight:700;break-after:avoid;}
+.sub{color:var(--mute);font-size:9pt;margin:0 0 6pt;text-align:justify;}
+.do{color:var(--do);font-weight:700;} .trap{color:var(--trap);font-weight:700;} .cue{color:var(--cue);font-weight:700;} .n{color:var(--num);font-weight:700;} .add{color:var(--add);font-weight:700;}
+.legend{font-size:8.4pt;margin:4pt 0 8pt;}
+.legend span{margin-right:12pt;}
+.cols{column-count:2;column-gap:18pt;}
+.cols>*{break-inside:avoid;}
+ul{margin:2pt 0 4pt 0;padding-left:13pt;} li{margin:1pt 0;}
+table{border-collapse:collapse;width:100%;font-size:8.5pt;margin:4pt 0 6pt;}
+th,td{border-bottom:0.6pt solid var(--rule);padding:2.5pt 4pt;text-align:left;vertical-align:top;}
+th{font-weight:700;border-bottom:1pt solid var(--ink);}
+svg{display:block;margin:4pt auto 6pt;max-width:100%;}
+svg text{font-family:'Anthropic Sans',Poppins,Arial,sans-serif;fill:#1d1d1b;}
+.fig{break-inside:avoid;}
+.cap{font-size:8pt;color:var(--mute);text-align:center;margin-top:-2pt;}
+.pb{break-before:page;}
+.recall li{margin:3pt 0;}
+.key{font-size:8.4pt;}
+.src{font-size:7.8pt;color:var(--mute);word-break:break-all;}
+
+.doll text{font-family:'Anthropic Sans',Poppins,Arial,sans-serif;}
+td.r{white-space:nowrap;}
+</style></head><body>
+<h1>CCAR-P final folder: start here</h1>
+<p class="sub">Reader: you, with two days before the December 3 exam. Use: study the smallest set that gives the most marks, then open a larger layer only where a test shows a gap.</p>
+<p class="legend"><span class="do">DO</span>action <span class="trap">TRAP</span>time sink <span class="cue">CUE</span>signal to open the next layer <span class="n">123</span>time or count</p>
+
+<h2>1. The method: a Russian doll experiment</h2>
+<p>Each layer holds the layer inside it. Study the inner layer first. Then run a test. Open the next layer only for the items that you miss. This keeps each hour on a real gap, not on material that you already know. The exam guide v1.1 applies to exams through December 6, 2026. The cheatsheet in layer 1 and 2 is checked against v1.1. The layer 3 files are older builds from before v1.1, so the cheatsheet wins where they differ.</p>
+<div class="fig">
+<svg class="doll" width="700" height="300" viewBox="0 0 700 300">
+<g fill="none" stroke-width="1.5">
+<rect x="10" y="10" width="420" height="280" stroke="#5b5a55"/>
+<rect x="35" y="45" width="370" height="220" stroke="#6b3fa0"/>
+<rect x="60" y="80" width="320" height="160" stroke="#1d5a9e"/>
+<rect x="85" y="115" width="270" height="100" stroke="#a8551a"/>
+<rect x="110" y="140" width="220" height="50" stroke="#2e6b3a" stroke-width="2.2"/>
+</g>
+<g font-size="10.5" font-weight="700">
+<text x="220" y="162" text-anchor="middle" fill="#2e6b3a">L1 Core: cheatsheet pages 1 to 3</text>
+<text x="220" y="178" text-anchor="middle" fill="#2e6b3a" font-weight="400" font-size="9.5">exam facts, 14 master rules, concept map</text>
+<text x="220" y="132" text-anchor="middle" fill="#a8551a">L2 Full cheatsheet + gap closer</text>
+<text x="220" y="97" text-anchor="middle" fill="#1d5a9e">L3 Patterns: question patterns, mega sheet, exam map</text>
+<text x="220" y="62" text-anchor="middle" fill="#6b3fa0">L4 Practice: 11 exams, 678 items with explanations</text>
+<text x="220" y="27" text-anchor="middle" fill="#5b5a55">L5 Reference: Module 1 notes, treatise, chapter maps</text>
+</g>
+<g font-size="9.5">
+<text x="450" y="30" font-weight="700">Test after each layer</text>
+<text x="450" y="50">1 Take one timed practice exam.</text>
+<text x="450" y="68">2 Tag each miss with its domain.</text>
+<text x="450" y="86">3 Find the rule in L1 or L2.</text>
+<text x="450" y="104">4 If L1 and L2 do not hold it,</text>
+<text x="462" y="120">open L3, then L5.</text>
+<text x="450" y="138">5 Write the rule on the error log.</text>
+<text x="450" y="166" font-weight="700" fill="#1d5a9e">Open the next layer when:</text>
+<text x="450" y="184">the same domain misses 2 items,</text>
+<text x="450" y="200">or you cannot say why the</text>
+<text x="450" y="216">right option beats the runner-up.</text>
+<text x="450" y="244" font-weight="700" fill="#b0281c">Stop opening layers when:</text>
+<text x="450" y="262">the next exam scores 80% or more</text>
+<text x="450" y="278">on that domain (inference target).</text>
+</g></svg>
+</div>
+
+<h2>2. Two-day plan (Eastern time)</h2>
+<table>
+<tr><th>When</th><th>Layer</th><th>Do this</th><th>Time</th></tr>
+<tr><td class="r">Dec 1, evening</td><td>L1</td><td>Read cheatsheet pages 1 to 3. Take Full Practice Exam 1 timed: 63 items, 120 minutes. Log each miss.</td><td class="r"><span class="n">2.5 h</span></td></tr>
+<tr><td class="r">Dec 2, 08:00</td><td>L2</td><td>Read the full cheatsheet (2-up print). Mark each rule that a miss from Exam 1 needs.</td><td class="r"><span class="n">2.5 h</span></td></tr>
+<tr><td class="r">Dec 2, 10:30</td><td>L2</td><td>Read the gap closer. Do its recall guide twice.</td><td class="r"><span class="n">1 h</span></td></tr>
+<tr><td class="r">Dec 2, 12:30</td><td>L4</td><td>Take Full Practice Exams 2 and 3 timed. Review every miss with its explanation.</td><td class="r"><span class="n">5 h</span></td></tr>
+<tr><td class="r">Dec 2, 18:00</td><td>L3</td><td>Read question patterns for the stem types that you miss. Scan the mega cheatsheet.</td><td class="r"><span class="n">1.5 h</span></td></tr>
+<tr><td class="r">Dec 2, 20:00</td><td>L4</td><td>Untimed: one unofficial exam, weak domains only. Redo the error log aloud.</td><td class="r"><span class="n">1.5 h</span></td></tr>
+<tr><td class="r">Dec 3, morning</td><td>L1</td><td>Cheatsheet pages 1 to 3, the gap closer key, and the error log. No new material.</td><td class="r"><span class="n">1 h</span></td></tr>
+</table>
+<p><span class="trap">TRAP</span> A read of the 243-page crash course or the 248-page curriculum now. They repeat the cheatsheet at ten times the length. <span class="cue">CUE</span> Exams 4 to 6 and the other unofficial exams are spare. Use them only if time remains.</p>
+
+<h2>3. Ranked materials (value per study hour)</h2>
+<table>
+<tr><th>#</th><th>File in this folder</th><th>Why it ranks here</th><th>Size</th></tr>
+<tr><td>1</td><td>1-core/cheatsheet-2up-letter.pdf (A4 version too)</td><td>Newest build. Maps all 38 guide v1.1 objectives and all 24 Skilljar module objectives. Has mind maps and a recall guide.</td><td class="r">41 pp, 21 sheets</td></tr>
+<tr><td>2</td><td>3-practice/uploaded-exams/ (11 files)</td><td>Closest to the exam format. Each explanation cites the official page. Not in the repo, see note below.</td><td class="r">678 items</td></tr>
+<tr><td>3</td><td>1-core/gap-closer.pdf</td><td>New. Covers the pages that the practice exams cite most and the cheatsheet covers least: evals, agent patterns, pass^k, injection.</td><td class="r">7 pp</td></tr>
+<tr><td>4</td><td>2-patterns/question-patterns.pdf</td><td>Maps stem wording to an answer type, a decision rule, and traps.</td><td class="r">22 pp</td></tr>
+<tr><td>5</td><td>2-patterns/mega-cheatsheet.pdf</td><td>One diagram per topic. Fast visual review.</td><td class="r">10 pp</td></tr>
+<tr><td>6</td><td>2-patterns/exam-map.pdf</td><td>Ten rules, a map of 42 sections, and numbers tables.</td><td class="r">20 pp</td></tr>
+<tr><td>7</td><td>4-reference/solution-design-deep-notes.pdf</td><td>Module 1 deep notes. Solution design is 17% of the exam.</td><td class="r">Module 1</td></tr>
+<tr><td>8</td><td>3-practice/practice-test.pdf + answer key</td><td>Original items mapped to the 42 units. Use for weak units.</td><td class="r">68 pp</td></tr>
+<tr><td>9</td><td>3-practice/question-bank.pdf</td><td>477 original items. Built on guide v1.0 from secondary sources, so check any fact against the cheatsheet.</td><td class="r">356 pp</td></tr>
+<tr><td>10</td><td>4-reference/treatise.html, chapter maps</td><td>Lookup only. Same units as the cheatsheet with more prose.</td><td class="r">reference</td></tr>
+</table>
+
+<h2>4. Left out on purpose</h2>
+<table>
+<tr><th>Item (still in the repo)</th><th>Reason</th></tr>
+<tr><td>curriculum.pdf, curriculum-2up.pdf, curriculum.docx</td><td>248 pages. Same content as the treatise and the cheatsheet.</td></tr>
+<tr><td>crash-course.pdf (v2)</td><td>243 pages. Built on guide v1.0. The cheatsheet replaces it for the last two days.</td></tr>
+<tr><td>01 to 09 domain volumes, prereq, companions/</td><td>Oldest build, from secondary sources before guide v1.1.</td></tr>
+<tr><td>08-question-bank.html (106 items)</td><td>Replaced by the 477-item bank.</td></tr>
+<tr><td>sample chapters, video files, console steps</td><td>Drafts, video briefs, or low weight (D7 is 7%).</td></tr>
+</table>
+<p><span class="cue">CUE</span> The uploaded practice exams are third-party files. They stay in the project files folder only, not in the git repo, under the earlier rule that keeps exam-derived files out of the repo.</p>
+</body></html>
