@@ -86,4 +86,127 @@ svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
 <p>DEPTH-PENDING: this deep dive rests on standard cloud practice and the course group lists. No lesson level read for quota steps in this run.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Quota is a design input, not an ops surprise. Ask in week one.</p></div>
 </section><section class="d4"><h2>Platform delta table and memory hooks</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Delta: auth. Bedrock uses AWS identity rules. Google uses Google Cloud identity rules.</li><li>Delta: home. Bedrock lives in an AWS account. Google Claude lives in a Google Cloud project.</li><li>Delta: course shape. Bedrock has a course intro group and an Agents group with Claude Code and computer use. Google has an Agents and workflows group.</li><li>Delta: counts. Bedrock 65 Academy, 73 Skilljar. Google 66 Academy, 75 Skilljar. Conflicts on record.</li><li>Hook: same model, same spine, new door, new rules.</li></ul></div></section>
+
+<!-- ATOMIC-DEEPENING-V1 -->
+<h2>Atomic deepening. Every lesson topic in depth</h2>
+<p>These sections treat each lesson topic of the source course by name, in the same four layer form. They are original synthesis, written for standalone study.</p>
+<section class="d3"><h2>Atomic deepening. Cloud access set: overview of Claude models, accessing the API, Vertex AI setup, making a request, multi-turn conversations, system prompts, temperature, streaming, controlling model output, structured data</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Overview of Claude models on the host gives the model list and tiers on Bedrock and on Vertex AI. Accessing the API on a cloud host uses host identity, not a raw Anthropic key. Vertex AI setup is the Google side start: project, region, and model access on. Making a request then follows the same Messages shape. Multi-turn conversations, system prompts, temperature, streaming, controlling model output, and structured data work as on the direct API, with host names for the same acts.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ MD[Overview of Claude models on host] --&gt; AC[Accessing the API: host identity]
+ AC --&gt; VS[Vertex AI setup or Bedrock model access]
+ VS --&gt; RQ[Making a request]
+ RQ --&gt; CT[Controlling model output and structured data]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Bedrock access: an AWS identity with model access on in the region. Calls go through the Bedrock runtime.</li><li>Vertex AI setup: a Google Cloud project, the Vertex API on, a region picked, and model garden access for Claude.</li><li>Making a request: same fields as direct API. Host SDKs wrap the call. Keep the model ID in host form.</li><li>Multi-turn conversations: your code holds history on both hosts. No host stores your talk.</li><li>System prompts and temperature act the same. Streaming gives tokens as they form. On Bedrock use the converse or invoke stream forms the host offers.</li><li>Controlling model output: max tokens, stop lines, and tool choice rules. Structured data: ask for a set shape and check it in code.</li></ul>
+<p>Learn the direct API once. The cloud courses then teach the host shell: identity, regions, quotas, and bills. The model acts stay the same.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a direct API key pasted into a cloud flow. Cloud hosts use their own identity systems. Trap two: a model ID copied from direct API docs into a host call. Host IDs have host forms.</p></div>
+</section>
+<section class="d4"><h2>Atomic deepening. Cloud eval set: prompt evaluation, a typical eval workflow, generating test datasets, running the eval, model based grading, code based grading</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Prompt evaluation on a cloud host tests the same prompt craft with host tools in reach. A typical eval workflow runs: dataset, run, grade, compare. Generating test datasets, running the eval, model based grading, and code based grading match the API course steps, with host logs as the run record.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ GD[Generating test datasets] --&gt; RE[Running the eval on the host]
+ RE --&gt; MG[Model based grading]
+ RE --&gt; CG[Code based grading]
+ MG --&gt; CMP[Compare versions]
+ CG --&gt; CMP</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Build the dataset from real tasks on the host workload, with gold answers per case.</li><li>Running the eval: freeze prompt and model version per run. Host model versions can shift. Log the exact ID.</li><li>Model based grading: a judge model scores open text with a rubric. Calibrate with human scores.</li><li>Code based grading: scripts check exact fields, numbers, and formats.</li><li>Compare per segment. A host region or model tier change can lift one segment and drop one.</li></ul>
+<p>Eval skill is host free. The dataset and the rubric move with you across Bedrock, Vertex AI, and the direct API.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: an eval run with no model version log. A silent host side change then looks like your prompt change.</p></div>
+</section>
+<section class="d2"><h2>Atomic deepening. Cloud prompt set: prompt engineering, being clear and direct, being specific, structure with XML tags, providing examples</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Prompt engineering on cloud hosts is the same craft as on the direct API. Being clear and direct, being specific, structure with XML tags, and providing examples all carry over word for word. The host changes the shell, not the ask.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ CD[Being clear and direct] --&gt; BS[Being specific]
+ BS --&gt; XML[Structure with XML tags]
+ XML --&gt; EX[Providing examples]
+ EX --&gt; OUT[Set shape output]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Being clear and direct: one task line, plain verbs, no hints buried in prose.</li><li>Being specific: name fields, order, length, and the gap rule.</li><li>Structure with XML tags: one tag pair per data part. Tags keep data and orders apart on all hosts.</li><li>Providing examples: one or two pairs in the exact output shape.</li><li>Test prompts per host model tier. A prompt tuned on a top tier can slip on a small tier.</li></ul>
+<p>This set is the proof that prompt craft is a portable skill. Host courses repeat it since the exam tests it in host dress.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a prompt tuned on the direct API shipped to a host tier with no retest. Tier gaps show up as shape fails first.</p></div>
+</section>
+<section class="d3"><h2>Atomic deepening. Cloud tool set: introducing tool use, project overview, tool functions, tool schemas and JSON Schema for tools, handling message blocks and tool use responses, running tool functions, sending tool results, multi-turn conversations with tools, adding and using multiple tools, batch tool use and the batch tool, structured data with tools, flexible tool extraction, the text edit tool</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Introducing tool use on cloud hosts keeps the same loop. Project overview plans the build. Tool functions run in your code. Tool schemas, in JSON Schema for tools form, define inputs. Handling message blocks and handling tool use responses means your code reads tool use blocks and replies with result blocks. Running tool functions is the act step. Sending tool results closes the turn. Multi-turn conversations with tools loop. Adding multiple tools and using multiple tools widen the set. Batch tool use and the batch tool pack many calls in one go. Structured data with tools and tools for structured data force a shape. Flexible tool extraction pulls fields from loose text. The text edit tool edits files by line.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ SC[Tool schemas: JSON Schema for tools] --&gt; HB[Handling message blocks: read tool use]
+ HB --&gt; RF[Running tool functions]
+ RF --&gt; SR[Sending tool results]
+ SR --&gt; MT[Multi-turn conversations with tools loop]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Write tool descriptions for the picker: the model picks by description on all hosts.</li><li>Check inputs in code before the act. Host side does not check your tool logic.</li><li>Batch tool use: pack free calls in one turn to cut round trips. Keep a step cap on the loop as always.</li><li>Structured data with tools: define a tool whose input is the shape you want. The model fills the form. Read the form, not prose.</li><li>Flexible tool extraction: when text is loose, a tool call with a strict schema can pull clean fields out. Check low faith fields by hand.</li><li>The text edit tool: give file path and line ops. Read the diff after each edit run.</li></ul>
+<p>Bedrock names one path batch tool use. The Google course names the batch tool. The act is the same: many calls, one turn, results matched by ID.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: batch calls that depend on each other. A later call in the pack runs on a guess. Trap two: tool results sent with a wrong call ID. The talk breaks on all hosts the same way.</p></div>
+</section>
+<section class="d3"><h2>Atomic deepening. Cloud RAG set: introducing Retrieval Augmented Generation, text chunking strategies, text embeddings, the full RAG flow, implementing the RAG flow, BM25 lexical search, multi-search and multi-index RAG pipelines, reranking results, contextual retrieval</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Introducing Retrieval Augmented Generation on cloud hosts: fetch from your store, then answer. Text chunking strategies, text embeddings, the full RAG flow, and implementing the RAG flow match the API course. BM25 lexical search finds exact words. A multi-search RAG pipeline on Bedrock and a multi-index RAG pipeline on Google merge word hits and meaning hits. Reranking results reorders hits by fit. Contextual retrieval adds context lines to chunks before index.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ CH[Text chunking strategies] --&gt; EM[Text embeddings]
+ EM --&gt; IX[Index]
+ Q[Query] --&gt; HY[BM25 lexical search plus vector search]
+ IX --&gt; HY
+ HY --&gt; RR[Reranking results]
+ RR --&gt; A[Answer]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Chunk by structure with overlap. Test chunk size with real questions on the host store.</li><li>Contextual retrieval: before index, add a short line to each chunk that says where it sits in the source. Fetch quality rises on vague questions.</li><li>BM25 lexical search: ranks by exact term weight. Best for codes, names, and rare terms.</li><li>Multi-search and multi-index pipelines: run word search and vector search, merge lists, drop dupes.</li><li>Reranking results: a second pass scores the top hits against the question. Keep the top few for the prompt.</li><li>Implementing the RAG flow on a host: the store can be a host service or your own. The flow steps do not change.</li></ul>
+<p>Contextual retrieval is a Bedrock course highlight and a D3 fit topic: data shape (long, alike chunks) picks the fix (context lines at index time).</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: rerank with no cap. Rerank adds time per query. Cap the hit list size before rerank. Trap two: chunks indexed with no context line on a vague corpus. Hits look alike and rank noise wins.</p></div>
+</section>
+<section class="d2"><h2>Atomic deepening. Cloud features set: image support, PDF support on Bedrock, citations</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Image support on cloud hosts sends pictures as prompt parts, as on the direct API. PDF support on Bedrock reads PDF files as document parts. Citations let answers name the source part so a human can check fast.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ IM[Image support] --&gt; AN[Answer about the file]
+ PDF[PDF support on Bedrock] --&gt; AN
+ AN --&gt; CIT[Citations: source named]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Send images with a clear ask: what to find, what to count, what to read.</li><li>PDF support: send the pages that hold the answer when the file is long. Full files cost full tokens.</li><li>Citations: ask the model to name the chunk or page per fact. Your app can then link the source.</li><li>Check one citation by hand per answer set in tests. A wrong citation is worse than none: it lends false trust.</li><li>Host file rules differ: size caps and forms vary by host. Read the host limit table before build.</li></ul>
+<p>Features parity is high across hosts. The delta table on this page holds the true splits: identity, regions, quotas, and model IDs.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: citations trusted as proof with no spot check in the test plan. The citation habit must be scored in evals like any other output part.</p></div>
+</section>
+<section class="d3"><h2>Atomic deepening. Cloud MCP set: introducing MCP, project setup, the server inspector, implementing a client, defining resources, accessing resources, defining prompts, prompts in the client, MCP review</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Introducing MCP in the cloud courses repeats the protocol core in host dress. Project setup, the server inspector, implementing a client, defining resources, accessing resources, defining prompts, and prompts in the client all match the MCP intro course. MCP review closes each cloud course MCP part with a check list.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ PS[Project setup] --&gt; SV[Server]
+ SV --&gt; IN[Server inspector test]
+ IN --&gt; CL[Implementing a client]
+ CL --&gt; RV[MCP review: offers, auth, logs]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Project setup on a host: add the MCP package, set run commands, store keys in the host secret store.</li><li>Test the server in the inspector before the host app calls it. Same rule as the intro course.</li><li>Implementing a client inside a host app: connect, list, map tools to the host tool form, loop with caps.</li><li>Defining resources and accessing resources: URI list, read calls, size caps on reads.</li><li>Defining prompts and prompts in the client: templates the host app can offer to users by name.</li><li>MCP review: offers match the spec, auth checks per call, logs hold tool name and time per call.</li></ul>
+<p>One protocol, three hosts in this build: direct API, Bedrock, Vertex AI. Learn the parts once. The host adds identity and deploy rules only.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a server tested only inside the host app. Fault split takes hours. The inspector splits it in minutes.</p></div>
+</section>
+<section class="d1"><h2>Atomic deepening. Cloud agents set: parallelizing Claude Code, automated debugging, qualities of agents, parallelization workflows, chaining workflows, routing workflows, environment inspection</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Parallelizing Claude Code runs many Claude Code sessions on split parts. Automated debugging uses Claude Code to find and fix faults with test proof. Qualities of agents names what makes an agent fit for trust: clear scope, checks, logs, and stop rules. Parallelization workflows, chaining workflows, and routing workflows are the Google course names for the same patterns as the API course. Environment inspection is the agent read of the work setting before acts.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ PC[Parallelizing Claude Code] --&gt; AD[Automated debugging with test proof]
+ AD --&gt; QA[Qualities of agents check]
+ EI[Environment inspection first] --&gt; QA</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Parallelizing Claude Code: split by part with no shared files. Each session runs its own tests. Join with a review pass.</li><li>Automated debugging: give the fault, the trace, and the test that shows it. The fix must turn the test green and keep the suite green.</li><li>Qualities of agents: scope in one line, tools least fit, checks in the loop, logs per act, a stop rule a human can hit.</li><li>Parallelization workflows: free parts at once, join with a check. Chaining workflows: fixed steps in a line. Routing workflows: sort the case, send to its path.</li><li>Environment inspection: list files, rules, and tools before acts. Wrong setting reads are the top cause of confident wrong acts.</li></ul>
+<p>The agents set closes both cloud courses the same way the API course closes: patterns plus judgment. Exam items test the fit call, not the host logo.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: parallel sessions on one branch with no join plan. Merge pain eats the speed gain. Trap two: automated debugging with no failing test first. The fix then has no proof bar.</p></div>
+</section>
+
+<!-- ATOMIC-DEEPENING-V2 -->
+<section class="d2"><h2>Atomic deepening. Response streaming on the cloud hosts</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Response streaming on Bedrock and on Vertex AI sends answer parts as they form. The user sees text early. Your code reads a stream of events, not one block.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ CALL[Call with stream on] --&gt; EV[Event stream: text parts]
+ EV --&gt; UI[Show parts at once]
+ EV --&gt; FIN[Final event: usage and stop reason]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Set the stream form the host offers: invoke with response stream on Bedrock, or the streaming call on Vertex AI.</li><li>Read events in order. Text parts build the answer. Tool use parts can arrive mid stream.</li><li>The final event holds usage counts and the stop reason. Save both for cost and debug logs.</li><li>Handle a cut stream: if the link drops mid answer, mark the answer as partial. Do not pass a cut answer off as whole.</li><li>Streaming cuts felt wait, not total time. The full answer still takes the same build time.</li></ul>
+<p>Streaming is a D3 trade topic: felt latency drops, total latency and cost stay. Exam items test that split.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a UI that shows streamed text as final truth with no partial mark on a drop. Users then act on half an answer.</p></div>
+</section>
 </main></body></html>
