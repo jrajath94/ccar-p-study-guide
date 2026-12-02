@@ -89,4 +89,35 @@ svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
 <p>Pair goal runs with hooks from block 2: a test gate hook turns the goal check into a hard rule.</p>
 <div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A goal with no check rule is a wish. The check is the goal.</p></div>
 </section><section class="d4"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: steer, set, automate, verify. Four blocks in order.</li><li>CCAR-P links: D7 developer productivity at full weight.</li><li>FDE path: this course sits in the Building block.</li><li>Trap pair: prose rule can bend, hook rule can not.</li><li>Trap pair: verify scale grows as watch level drops.</li></ul></div></section>
+
+<!-- ATOMIC-DEEPENING-V1 -->
+<h2>Atomic deepening. Every lesson topic in depth</h2>
+<p>These sections treat each lesson topic of the source course by name, in the same four layer form. They are original synthesis, written for standalone study.</p>
+<section class="d7"><h2>Atomic deepening. Steering long sessions, writing a CLAUDE.md that stays accurate</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Steering long sessions means you guide a long run with checks, not hope. Writing a CLAUDE.md that stays accurate means the file holds facts that stay true, and you fix it when the repo changes.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ P[Plan the session in parts] --&gt; W1[Work part 1]
+ W1 --&gt; C[Check: tests and diff]
+ C --&gt; W2[Work part 2]
+ W2 --&gt; C
+ MD[CLAUDE.md: true facts only] --&gt; W1</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Steering long sessions: split the job into parts with a check after each part. A test run or a diff read is a check.</li><li>Give the session a stop rule: if a check fails twice, stop and report. Loops with no stop rule burn time.</li><li>Keep a live note of done parts and open risks. The note is the map when you return.</li><li>Writing a CLAUDE.md that stays accurate: hold build commands, test commands, and repo rules. Leave out facts that change each week.</li><li>When Claude Code makes the same error twice, the fix is a line in CLAUDE.md, not a third scold in the talk.</li></ul>
+<p>Accuracy is a habit: each repo change that breaks a CLAUDE.md line gets a same day fix to the file. The file is a contract between the team and the agent.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: a CLAUDE.md that copies the whole README. Long files load each session and push out work context. Trap two: a long session with no checks. Errors stack and the last check must find all of them at once.</p></div>
+</section>
+<section class="d7"><h2>Atomic deepening. Verification skills, trust it: verifying unsupervised runs</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> Verification skills are skills that check work: run tests, read diffs, compare output to a spec. Trust it: verifying unsupervised runs means a run with no human in the room still leaves proof you can check.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ R[Unsupervised run] --&gt; L[Logs and diff saved]
+ L --&gt; V[Verification skills run checks]
+ V --&gt; P[Proof pack: tests, diff, notes]
+ P --&gt; H[Human review of proof]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>A verification skill runs the same checks a careful human runs: build, tests, lint, and a diff read.</li><li>Set the check list per repo in the skill. Vague check text gives vague checks.</li><li>For unsupervised runs, save the full record: plan, acts, test output, and final diff.</li><li>Read the proof pack before you merge. Trust grows from proof, not from a green claim line.</li><li>Sample some runs for a deep human read. A fixed sample rate keeps quality honest over time.</li></ul>
+<p>This pair of lessons is the quality base for fleet work in CCDV-P P7 and for the SDLC playbook stage 4. Verify first, then scale.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Trap: trust from tone. A sure final note with no test output is a claim, not proof. Trap two: checks that run but whose output no one reads. A check that no one reads is decor.</p></div>
+</section>
 </main></body></html>
