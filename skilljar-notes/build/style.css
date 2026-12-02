@@ -1,0 +1,59 @@
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;src:url(FONT_PJS) format('woff2');}
+@font-face{font-family:'Plus Jakarta Sans';font-style:italic;font-weight:200 800;src:url(FONT_PJSI) format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;src:url(FONT_JBM) format('woff2');}
+:root{
+  --ink:#1b1f24; --muted:#4a5560; --line:#d5dbe1; --bg:#ffffff;
+  --blue:#1d4ed8; --blue-bg:#eef3ff;
+  --red:#b42318; --red-bg:#fff1f0;
+  --green:#0f7a43; --green-bg:#eefaf3;
+  --violet:#6d28d9; --violet-bg:#f5f0ff;
+  --amber:#a15c00; --amber-bg:#fff7e8;
+  --teal:#0e7490; --teal-bg:#ecfbfd;
+}
+@page{size:Letter;margin:16mm 15mm 16mm 15mm;}
+html{background:var(--bg);}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  font-size:12pt;line-height:1.65;max-width:860px;margin:0 auto;padding:24px 16px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+p,li{text-align:justify;hyphens:auto;-webkit-hyphens:auto;}
+h1{font-size:26pt;font-weight:800;line-height:1.15;margin:0 0 10px;color:#0b1220;letter-spacing:-0.01em;}
+h2{font-size:17pt;font-weight:800;margin:30px 0 10px;padding:8px 12px;color:#fff;background:var(--blue);border-radius:6px;break-after:avoid;}
+h2.part{background:#0b1220;}
+h3{font-size:13.5pt;font-weight:700;margin:22px 0 8px;color:var(--blue);border-bottom:2px solid var(--blue-bg);padding-bottom:3px;break-after:avoid;}
+h4{font-size:12pt;font-weight:700;margin:16px 0 6px;color:var(--ink);break-after:avoid;}
+strong{font-weight:700;color:#0b1220;}
+code{font-family:'JetBrains Mono',monospace;font-size:10pt;background:#f2f4f7;padding:1px 4px;border-radius:3px;}
+pre{font-family:'JetBrains Mono',monospace;font-size:9.5pt;line-height:1.45;background:#f6f8fa;border:1px solid var(--line);border-radius:6px;padding:10px 12px;white-space:pre-wrap;break-inside:avoid;}
+pre code{background:none;padding:0;}
+table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:10.5pt;line-height:1.45;break-inside:auto;}
+th{background:#0b1220;color:#fff;font-weight:700;text-align:left;padding:6px 8px;}
+td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left;}
+tr:nth-child(even) td{background:#f7f9fb;}
+tr{break-inside:avoid;}
+ul,ol{padding-left:22px;margin:6px 0 12px;}
+li{margin:3px 0;}
+div.meta{font-size:10pt;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:4px 0 16px;}
+div.meta p{margin:0;text-align:left;}
+div.doll,div.trap,div.key,div.example,div.check,div.tip,div.why{border-radius:8px;padding:10px 14px;margin:12px 0;break-inside:avoid;border:1.5px solid;}
+div.doll{background:var(--amber-bg);border-color:#f2c879;}
+div.trap{background:var(--red-bg);border-color:#f4a7a0;}
+div.key{background:var(--blue-bg);border-color:#a9c0f7;}
+div.example{background:var(--green-bg);border-color:#9fd8b8;}
+div.check{background:var(--violet-bg);border-color:#c8b2f2;}
+div.tip,div.why{background:var(--teal-bg);border-color:#97d7e3;}
+div.doll p,div.trap p,div.key p,div.example p,div.check p,div.tip p,div.why p{margin:4px 0;}
+div.doll strong{color:var(--amber);} div.trap strong{color:var(--red);} div.key strong{color:var(--blue);}
+div.example strong{color:var(--green);} div.check strong{color:var(--violet);} div.tip strong,div.why strong{color:var(--teal);}
+.diagram{margin:12px 0 18px;text-align:center;break-inside:avoid;}
+.diagram svg{max-width:100%;height:auto;}
+.mm{border:1px solid var(--line);border-radius:8px;padding:4px;}
+.mm svg{width:100%;height:520px;}
+.mm.tall svg{height:640px;}
+nav#TOC{border:1px solid var(--line);border-radius:8px;padding:8px 16px;margin:12px 0 20px;font-size:10.5pt;columns:2;column-gap:24px;}
+nav#TOC ul{padding-left:14px;margin:2px 0;} nav#TOC li{text-align:left;margin:1px 0;break-inside:avoid;}
+nav#TOC a{color:var(--ink);text-decoration:none;}
+a{color:var(--blue);}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:9.5pt;margin:6px 0 14px;}
+.legend span{border:1.5px solid;border-radius:5px;padding:2px 8px;}
+@media print{body{max-width:none;padding:0;} h2{break-before:auto;} .pb{break-before:page;}}
+.markmap{font-family:'Plus Jakarta Sans',sans-serif !important;font-size:14px;} .markmap-foreign{font-family:'Plus Jakarta Sans',sans-serif;}
