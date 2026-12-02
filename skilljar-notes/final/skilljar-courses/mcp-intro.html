@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introduction to Model Context Protocol. Deep Notes</title><style>
+:root{--ink:#14213d;--paper:#ffffff;--mut:#5a6472;--line:#d9dee7}
+*{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans','Anthropic Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:32px;line-height:1.25} h2{font-size:24px;margin-top:36px} h3{font-size:19px;margin-top:22px}
+p{text-align:justify;margin:10px 0}
+code,pre,.mono{font-family:'JetBrains Mono','SFMono-Regular',Consolas,monospace}
+pre.mermaid{background:#f2f5fa;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;text-align:left}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card{border:1px solid var(--line);border-left:6px solid var(--ac,#888);border-radius:10px;padding:12px 16px;margin:14px 0}
+.layer{font-weight:700;color:var(--ac,#333)}
+.trap{background:#fdf3f3}.fact{background:#f2f5fa}.hook{background:#fbf7ea}
+section{border-top:4px solid var(--ac,#888);padding-top:6px;margin-top:34px}
+.d1{--ac:#2563eb}.d2{--ac:#7c3aed}.d3{--ac:#0891b2}.d4{--ac:#059669}.d5{--ac:#dc2626}.d6{--ac:#d97706}.d7{--ac:#db2777}.d8{--ac:#4f46e5}
+ul{margin:8px 0} li{margin:5px 0}
+.small{font-size:14px;color:var(--mut)}
+svg text{font-family:'Plus Jakarta Sans',Arial,sans-serif}
+@media print{body{font-size:12pt;line-height:1.4} main{max-width:none} section{break-inside:avoid} h2{break-after:avoid} pre.mermaid{font-size:9pt}}
+@media (prefers-color-scheme:dark){body{background:#000;color:#f2f2f2} pre.mermaid,.fact{background:#111827} .trap{background:#2a1215} .hook{background:#241d08} table,th,td,.card{border-color:#374151}}
+</style></head><body><main>
+<h1>Introduction to Model Context Protocol. Deep Notes</h1>
+<div class="card fact"><p class="small">Source course: Introduction to Model Context Protocol, Claude Academy, https://academy.claude.com/courses/introduction-to-model-context-protocol . Academy count: 10 lessons, 1 hr. Section list: Introduction 2, Hands-on with MCP servers 2, Connecting with MCP clients 5, plus a graded quiz in the count. Notes skip the quiz by rule.</p>
+<p class="small">Coverage statement: section list verified from the Academy course page on 2026-12-02. Notes are original synthesis in my own words. No lesson text is a copy. No quiz sits in this page.</p></div>
+<p>MCP is one open plug shape for AI tools and data. This course builds a small server, then links a client to it. The advanced page takes transports and auth from here.</p>
+<h2>Lesson list from the source course</h2>
+<table><tr><th>Part</th><th>Size or focus</th></tr><tr><td>Introduction</td><td>2 lessons</td></tr><tr><td>Hands-on with MCP servers</td><td>2 lessons</td></tr><tr><td>Connecting with MCP clients</td><td>5 lessons</td></tr><tr><td>Time</td><td>1 hr</td></tr></table>
+<section class="d3"><h2>Part 1. What MCP is. Host, client, server</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> MCP is a standard way for an AI app to call tools and read data from outside systems.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ H[Host app: Claude app or your app] --&gt; C[MCP client inside the host]
+ C --&gt;|MCP protocol| S[MCP server]
+ S --&gt; D[Data or tool: files, DB, API]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>The host is the app the user sees. It holds the model talk.</li><li>The client is the part of the host that speaks MCP. One client links to one server.</li><li>The server is a small program that offers tools, resources, and prompts.</li><li>The protocol is JSON-RPC text: requests, results, and notes in a set shape.</li><li>One plug shape means one server can serve many hosts. Build once, link many.</li></ul>
+<p>Before MCP, each app built its own plug for each tool. N apps times M tools meant N times M plugs. MCP cuts that to N plus M.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> MCP is not a model and not an agent. It is a plug shape. The model still does the think work.</p></div>
+</section><section class="d3"><h2>Part 2. The three things a server offers. Tools, resources, prompts</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A tool is an act. A resource is data to read. A prompt is a saved task text.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ S[MCP server] --&gt; T[Tools: acts with inputs]
+ S --&gt; R[Resources: data at a URI]
+ S --&gt; P[Prompts: saved task texts]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Tools: named acts with a typed input list, such as add two numbers or fetch a row.</li><li>Resources: data the client can read, named by URI, such as a file or a record.</li><li>Prompts: saved text forms the user can pick, with slots for facts.</li><li>The server lists what it offers. The client reads the list at link time.</li><li>Tool results come back as text or data blocks the model can read.</li></ul>
+<p>Name tools by act and scope. A clear name and a tight input list cut model errors.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A resource is read only data in most builds. An act that changes state is a tool, not a resource.</p></div>
+</section><section class="d3"><h2>Part 3. Build a small server</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A server is a short program: name the tools, write the acts, run the server.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ I[Install the MCP SDK] --&gt; D[Define tools with typed inputs]
+ D --&gt; W[Write each act as a function]
+ W --&gt; R[Run the server on stdio]
+ R --&gt; T[Test with a client or inspector]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Pick the SDK for your stack. Python and TypeScript are the main two.</li><li>Define one tool first. Typed inputs tell the model the exact call shape.</li><li>Write the act as plain code. Keep one act per tool.</li><li>Run the server. Local servers talk on stdio: text in and out of the process.</li><li>Test each tool with known inputs before a model sees the server.</li></ul>
+<p>Small first is the build rule. One tool that works beats five tools that fail in new ways.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> Tool input types are a contract. Loose types push guess work to the model, and guess work fails.</p></div>
+</section><section class="d3"><h2>Part 4. Link a client and run a task</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A client links at start, reads the tool list, and the model calls tools as the task needs.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart LR
+ L[Link and list tools] --&gt; A[User task comes in]
+ A --&gt; M[Model picks a tool and inputs]
+ M --&gt; S[Server runs the act]
+ S --&gt; B[Result goes back to the model]
+ B --&gt; A</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Host config names the server: command, args, and env facts.</li><li>At link time the client asks the server for its tool list.</li><li>The model sees tool names and input shapes in its context.</li><li>A tool call runs on the server. The result text joins the talk.</li><li>The user sees the final text. Tool calls show in the host log.</li></ul>
+<p>Debug path: check config, check the list call, check one tool call by hand. Fix in that order.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A tool the model never calls is often a name or text fault, not a server fault. Read the tool text first.</p></div>
+</section><section class="d5"><h2>Part 5. Safety base for MCP use</h2>
+<div class="card fact"><p><span class="layer">Layer 1. Core atom.</span> A server gets the reach you give it. Give the least reach the task needs.</p></div>
+<p><span class="layer">Layer 2. Visual model.</span></p>
+<pre class="mermaid">flowchart TD
+ R[Roots: folders the server may see] --&gt; S[Server acts in that scope]
+ U[User OK for risky acts] --&gt; S
+ S --&gt; L[Logs of each call]</pre>
+<p><span class="layer">Layer 3. Mechanism.</span></p>
+<ul><li>Set roots tight: the one folder the task needs, not the whole disk.</li><li>Ask user OK for acts that change state or cost money.</li><li>Keep secrets in env facts, not in code or in the tool text.</li><li>Log tool calls. A log is the first tool in a fault hunt.</li><li>Treat tool results as data, not orders. Text in a result must not steer the agent.</li></ul>
+<p>This base grows into the advanced page: auth, transports, and scale. The rule stays one: least reach.</p>
+<div class="card trap"><p><span class="layer">Layer 4. Exam trap.</span> A free public server from the web is code with reach. Read it before you link it.</p></div>
+</section>
+<section class="d3"><h2>Exam links and memory hooks for this course</h2><div class="card hook"><p><span class="layer">Memory hook.</span></p><ul><li>Hook: host holds the talk, client speaks MCP, server holds the tools.</li><li>CCAR-P links: D3 integration at strong weight.</li><li>FDE links: build block core skill.</li><li>CCDV-P links: P1 production integration and P2 agent architecture.</li><li>Trap pair: tools act, resources give data, prompts give saved text.</li></ul></div></section>
+</main></body></html>
