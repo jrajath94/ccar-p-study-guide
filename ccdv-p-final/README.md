@@ -1,36 +1,45 @@
 # CCDV-P final package
 
-Study material for the Claude Certified Developer, Professional exam. The source is the exam guide v1.0, the Skilljar developer path notes, and the Claude docs.
+Study material for the Claude Certified Developer, Professional exam. Sources: exam guide v1.0, the 8 Skilljar developer courses (46 lessons), and the Claude docs read December 2, 2026.
 
 ## Start here
 
 | Need | Open |
 |---|---|
-| Deep study, first principles, all 25 objectives | `ccdvp-deep-guide.pdf` (77 pages) |
-| Last pass before the exam, US Letter | `ccdvp-cheatsheet.pdf` (2 pages, landscape) |
-| Last pass before the exam, A4 | `ccdvp-cheatsheet-a4.pdf` (2 pages, landscape) |
-| Same content in a browser | `ccdvp-deep-guide.html`, `ccdvp-cheatsheet.html` |
+| Learn every topic from first principles, 10 parts per topic | `ccdvp-curriculum-2up.pdf` (A4, 57 sheets) or `ccdvp-curriculum.pdf` (114 A5 pages) |
+| Full revision cheatsheet, mind maps, recall grid, practice | `ccdvp-full-cheatsheet-2up-letter.pdf` (13 sheets) or `-2up-a4.pdf` |
+| Deep study with layered explanations and 33 practice items | `ccdvp-deep-guide.pdf` (79 pages) |
+| Last pass before the exam | `ccdvp-cheatsheet.pdf` (2 pages, Letter) or `ccdvp-cheatsheet-a4.pdf` |
+| 2-hour set plus exam guide addendum | `devpro-2hour-v2.pdf` (47 + 13 pages) or the addendum alone |
+| Same content in a browser | the `.html` files |
 
-## Source tags in the guide
+## Source tags
 
 | Tag | Meaning |
 |---|---|
-| S | Skilljar course notes |
-| D | Claude docs |
-| X | Exam guide |
-| G | General engineering knowledge, not in the Anthropic sources |
-| N | Not in source |
+| Skilljar | Skilljar course text |
+| Docs | Claude docs |
+| Guide | Exam guide |
+| General | Standard engineering knowledge, not in the Anthropic sources |
+| Not in source | No source holds this value |
+
+## Audit, December 2, 2026
+
+- 25 of 25 exam guide objectives map to a unit in each of the curriculum, the full cheatsheet, and the deep guide.
+- 229 numbers-and-names items from the 8 course notes were checked. 26 were flagged as thin. The real gaps among them are now in the deep guide and the full cheatsheet, in a "Lesson details" block per domain.
+- The 2-hour set covered only the Skilljar courses. The addendum adds exam guide topics: failure classes, SDK retries, refusals, rate limits, batch, RAG, SLOs, cohorts, judge calibration, online quality, OWASP, NIST, WIF, cascades, tool search, and context editing.
 
 ## Rebuild
 
-1. Install `pypdf` for Python and `playwright` for Node.
+1. Install `pypdf` and `pypdfium2` for Python and `playwright` for Node.
 2. Go to `src/`.
-3. Run `python3 build.py OUTDIR ../fonts`.
+3. Run `python3 build.py OUTDIR ../fonts`, `python3 fullbuild.py OUTDIR ../fonts`, and `python3 curbuild.py OUTDIR ../fonts`.
+4. For the 2-hour addendum, run `python3 twohour_add.py OUTDIR ../fonts PATH/TO/devpro-2hour.pdf`.
 
 The fonts are Plus Jakarta Sans and JetBrains Mono (SIL Open Font License), from the Fontsource packages.
 
 ## Limits
 
-- The 33 practice items are self-written. They are not real exam items.
+- Practice items and stem patterns are self-written. They are not exam items.
 - Model names and prices change. Check the docs before the exam.
 - Clear file metadata locally before you share a file.

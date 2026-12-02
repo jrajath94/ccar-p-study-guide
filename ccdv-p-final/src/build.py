@@ -19,6 +19,16 @@ from d7 import d7
 from d8 import d8
 from practice import practice, lastday, coverage
 from cheat import cheatsheet
+from audit import AUDIT
+
+
+def aud(code, html):
+    items = ''.join(f'<li>{x}</li>' for x in AUDIT[code])
+    add = ('<h2>Lesson details added after the audit</h2><p>These details come from the Skilljar lessons. The December 2 audit found them thin in the first version of this guide. ' 
+           '<span class="tg tg-S">Skilljar</span></p><ul>' + items + '</ul>')
+    i = html.rfind('</section>')
+    return html[:i] + add + html[i:]
+
 
 
 def fontface(fontdir):
@@ -126,7 +136,7 @@ def clean_meta(pdf_path, title=""):
 def main(outdir, fontdir):
     os.makedirs(outdir, exist_ok=True)
     css = fontface(fontdir) + BASE_CSS
-    body = cover() + toc() + howto() + exam() + bigpicture() + d1() + d2() + d3() + d4() + d5() + d6() + d7() + d8() \
+    body = cover() + toc() + howto() + exam() + bigpicture() + aud('D1', d1()) + aud('D2', d2()) + aud('D3', d3()) + aud('D4', d4()) + aud('D5', d5()) + aud('D6', d6()) + aud('D7', d7()) + aud('D8', d8()) \
         + practice() + lastday() + coverage()
     gh = os.path.join(outdir, "ccdvp-deep-guide.html")
     open(gh, "w").write(page("CCDV-P Deep Guide", css, body))
