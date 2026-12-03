@@ -9,6 +9,7 @@ Older material, moved here on December 2, 2026. Nothing was deleted. Files keep 
 | `crash-course.html`, `crash-course.pdf`, `ccar-p-crash-course-v2.zip` | Crash course v2 (October 2026) |
 | `question-bank.html`, `question-bank.pdf` | 477-item practice question bank |
 | `package-v3/` | Study package v3 sources and build (October 2026) |
+| `ccar-p-cheatsheet-2026-12-01/` | CCAR-P cheatsheet of December 1, 2026, before the Skilljar edition (moved from ccar-p-final/1-core) |
 | `memory-aids/`, `companions/`, `study/`, `assets/`, `img/`, `img-v2/` | Memory aids, companions, study pages, and images |
 | `other/quant-options-and-day-trading-course.zip` | Not CCAR-P material. Kept here unchanged |
 
