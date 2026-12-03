@@ -45,6 +45,11 @@ h1{font-size:19pt}h2{font-size:11.5pt;margin:6pt 0 3pt}
 .orig table{border-collapse:collapse;width:100%;font-size:7.4pt}
 .orig td,.orig th{border:.4pt solid #cfd5dc;padding:1pt 2.4pt;vertical-align:top}
 .orig th{background:#eceff3}
+.orig .two ul{column-count:1}
+.skl{break-inside:avoid-column;margin:0 0 4pt}
+.skh{font-weight:800;font-size:8pt;color:var(--c);border-bottom:.5pt solid var(--c);margin:2pt 0 1pt}
+.skl li{font-size:7.4pt;margin:0 0 .8pt}
+.sk .box{break-inside:auto}
 .orig ol,.orig ul{column-count:2;column-gap:.22in;font-size:7.6pt;padding-left:12pt}
 .orig li{break-inside:avoid}
 .plan td,.plan th{font-size:8pt}
@@ -53,7 +58,7 @@ pre{font-size:6.8pt!important}
 """
 
 PLAN = [  # minutes, block, what
-    ("0:00", 10, "Front", "Exam facts, how to answer, 12 master rules, agent loop, 4 failure origins, stop and status table"),
+    ("0:00", 10, "Front", "Fix-these-first table, exam facts, how to answer, 12 master rules, agent loop, 4 failure origins, stop and status table"),
     ("0:10", 15, "D1 Agent architecture (17%)", "Shape choice, subagents, Managed Agents, durable state, context tools"),
     ("0:25", 18, "D2 Integration and grounding (20%)", "Status and stop handling, retries, throughput, MCP change control, RAG"),
     ("0:43", 11, "D3 Observability (12%)", "Three telemetry sources, control bands, trace sampling"),
@@ -85,6 +90,8 @@ CAPS = {
     "D6": "Start at the small model and climb only on eval failure. Then cache, batch, and stream.",
     "D7": "Top: break one leg of the trifecta in code. Bottom: match control strength to how strongly the rule must hold.",
     "D7id": "Workload identity federation. No long-lived key. The agent acts as itself.",
+    "fixmodel": "Model and effort ladder (C8 L1, L2). The eval decides each step.",
+    "fixhook": "Hook exit codes (C5 L1, L2). Only exit 2 blocks.",
     "D8": "Fleet delivery path. Claude reviews mechanics. A human code owner approves intent.",
 }
 
@@ -173,10 +180,15 @@ def tb(code):
 
 
 def main(out, fonts, orig_html, diag_json):
+    import skfacts
+    import atoms
     svgs = json.load(open(diag_json))
     o = twoorig.extract(orig_html)
     first = p1().replace("<h1>CCDV-P full cheatsheet</h1>", "<h1>Exam facts and master rules</h1>").replace(" Reader: the candidate, for the full revision pass. Print 2-up.", "")
-    front = cover() + first + ('<section class="page"><h2>Two first principles in pictures</h2>' + fig(svgs, "loop") + fig(svgs, "origin") + "</section>") + p2() + p3()
+    fixp = ('<section class="page"><h2>Fix these first: where the sources differ</h2>'
+            '<div class="sub">The units use the exam guide, the Claude docs, and the Skilljar course. In these rows they differ. For the exam, use the last column. C is the Skilljar course, L the lesson.</div>'
+            + skfacts.fixes_html() + '<div class="two">' + fig(svgs, "fixmodel") + fig(svgs, "fixhook") + "</div></section>")
+    front = cover() + fixp + first + ('<section class="page"><h2>Two first principles in pictures</h2>' + fig(svgs, "loop") + fig(svgs, "origin") + "</section>") + p2() + p3()
     doms = []
     for code, fn, figs in DOMS:
         h = fn()
@@ -187,8 +199,39 @@ def main(out, fonts, orig_html, diag_json):
         k = h.rfind("</section>")
         h = h[:k] + skilljar_block(code, o) + h[k:]
         doms.append(h)
-    back = traps(o) + p4() + lasthour() + ref1() + ref2() + snippets() + recall() + practice_pages() + coverage(LESSONS)
-    body = front + "".join(doms) + back
+    sk_nums = ('<section class="page"><h2>Skilljar numbers and names to memorize</h2>'
+               '<div class="sub">Every row of the 8 course tables. Cover the Value column. Say the value. Check.</div>'
+               '<div class="two sk">' + skfacts.numbers_html() + "</div></section>")
+    st_html, st_n = skfacts.selftest_html()
+    st = (f'<section class="page"><h2>Skilljar self-test by domain ({st_n} items)</h2>'
+          '<div class="sub">From the end of each course. Cover the answer column. Say the answer, then check.</div>'
+          f'<div class="two sk">{st_html}</div></section>')
+    back = traps(o) + p4() + sk_nums + st + lasthour() + ref1() + ref2() + snippets() + recall() + practice_pages()
+    tmp = os.path.join(out, "_base2.html")
+    open(tmp, "w").write("<html><body>" + front + "".join(doms) + back + "</body></html>")
+    t = atoms.doc_text(tmp)
+    os.remove(tmp)
+    words = set(re.findall(r"[a-z0-9_./$%<>\-]+", t))
+    in_body, missing = set(), []
+    for u in skfacts.UNITS:
+        ok, _, _ = atoms.covered(u, t, words)
+        (in_body.add(id(u)) if ok else missing.append(u))
+    per = skfacts.facts_html(missing)
+    for n, (code, _, _) in enumerate(DOMS):
+        if per[code]:
+            c = skfacts.DOM2C[code]
+            cnt = sum(1 for u in missing if u["c"] == c)
+            blk = (f'<div class="orig" style="--c:{COL[code]}"><h3>Skilljar lesson facts not stated above ({cnt})</h3>'
+                   '<div class="sub">Skim. Stop on a line you cannot explain.</div>'
+                   f'<div class="two">{per[code]}</div></div>')
+            h = doms[n]
+            k = h.rfind("</section>")
+            doms[n] = h[:k] + blk + h[k:]
+    cov3, tot = skfacts.coverage_html(skfacts.UNITS, in_body)
+    cov = (f'<section class="page"><h2>Coverage check 3: every Skilljar lesson fact ({tot[0]} facts, 46 lessons)</h2>'
+           '<div class="sub">Facts come from the Skilljar lesson notes, split into single statements. The rest of the document states the first group. '
+           'The second group is in the "Skilljar lesson facts" block of each domain.</div>' + cov3 + "</section>")
+    body = front + "".join(doms) + back + coverage(LESSONS) + cov
     html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CCDV-P in 2 hours</title><style>'
             + fontface(fonts) + CSS + LETTER + '</style></head><body>' + body + '</body></html>')
     hp = os.path.join(out, "ccdvp-2hour-revision.html")
@@ -196,7 +239,7 @@ def main(out, fonts, orig_html, diag_json):
     pp = os.path.join(out, "ccdvp-2hour-revision.pdf")
     subprocess.run(["node", os.path.join(HERE, "render_half.js"), hp, pp, "CCDV-P in 2 hours"], check=True)
     clean_meta(pp)
-    print("built", pp)
+    print("built", pp, len(skfacts.UNITS), len(in_body), len(missing))
 
 
 if __name__ == "__main__":

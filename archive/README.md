@@ -17,3 +17,7 @@ The newer material is in `ccar-p-final/`, `skilljar-study-notes/`, and `skilljar
 ## top-level-duplicates-2026-12-02
 
 Byte-identical copies of files in `final/`, moved from the top level of main on 2026-12-02. See the README in that folder.
+
+## ccdv-p-superseded-2026-12-03
+
+CCDV-P full cheatsheet and 2-hour revision before the Skilljar edition. See the README in that folder.

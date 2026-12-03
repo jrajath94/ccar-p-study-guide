@@ -200,3 +200,20 @@ E["AI review<br/>shadow mode first"]:::claude --> F["Calibrate vs humans"]:::gat
 end
 R1 --> R2
 """ + CLS
+
+D["fixhook"] = """flowchart LR
+H["Hook command ends"]:::code --> X{"Exit code"}:::gate
+X -->|0| P["Proceed<br/>stdout JSON is parsed"]:::gate
+X -->|2| B["Block<br/>stderr goes to Claude"]:::bad
+X -->|1 or any other| N["Non-blocking error<br/>the call still runs"]:::human
+""" + CLS
+
+D["fixmodel"] = """flowchart LR
+E["Eval set<br/>20 or 30 examples"]:::data --> H["Haiku"]:::claude
+H -->|quality fails| S["Sonnet"]:::claude
+S -->|quality fails| O["Opus"]:::claude
+O -->|worth the extra cost| F["Fable"]:::claude
+H -->|quality holds| K["Stay on that model<br/>effort at default,<br/>one level at a time"]:::gate
+S -->|quality holds| K
+O -->|quality holds| K
+""" + CLS

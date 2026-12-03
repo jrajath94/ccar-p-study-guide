@@ -10,7 +10,8 @@ Study material for the Anthropic partner certifications: CCAR-P (Claude Certifie
 | CCAR-P, full final package (cheatsheet, patterns, practice, reference) | `ccar-p-final/` (start with its README) |
 | CCAR-P, Skilljar facts missing from the older sheet | `skilljar-study-notes/ccarp-courses/ccarp-skilljar-additions.pdf` |
 | CCDV-P, curriculum book, full cheatsheet, deep guide, 2-page cheatsheet | `ccdv-p-final/` (start with its README) |
-| CCDV-P, one 2-hour revision with diagrams (replaces the two rows below) | `ccdv-p-final/ccdvp-2hour-revision.pdf` |
+| CCDV-P, 2-hour revision, Skilljar edition (replaces the two rows below) | `ccdv-p-final/ccdvp-2hour-revision.pdf` |
+| CCDV-P, full cheatsheet, Skilljar edition | `ccdv-p-final/ccdvp-full-cheatsheet-2up-letter.pdf` |
 | CCDV-P, older 2-hour revision plus exam guide addendum | `skilljar-study-notes/2-hour/devpro-2hour-v2.pdf` |
 | CCDV-P, first 2-hour revision | `skilljar-study-notes/2-hour/devpro-2hour.pdf` |
 | FDE path, 2-hour revision | `skilljar-study-notes/2-hour/fde-2hour.pdf` |
